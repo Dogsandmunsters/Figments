@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "description": "Draws the stand-in props for the Figments prototype",
+  "scripts": {
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "playwright": "^1.63.0",
+    "three": "^0.188.0"
+  }
+}
