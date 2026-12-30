@@ -98,6 +98,16 @@
     return t;
   }
 
+  /** While the screen is dark on the way back to the house: anything the story needs that was left in the garden turns up by the door. */
+  function bringThingsHome() {
+    for (const id of Object.values(THINGS)) {
+      const t = T(id);
+      if (!t || t.scene !== 'outside' || t.by || t.thrown || t.fly) continue;
+      const [x, y] = F.nearestGround('inside', 1150 + F.rr(-150, 60), 850 + F.rr(-30, 70));
+      Object.assign(t, { scene: 'inside', x, y, z: 0 });
+    }
+  }
+
   S.dress = function () {
     F.setTheStage();
     const f = F.who('filbert'),
@@ -734,6 +744,7 @@
         (function* () {
           if (!T('gift')) return;
           if (!(yield* have(a, 'gift'))) return;
+          yield* home(a);
           yield* D.unwrapIt(a);
           const b = need('ball');
           F.hold(a, b);
@@ -983,6 +994,7 @@
         (function* () {
           if (!T('gift2')) return;
           if (!(yield* have(a, 'gift2'))) return;
+          yield* home(a);
           yield* D.unwrapIt(a);
           S.bird = true;
           F.magicBird(a, { tidy: true });
@@ -1194,6 +1206,7 @@
     S.hand = sc.hand ? { ...sc.hand } : null;
     S.handGen = null;
     S.stageGen = null;
+    if (F.player.mode === 'open') F.game.lead = F.who('filbert'); // the view stays with him
     F.note('SCENE ' + (S.n + 1), sc.title);
   }
 
@@ -1222,6 +1235,10 @@
   S.update = function (dt) {
     F.cast.forEach(a => peeping(a, dt));
     if (!S.on) return;
+    if (S.view !== F.view.scene) {
+      S.view = F.view.scene;
+      if (S.view === 'inside') bringThingsHome();
+    }
     S.t += dt;
     if (S.suspended) {
       waitForCalm(dt);
@@ -1325,10 +1342,13 @@
     return false;
   };
 
+  /** The player has gone through the door alone: the party waits for him. */
+  S.playerLeft = () => S.on && suspend(4);
+
   function suspend(secs) {
     S.wait = secs;
     S.calm = 0;
-    S.quiet = 0;
+    S.quiet = S.still = 0;
     if (S.suspended) return;
     S.suspended = true;
     S.want = null;
@@ -1341,17 +1361,24 @@
     });
   }
 
+  /** Is he busy with something the hand told him to do? (Not if he has been left behind, or has been at it for ages.) */
+  const ordered = a => a.act && a.act.rank === 9 && !a.frozen && a.act.t < 40;
+
   /** Nobody has told anybody to do anything for a while: Filbert remembers that he was in the middle of a party. */
   function recall(f, dt) {
-    S.quiet = F.player.mode === 'open' && !F.cast.some(a => a.act && a.act.rank === 9) ? S.quiet + dt : 0;
-    if (S.quiet < F.settings.storyRecall || F.game.watch || F.game.fading) return;
+    if (F.player.mode !== 'open') S.quiet = S.still = 0;
+    else {
+      S.quiet = F.cast.some(ordered) ? 0 : S.quiet + dt;
+      S.still += dt;
+    }
+    if ((S.quiet < F.settings.storyRecall && S.still < F.settings.storyRecall * 3) || F.game.watch || F.game.fading) return;
     if (f.scene === 'outside' && !(f.act && f.act.must)) {
-      S.quiet = 0;
+      S.quiet = S.still = 0;
       F.game.lead = f;
       f.say('gasp');
       f.start('Go Inside', F.acts['Go Inside'](f, {}), { rank: 5, travel: true, why: 'he remembers his party' });
     } else if (f.scene === 'inside' && F.view.scene === 'outside') {
-      S.quiet = 0;
+      S.quiet = S.still = 0;
       F.game.lead = f;
       F.switchView('inside');
     }
@@ -1365,11 +1392,12 @@
         f.scene === 'inside' &&
         !F.game.fading &&
         !F.bird &&
-        !F.cast.some(a => a.act && (a.act.rank === 9 || a.act.must));
+        !F.cast.some(a => ordered(a) || (a.act && a.act.must));
     S.calm = calm ? S.calm + dt : 0;
     recall(f, dt);
     if (S.calm > S.wait) {
       S.suspended = false;
+      F.game.lead = f;
       F.note('The story', 'carries on');
       F.cast.forEach(a => {
         const c = S.cur[a.who];

@@ -947,13 +947,13 @@
       if (a.scene !== 'outside') yield* D.through(a);
       yield* D.walk(a, s.stand[0], s.stand[1]);
       a.face = 1;
-      E.paint = E.paint || [];
       for (let i = 0; i < 6; i++) {
         yield* strokes(a, 1, col, 0.3);
         const n = F.pick(E.BED.map((_, k) => k));
+        E.paint = E.paint || []; // somebody may have watered the flowers, which washes the paint off
         E.paint.push([n, F.chance(0.5) ? col : F.pick(['#2f74d8', '#40b0ff', '#7a4bd8', '#38b56b'])]);
       }
-      if (E.paint.length > 14) E.paint.splice(0, E.paint.length - 14);
+      if (E.paint && E.paint.length > 14) E.paint.splice(0, E.paint.length - 14);
     }
     a.relax();
     a.set({ lean: -8, tilt: 6 });
@@ -1176,11 +1176,18 @@
       a.look = F.pick(mates);
       yield* D.wait(a, 0.8);
     }
+    let t = 0;
     while (F.things[g.id] && !g.gone) {
       a.look = g.by || g;
-      const x = g.by ? g.by.x : g.x;
+      const x = g.by ? g.by.x : g.x,
+        f = F.who('filbert');
       if (Math.abs(x - a.x) > a.fh * 0.2 && !a.seat) a.face = x > a.x ? 1 : -1;
-      yield;
+      const dt = yield;
+      t = g.by === f || (f.act && f.act.name === 'Unwrap') ? 0 : t + dt;
+      if (t > 12) {
+        yield* D.shrug(a); // Filbert is not coming
+        return;
+      }
     }
   };
 
@@ -1940,6 +1947,20 @@
     }
   };
 
+  /** The player has gone off and left everybody behind: he comes along to see what is so interesting. */
+  X['Come And See'] = function* (a) {
+    const V = F.view;
+    if (a.scene !== V.scene) yield* X[a.scene === 'inside' ? 'Go Outside' : 'Go Inside'](a, {});
+    if (a.scene !== V.scene) return;
+    for (let i = 0; i < 3 && !a.onScreen(-a.fh); i++) {
+      const [x, y] = F.nearestGround(a.scene, V.x + F.rr(-150, 150), V.y + F.rr(60, 200)),
+        t0 = F.game.time;
+      yield* D.walk(a, x, y, { run: true, stop: () => a.onScreen(-a.fh * 1.6) || F.game.time - t0 > 4 });
+    }
+    a.say('hello');
+    yield* D.lookOut(a, 0.9);
+  };
+
   X.Wave = function* (a) {
     a.look = null;
     a.set({ front: true });
@@ -2116,19 +2137,63 @@
     yield* D.wait(a, 0.4);
   };
 
+  const HUMS = [
+    // notes: [beat, length, semitones from middle C]
+    [
+      [0, 0.8, 0],
+      [1, 0.8, 4],
+      [2, 0.4, 7],
+      [2.5, 0.4, 5],
+      [3, 1.4, 4]
+    ],
+    [
+      [0, 0.4, 7],
+      [0.5, 0.4, 5],
+      [1, 0.8, 4],
+      [2, 0.8, 2],
+      [3, 1.4, 0]
+    ]
+  ];
+
   X['Throw Away'] = function* (a) {
     const w = place('outside', 'wall'),
       t = a.carry;
     if (!t) return;
     yield* D.walk(a, w.stand[0], w.stand[1]);
-    a.set({ back: true });
-    yield* D.wait(a, 0.75);
-    a.set({ back: false });
-    yield* D.wait(a, 0.5);
-    a.set({ back: true });
-    yield* D.wait(a, 0.5);
-    a.set({ back: false });
-    delete a.want.back;
+    const peek = function* () {
+      a.look = null;
+      a.set({ back: true });
+      yield* D.wait(a, 0.75);
+      a.set({ back: false });
+      yield* D.wait(a, 0.5);
+      a.set({ back: true });
+      yield* D.wait(a, 0.5);
+      a.set({ back: false });
+      delete a.want.back;
+    };
+    yield* peek();
+    // if the hand sent him here with the others about, he waits, all innocence, until nobody is looking his way
+    const watching = () => together(a).find(b => !b.want.asleep && sees(b, a.x));
+    for (let i = 0; watching() && i < 5; i++) {
+      const b = watching();
+      a.look = b;
+      a.face = b.x > a.x ? 1 : -1;
+      yield* D.wait(a, 0.5);
+      a.look = null;
+      a.set({ head: -20, tilt: -4, front: true });
+      F.audio.sing('clyde', F.pick(HUMS), 170, { vol: 0.45, pan: a.pan });
+      for (let t = 0; t < 1.7; t += 0.34) {
+        E.note(a);
+        a.set({ lean: a.want.lean > 0 ? -3 : 3 });
+        yield* D.wait(a, 0.34);
+      }
+      a.set({ head: 0, tilt: 0, lean: 0, front: false });
+      if (!watching()) yield* D.wait(a, 0.2);
+    }
+    if (watching()) {
+      yield* D.shrug(a); // no luck: he keeps it
+      return;
+    }
     a.face = 1;
     yield* D.wait(a, 0.3);
     if (a.carry !== t) return;

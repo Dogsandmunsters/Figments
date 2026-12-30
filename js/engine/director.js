@@ -62,7 +62,7 @@
     'barrow free': (a, c) => !c.thing.rider && !c.thing.pusher,
     'seat free': (a, c) => !F.cast.some(b => b !== a && b.seat === c.place.spot),
     'someone missing': a => F.cast.some(b => b !== a && !b.onScreen()),
-    alone: a => !F.cast.some(b => b !== a && b.onScreen()),
+    alone: (a, c, byPlayer) => byPlayer || !F.cast.some(b => b !== a && b.onScreen()), // sent by the hand, he waits until nobody is looking
     'holding something': a => !!a.carry,
     'rod about': () => {
       const r = F.thing('rod');
@@ -185,7 +185,7 @@
             console.warn('cue table: unknown condition', w);
             return false;
           }
-          return f(a, cue);
+          return f(a, cue, byPlayer);
         })
     );
     if (cue.type === 'actor') {
@@ -465,6 +465,49 @@
 
   dir.choose = choose;
 
+  // ---- nobody to look at --------------------------------------------------------------------------------------------------------------
+  // The player has gone through the door, or scrolled away, and left everybody behind. Somebody comes to see where he has got to, and
+  // becomes the lead, so that whoever else has nothing to do will follow.
+  let empty = 0;
+
+  function comeAndSee(dt) {
+    const V = F.view,
+      G = F.game,
+      f = F.who('filbert'),
+      coming = F.cast.find(a => a.act && a.act.name === 'Come And See');
+    if (coming && coming.scene === V.scene && coming.scene !== coming.act.to && coming.alpha === 1) coming.stop(); // the player came back first
+    const here = F.cast.filter(a => a.onScreen());
+    if (G.wentAlone && !G.fading && here.length) {
+      // somebody is there already: he is the lead now, so nobody runs off to join the old one
+      G.wentAlone = false;
+      if (G.lead.scene !== V.scene) G.lead = here.sort((p, q) => F.dist(p.x, p.y, V.x, V.y) - F.dist(q.x, q.y, V.x, V.y))[0];
+    }
+    if ((F.story.on && !F.story.suspended) || G.fading || G.watch || coming || here.length) {
+      empty = 0;
+      return;
+    }
+    empty += dt;
+    if (empty < F.settings.comeAndSeeAfter) return;
+    const real = a => (a.act && a.act.rank > 1 ? a.act.rank : 0), // how much it matters, what he is doing now
+      able = F.cast.filter(a => !(a.act && (a.act.must || a.act.travel)) && real(a) < (empty > 5 ? 9 : 5)),
+      far = a => F.dist(a.x, a.y, a.scene === V.scene ? V.x : 0, a.scene === V.scene ? V.y : 0),
+      a =
+        V.scene === 'inside'
+          ? able.find(b => b === f) // nobody goes in without Filbert
+          : able.sort(
+              (p, q) =>
+                (q.scene === V.scene) - (p.scene === V.scene) ||
+                !!real(p) - !!real(q) ||
+                (q === G.lead) - (p === G.lead) ||
+                far(p) - far(q)
+            )[0];
+    if (!a) return;
+    empty = 0;
+    G.wentAlone = false;
+    G.lead = a;
+    a.start('Come And See', X['Come And See'](a), { rank: 4, travel: true, to: V.scene, why: 'the player has gone off alone' });
+  }
+
   // ---- character themes: a new lead's theme always plays; otherwise only when somebody comes into view and all is quiet
   dir.music = function (dt) {
     F.cast.concat(F.rug).forEach(a => {
@@ -493,6 +536,7 @@
         F.oops(e, a, a.act);
       }
     });
+    comeAndSee(dt);
     dir.music(dt);
   };
 })();

@@ -151,6 +151,8 @@
       }
       if (c && c.type === 'place') {
         P.ping(...P.world);
+        F.story.playerLeft();
+        F.game.wentAlone = true;
         F.switchView(V.scene === 'inside' ? 'outside' : 'inside');
         return;
       }
