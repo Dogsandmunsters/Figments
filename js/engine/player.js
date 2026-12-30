@@ -67,6 +67,8 @@
     const ex = (P.x / V.cw - .5) * 2, ey = (P.y / V.ch - .5) * 2, sp = q => { const k = F.clamp((Math.abs(q) - .5) / .5, 0, 1); return Math.sign(q) * k * k * 820; };     // the outer quarter of the screen
     if (P.seen && !(P.touch && !P.down) && (P.mode === 'beckon' ? idle < 9 : idle < 2.6)) F.scrollBy(dt, sp(ex), sp(ey)); else if (lead && lead.scene === 'outside') F.scrollTo(dt, lead.x, lead.y - 50); else F.scrollBy(dt, 0, 0);
   };
+  /** On the start-up screen the hand just moves about. */
+  P.idle = dt => { P.press = Math.max(0, P.press - dt * 5); P.form = 'open'; P.over = null; P.pings.length = 0; P.alpha += ((P.seen && !P.touch && !F.title.going ? 1 : 0) - P.alpha) * Math.min(1, dt * 10); };
   P.draw = function (ctx) { // in screen pixels, on top of everything
     const s = F.clamp(Math.min(V.cw, V.ch) / 11, 52, 96), t = F.game.time;
     for (const p of P.pings) { const [x, y] = F.toScreen(p.x, p.y), k = p.t / .7; ctx.save(); ctx.globalAlpha = (1 - k) * .9; ctx.strokeStyle = '#fff6c8'; ctx.lineWidth = 4 * (1 - k) + 1; ctx.beginPath(); ctx.arc(x, y, (p.big ? 14 : 8) + k * 46, 0, 7); ctx.stroke(); ctx.restore(); }
@@ -82,7 +84,7 @@
     const at = e => { const r = el.getBoundingClientRect(); P.x = e.clientX - r.left; P.y = e.clientY - r.top; P.world = F.toWorld(P.x, P.y); }; let sx = 0, sy = 0;
     el.addEventListener('pointermove', e => { const ox = P.x, oy = P.y; P.touch = e.pointerType === 'touch'; at(e); if (Math.abs(P.x - ox) + Math.abs(P.y - oy) > .5) { P.movedAt = F.game.time; P.seen = true; } });
     el.addEventListener('pointerdown', e => { P.touch = e.pointerType === 'touch'; at(e); P.seen = true; P.down = true; P.movedAt = F.game.time; sx = P.x; sy = P.y; F.audio.unlock(); try { el.setPointerCapture(e.pointerId); } catch (_) { } });
-    el.addEventListener('pointerup', e => { at(e); const was = P.down; P.down = false; P.movedAt = F.game.time; if (!was) return; if (F.ui && F.ui.click && F.ui.click()) return; if (e.button === 2) { P.release(); return; } if (P.touch && F.dist(sx, sy, P.x, P.y) > 26) return; P.click(); });
+    el.addEventListener('pointerup', e => { at(e); const was = P.down; P.down = false; P.movedAt = F.game.time; if (!was) return; if (F.game.state !== 'play') { if (F.title.going) F.title.go(); return; } if (F.game.paused) return; if (e.button === 2) { P.release(); return; } if (P.touch && F.dist(sx, sy, P.x, P.y) > 26) return; P.click(); });
     el.addEventListener('pointercancel', () => { P.down = false; }); el.addEventListener('contextmenu', e => e.preventDefault()); el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !P.down) P.seen = false; });
   };
   P.reset = () => { Object.assign(P, { mode: 'open', form: 'open', over: null, pings: [], hintAt: -99 }); };

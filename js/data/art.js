@@ -88,6 +88,7 @@ FIG.art = {"sprites":{"outside":{"src":"assets/world/outside.webp","w":2400,"h":
 "goldkey":{"src":"assets/props/goldkey.webp","w":534,"h":225,"pts":{"base":[283.5,107.3],"grip":[283.5,93.5]}},
 "goldkey_held":{"src":"assets/props/goldkey-held.webp","w":554,"h":241,"pts":{"grip":[322.4,121.5],"base":[322.4,121.5]}},
 "newspaper_open":{"src":"assets/props/newspaper-open.webp","w":359,"h":254,"pts":{"base":[179.5,251],"grip":[6.6,175.5],"grip2":[352.4,175.5]}},
+"boat":{"src":"assets/world/boat.webp","w":939,"h":902,"pts":{"base":[469.5,902]}},
 "stool":{"src":"assets/props/stool.webp","w":167,"h":203,"pts":{"base":[84.2,180.3],"top":[84.2,33.5]}},
 "cake":{"src":"assets/props/cake.webp","w":322,"h":205},
 "cake_cut":{"src":"assets/props/cake-cut.webp","w":322,"h":205},

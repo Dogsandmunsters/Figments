@@ -2,7 +2,7 @@
 'use strict';
 (function () {
   const F = FIG, CELL = 12, SQUASH = .62;     // SQUASH: a step up the screen covers less picture than a step across
-  F.SQUASH = SQUASH;
+  F.SQUASH = SQUASH; F.CELL = CELL;
 
   // ---- walkable ground -----------------------------------------------------------------------------
   F.buildGround = function () {
@@ -84,7 +84,7 @@
     if (V.scene === 'inside') { backdrop(ctx, s); ctx.beginPath(); ctx.rect(0, 0, s.w, s.h); ctx.clip(); }
     const plate = F.art.sprites[s.plate].img;
     if (plate) { const x0 = Math.max(0, Math.floor(V.left)), y0 = Math.max(0, Math.floor(V.top)), x1 = Math.min(s.w, Math.ceil(V.left + V.w)), y1 = Math.min(s.h, Math.ceil(V.top + V.h)); ctx.drawImage(plate, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0); }
-    if (F.paintScenery) F.paintScenery(ctx, V.scene);
+    if (F.paintScenery) F.paintScenery(ctx, V.scene); if (F.designer.on) F.designer.drawGround(ctx);
     const items = [];
     for (const n in F.art.sprites) { const o = F.art.sprites[n]; if (o.scene === V.scene && o.img) items.push({ y: o.base, draw: () => ctx.drawImage(o.img, o.at[0], o.at[1]) }); }
     if (F.furniture) F.furniture(V.scene).forEach(f => items.push(f));
@@ -95,7 +95,7 @@
     if (F.effects) F.effects.over(ctx, V.scene);
     if (F.player && F.player.drawWorld) F.player.drawWorld(ctx);
     if (F.drawBubbles) F.drawBubbles(ctx);
-    if (F.designer && F.designer.on) F.designer.drawWorld(ctx);
+    if (F.designer.on) F.designer.drawWorld(ctx);
     ctx.restore();
   };
 })();
