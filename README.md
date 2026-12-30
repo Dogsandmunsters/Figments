@@ -8,7 +8,7 @@ Filbert the squirrel, Clyde the fox and Drizzle (no one knows quite what Drizzle
 
 Open `index.html` in a browser. There is nothing to install or build.
 
-To put it online, switch on GitHub Pages for this repository (Settings → Pages → Deploy from a branch → the root folder). The game needs only `index.html`, `css`, `js` and `assets`.
+This repository's GitHub Pages site shows whatever is on the `main` branch, so once the game is there it can be played at <https://dogsandmunsters.github.io/Figments/>. To put it anywhere else, copy `index.html`, `css`, `js` and `assets`; it needs nothing more.
 
 It has been tested in Chromium, at desktop sizes and imitating phones and tablets. It should also run in Safari and Firefox, but nobody has tried it there yet.
 
