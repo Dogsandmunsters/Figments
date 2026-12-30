@@ -89,7 +89,13 @@
     tick: b => tone(b, { f: 1500, t: .03, v: .035, type: 'square' }), tock: b => tone(b, { f: 1050, t: .035, v: .035, type: 'square' }),
     crackle: b => hiss(b, { f: rnd(1400, 4200), q: 2, t: rnd(.01, .04), v: rnd(.05, .22) })
   };
-  A.sfx = function (name, o) { if (!A.ctx || !A.on || !FX[name]) return; o = o || {}; try { FX[name](bus((o.vol === undefined ? 1 : o.vol) * .8, o.pan || 0)); } catch (e) { /* a missing sound must never stop the game */ } };
+  // How much each effect is turned up (1 = as written above). Set by measuring them all against the music.
+  const LOUDER = A.louder = {
+    step: 11, squeak: 6, doorOpen: 4, crackle: 3, tick: 2.8, tock: 2.8, sip: 3, munch: 2.7, strike: 2.7, rustle: 2.5, pat: 2.5, pick: 2.4,
+    cup: 2.3, clink: 2.3, scratch: 2.3, brush: 2.2, poof: 2, pour: 1.9, puff: 1.8, reel: 1.8, bubbles: 1.8, drip: 1.7, drip2: 1.7, paper: 1.7,
+    throw: 1.7, bounce: 1.7, put: 1.6, gate: 1.5, gulp: 1.4, slurp: 1.4, boing: 1.4
+  };
+  A.sfx = function (name, o) { if (!A.ctx || !A.on || !FX[name]) return; o = o || {}; try { FX[name](bus((o.vol === undefined ? 1 : o.vol) * .8 * (LOUDER[name] || 1), o.pan || 0)); } catch (e) { /* a missing sound must never stop the game */ } };
 
   // ---- voices: a buzz through three moving resonances, like a mouth ---------------------
   const V = { a: [730, 1090, 2440], e: [530, 1840, 2480], i: [290, 2290, 3010], o: [530, 840, 2410], u: [310, 870, 2240], m: [240, 1000, 2100] };
@@ -138,7 +144,7 @@
   };
   /** Sing notes: [[beat, length, semitones from middle C], ...] on "la". */
   A.sing = function (who, notes, bpm, o) {
-    const w = WHO[who]; if (!w) return 0; o = o || {}; const s = 60 / bpm; let end = 0; const b = A.ctx && A.on ? bus((o.vol || 1) * w.v * .8, o.pan || 0) : null;
+    const w = WHO[who]; if (!w) return 0; o = o || {}; const s = 60 / bpm; let end = 0; const b = A.ctx && A.on ? bus((o.vol || 1) * w.v * ({ filbert: 1.25, clyde: .9, drizzle: .65 }[who] || .8), o.pan || 0) : null;
     notes.forEach(([at, len, p]) => { const d = Math.max(.12, len * s * .92); end = Math.max(end, at * s + d); if (b) try { voiceAt(b, (o.at || 0) + at * s, d, 261.63 * Math.pow(2, (p + (o.shift || 0)) / 12), [[0, 'm', o.flat ? -1.4 : -.6], [.12, 'a', o.flat ? -.5 : 0], [.75, 'a', o.flat ? -.8 : 0], [1, 'u', o.flat ? -2 : -.3]], w.s, .5, .01); } catch (e) { } });
     return end;
   };
