@@ -13,7 +13,7 @@ button, select { font: inherit; color: inherit; cursor: pointer; }
 
 /* start-up screen */
 #title { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: max(4vh, 18px) 20px max(5vh, 20px); box-sizing: border-box; pointer-events: none; animation: arrive 1.6s .8s both; }
-#title.leaving { transition: opacity .9s; opacity: 0; } #title.leaving button { pointer-events: none; }
+#title.leaving { animation: none; transition: opacity .9s; opacity: 0; } #title.leaving button { pointer-events: none; }
 #title h1 { margin: 0; line-height: 0; } #title h1 img { width: min(74vw, 98vh, 760px); height: auto; filter: drop-shadow(0 0 3px #fff8e4) drop-shadow(0 0 12px rgba(255, 246, 214, .95)) drop-shadow(0 4px 10px rgba(30, 40, 0, .5)); }
 .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
 .choices button { pointer-events: auto; display: grid; grid-template-columns: 74px auto; column-gap: 14px; align-items: center; text-align: left; padding: 12px 24px 12px 14px; border: 3px solid var(--edge); border-radius: 26px; background: var(--cream); color: var(--ink); box-shadow: 0 6px 0 #4b2c1a, 0 12px 24px rgba(20, 26, 0, .45); transition: transform .12s, box-shadow .12s; }
