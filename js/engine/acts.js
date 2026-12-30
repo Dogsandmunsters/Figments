@@ -99,6 +99,7 @@
 
   // --- dustpan and brush
   const sweeps = function* (a, n, each) { const b = { sprite: 'handbrush', w: .27, at: 'grip', dy: .02 }; for (let i = 0; i < n; i++) { a.set({ lean: 32, crouch: .8, head: 10, stowed: true, prop: b, hand: [.34, .34] }); yield* D.wait(a, .2); a.sfx('sweep'); a.set({ hand: [.18, .36] }); E.puff(a.scene, a.x + a.face * a.fh * .42, a.y - 4, 2, each && each.dust); if (each) each.f(i); yield* D.wait(a, .24); } a.set({ prop: null, stowed: false }); };
+  D.sweeps = sweeps;
   X['Sweep Up'] = function* (a, c) {
     let pan = F.thing('dustpan'); if (!pan) return; if (pan.scene !== 'inside' && !pan.by) F.goHome(pan); if (!(yield* D.pickUp(a, pan))) return; const h = place('inside', 'fireplace').stand; if (a.scene !== 'inside') yield* D.through(a); yield* D.walk(a, h[0] - 24, h[1] + 8); a.face = -1; const s0 = E.soot; let shown = false;
     yield* sweeps(a, 8, { dust: '40,38,42', f: i => { E.soot = s0 * (1 - (i + 1) / 8); if (i === 4 && s0 > 0 && F.world.keyInSoot) { F.world.keyInSoot = false; shown = true; F.addThing('key', 'key', 'inside', 306, 816); F.audio.sfx('sparkle', { vol: a.heard() }); E.burst('inside', 306, 800, 16, .5); F.emit('key'); } } });
@@ -203,7 +204,7 @@
     const n = c.thing; if (a.seat !== place('inside', 'redchair')) { if (!(yield* D.pickUp(a, n))) return; if (!(yield* D.sit(a, 'redchair')) && !(yield* D.sit(a, 'greenchair'))) return; } else { a.set({ hand: [-.10, .30], lean: -6 }); yield* D.wait(a, .4); F.hold(a, n); a.sfx('paper'); a.set({ lean: 0 }); }
     yield* readIt(a, F.rr(7, 11)); yield* throwPaper(a);
   };
-  const paperProp = { sprite: 'newspaper_open', w: .60, pt: [40, 150], over: true };
+  const paperProp = { sprite: 'newspaper_open', w: .60, pt: [40, 150], over: true, print: true };
   const readIt = function* (a, secs) { a.look = null; a.set({ stowed: true, prop: paperProp, hand: [.27, .05], far: [.42, .05], head: 10 }); a.sfx('paper'); let n = 2.4; for (let t = secs; t > 0;) { const dt = yield; t -= dt; if ((n -= dt) < 0) { n = F.rr(1.8, 3.4); if (F.chance(.4)) { a.sfx('rustle'); a.set({ hand: [.30, .03] }); } else if (F.chance(.4)) a.say(F.pick(['yes', 'giggle', 'ask'])); else a.set({ head: F.rr(4, 16) }); a.set({ hand: [.27, .05] }); } } };
   const throwPaper = function* (a) { const n = a.carry; a.sfx('paper'); a.set({ prop: null, stowed: false, hand: [.24, .05], far: [.30, .08] }); if (n) n.state = 'crumpled'; yield* D.wait(a, .4); if (n && a.carry === n) { const p = F.scenes.inside.marks.paper; a.set({ hand: [.32, .10] }); a.carry = null; n.by = null; Object.assign(n, { scene: a.scene, x: a.x + a.face * a.fh * .3, y: a.seat ? p[1] : a.y, z: a.fh * .45 }); const [x, y] = a.seat ? [p[0] + 6, p[1] + 8] : F.nearestGround(a.scene, n.x + a.face * a.fh * .3, a.y + 6); F.toss(n, x, y, { time: .5, peak: .3, spin: 5, bounces: 1, sound: 'paper' }); a.sfx('throw', .6); } a.relax(true); yield* D.wait(a, .4); };
   D.readIt = readIt; D.throwPaper = throwPaper;

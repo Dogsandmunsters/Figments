@@ -60,7 +60,7 @@
   F.world = {};
   F.resetWorld = () => { F.world = { gateIn: F.rr(...F.settings.returnedObjectsEvery), presentIn: F.settings.mysteryPresentAfter }; };
   F.on('door', ({ who, to }) => {
-    if (to === 'inside') { const c = F.thing('cake'); if (c && (c.gone || c.dribble) && !c.by) { c.dribble = false; c.state = ''; F.putOn(c, 'round', -70); } if (who.who === 'filbert' && !F.story.on) E.fireLit = false; } else if (who.who === 'filbert' && !F.story.on) { E.clean = 0; }
+    if (to === 'inside') { const c = F.thing('cake'); if (c && !F.story.on && (c.gone || c.dribble) && !c.by) { c.dribble = false; c.state = ''; F.putOn(c, 'round', -70); } if (who.who === 'filbert' && !F.story.on) E.fireLit = false; } else if (who.who === 'filbert' && !F.story.on) { E.clean = 0; }
   });
   F.updateWorld = function (dt) {
     const W = F.world, all = F.cast.every(a => a.scene === 'inside' && a.alpha === 1);

@@ -91,7 +91,7 @@
     const P = F.art.puppets[who], R = RIG[who], H = fh * F.PROPORTION[who], k = H / P.height, unit = P.height / F.PROPORTION[who], dir = face * P.faces;
     if (pose.still) {
       const s = F.art.sprites[pose.still];
-      if (s && s.img) { const q = fh * F.PROPORTION[who] / s.fh, sq = pose.squash || 1; ctx.save(); ctx.translate(x, y - (pose.lift || 0) * fh); ctx.rotate((pose.lean || 0) * D * face); ctx.scale(q * (s.faces === face || pose.stillFixed ? 1 : -1) / Math.sqrt(sq), q * sq); ctx.drawImage(s.img, -s.pts.ground[0], -s.pts.ground[1]); ctx.restore(); return null; }
+      if (s && s.img) { const q = fh * F.PROPORTION[who] / s.fh, sq = pose.squash || 1; ctx.save(); ctx.translate(x, y - (pose.lift || 0) * fh); ctx.rotate((pose.lean || 0) * D * face); ctx.scale(q * (s.faces === (face < 0 ? -1 : 1) || pose.stillFixed ? 1 : -1) / Math.sqrt(sq), q * sq); ctx.drawImage(s.img, -s.pts.ground[0], -s.pts.ground[1]); ctx.restore(); return null; }
     }
     const lean = (pose.lean || 0) * P.faces, nod = (pose.head || 0) * P.faces, sq = pose.squash || 1, crouch = pose.crouch || 0, walk = pose.walk, ph = pose.phase || 0; // phase 0..8
     let hand = null;

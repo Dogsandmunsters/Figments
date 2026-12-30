@@ -6,7 +6,6 @@
 'use strict';
 (function () {
   const F = FIG, X = F.acts, D = F.do, E = F.effects, dir = F.director = { enabled: true };
-  F.story = F.story || { on: false, over: false, holds: () => false, update() { }, ordered() { }, tapped() { }, stop() { } };
 
   // ---- read the cue table ------------------------------------------------------------------------------------
   F.cueRows = F.cueTable.split('\n').map(l => l.trim()).filter(l => l && l[0] !== '#').slice(1).map(l => { const p = l.split('|').map(q => q.trim()); return { cue: p[0], action: p[1], who: p[2], carry: p[3] === '*', interest: parseFloat(p[4]) || 0, when: (p[5] || '').split(',').map(q => q.trim()).filter(Boolean) }; });
@@ -73,7 +72,7 @@
 
   // ---- the player points something out ----------------------------------------------------------------------------------
   dir.order = function (a, cue) {
-    if (a.act && a.act.must) { a.queue = cue; F.note(a, 'will do it as soon as he has finished'); return; } a.queue = null; F.story.ordered(a, cue);
+    if (a.act && a.act.must) { a.queue = cue; F.note(a, 'will do it as soon as he has finished'); return; } a.queue = null; if (F.story.ordered(a, cue)) return;
     if (cue.type === 'actor' && cue.actor === a) return; if (dir.act(a, cue, 9, 'the hand points at ' + cue.name, true)) return;
     const b = F.together(a).find(q => dir.options(q, cue).length); if (b) a.start('Point It Out', X['Point It Out'](a, { actor: b, cue }), { rank: 9, why: cue.name }); else a.start('Look And Shrug', X['Look And Shrug'](a, cue), { rank: 9, why: cue.name });
   };

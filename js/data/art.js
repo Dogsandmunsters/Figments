@@ -2,7 +2,7 @@
    Swap an image by replacing the file with one of the same size. */
 FIG.art = {"sprites":{"outside":{"src":"assets/world/outside.webp","w":2400,"h":1656},
 "inside":{"src":"assets/world/inside.webp","w":1536,"h":1152},
-"occ_railing":{"src":"assets/world/outside-railing.webp","w":362,"h":152,"at":[310,840],"base":962,"scene":"outside"},
+"occ_railing":{"src":"assets/world/outside-railing.webp","w":362,"h":152,"at":[310,840],"base":null,"scene":"outside"},
 "occ_posts":{"src":"assets/world/outside-posts.webp","w":98,"h":160,"at":[146,850],"base":1000,"scene":"outside"},
 "occ_doorflowers":{"src":"assets/world/outside-doorflowers.webp","w":230,"h":196,"at":[1076,610],"base":782,"scene":"outside"},
 "occ_yellowflowers":{"src":"assets/world/outside-yellowflowers.webp","w":68,"h":90,"at":[956,740],"base":806,"scene":"outside"},
@@ -88,6 +88,7 @@ FIG.art = {"sprites":{"outside":{"src":"assets/world/outside.webp","w":2400,"h":
 "goldkey":{"src":"assets/props/goldkey.webp","w":534,"h":225,"pts":{"base":[283.5,107.3],"grip":[283.5,93.5]}},
 "goldkey_held":{"src":"assets/props/goldkey-held.webp","w":554,"h":241,"pts":{"grip":[322.4,121.5],"base":[322.4,121.5]}},
 "newspaper_open":{"src":"assets/props/newspaper-open.webp","w":359,"h":254,"pts":{"base":[179.5,251],"grip":[6.6,175.5],"grip2":[352.4,175.5]}},
+"stool":{"src":"assets/props/stool.webp","w":167,"h":203,"pts":{"base":[84.2,180.3],"top":[84.2,33.5]}},
 "cake":{"src":"assets/props/cake.webp","w":322,"h":205},
 "cake_cut":{"src":"assets/props/cake-cut.webp","w":322,"h":205},
 "cakecandle":{"src":"assets/props/candle-lit.webp","w":21,"h":86},

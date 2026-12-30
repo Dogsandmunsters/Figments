@@ -27,14 +27,14 @@
     }
     onScreen(m) { return F.inView(this.scene, this.x, this.y - this.tall / 2, m === undefined ? this.fh * .4 : m); }
     get pan() { return F.clamp((this.x - F.view.x) / F.view.w * 1.4, -1, 1); }
-    heard() { return this.scene === F.view.scene ? (this.onScreen(200) ? 1 : .35) : 0; }
+    heard() { if (this.peep) return .85; return this.scene === F.view.scene ? (this.onScreen(200) ? 1 : .35) : 0; }
 
     // ---- poses ------------------------------------------------------------------------------------
     set(p) { Object.assign(this.want, p); return this; }
     relax(keepSeat) { const s = this.want.sit; this.want = keepSeat && s ? { sit: true } : {}; this.look = null; return this; }
     /** Reach towards something h Filbert-heights off the ground (0 = the floor, .4 = a table). */
     reach(h, far) { const t = F.clamp((.40 - h) / .40, 0, 1); return this.set({ lean: 34 * t, crouch: .85 * t, hand: [far || .24, F.lerp(.10 - Math.max(0, h - .4) * .8, .37, t)], head: 12 * t }); }
-    say(mood, text, secs) { const v = this.heard(); let d = F.TRAITS[this.who] ? .7 : 0; if (v) d = F.audio.voice(this.who, mood, { vol: v, pan: this.pan }); else d = .6; this.talk = Math.max(this.talk, d); this.moodNow = mood; if (text) F.bubble(this, text, secs || Math.max(1.6, .9 + text.length * .07)); return d; }
+    say(mood, text, secs) { const v = this.heard(); let d = F.TRAITS[this.who] ? .7 : 0; if (v) d = F.audio.voice(this.who, mood, { vol: v, pan: this.peep ? .4 : this.pan }); else d = .6; this.talk = Math.max(this.talk, d); this.moodNow = mood; if (text) F.bubble(this, text, secs || Math.max(1.6, .9 + text.length * .07)); return d; }
     sfx(name, vol) { const v = this.heard() * (vol === undefined ? 1 : vol); if (v) F.audio.sfx(name, { vol: v, pan: this.pan }); }
 
     // ---- acts ---------------------------------------------------------------------------------------
@@ -108,13 +108,15 @@
   D.lookOut = function* (a, t) { const l = a.look; a.look = null; a.set({ front: true, tilt: a.who === 'drizzle' ? -9 : 0, ears: a.who === 'drizzle' ? 10 : 0 }); yield* D.wait(a, t || .8); a.set({ front: false, tilt: 0, ears: 0 }); a.look = l; };
   D.lookAt = function* (a, what, t) { a.look = what; yield* D.wait(a, t || 1); };
 
+  /** Nobody should stand on top of anybody else: if (x,y) is taken, or somebody is on his way there, find somewhere close by. */
+  F.clearSpot = function (a, x, y) {
+    const fh = F.fhAt(a.scene, y), rest = F.cast.filter(b => b !== a && b.scene === a.scene && !b.riding).map(b => b.goal || [b.x, b.y]), ok = (px, py) => !rest.some(q => Math.abs(q[0] - px) < fh * .50 && Math.abs(q[1] - py) < fh * .20);
+    if (ok(x, y)) return [x, y]; const side = a.x < x ? -1 : 1; for (const [dx, dy] of [[.6, 0], [-.6, 0], [.4, .24], [-.4, .24], [.4, -.24], [-.4, -.24], [1, 0], [-1, 0], [0, .3], [0, -.3], [1.2, .2], [-1.2, .2]]) { const px = x + dx * side * fh, py = y + dy * fh; if (ok(px, py) && F.canStand(a.scene, px, py)) return [px, py]; } return [x, y];
+  };
   /** Walk to a point in the same place. o: run, slow, stop(): give up when true */
   D.walk = function* (a, x, y, o) {
     o = o || {}; const act = a.act; if (a.seat) yield* D.getUp(a);
-    if (!o.exact) { // do not stand on top of somebody else
-      const other = F.cast.find(b => b !== a && b.scene === a.scene && !b.seat && !b.moving && Math.abs(b.x - x) < a.fh * .34 && Math.abs(b.y - y) < a.fh * .16);
-      if (other) { const side = Math.sign(x - other.x) || Math.sign(a.x - x) || 1; for (const dx of [.5, -.5, .75, -.75]) { const q = x + dx * side * a.fh; if (F.canStand(a.scene, q, y)) { x = q; break; } } }
-    }
+    if (!o.exact) [x, y] = F.clearSpot(a, x, y); a.goal = [x, y];
     const path = F.route(a.scene, a.x, a.y, x, y), was = act && act.travel; if (act) act.travel = true; let i = 0, stuck = 0;
     try {
       while (i < path.length) {
@@ -125,7 +127,7 @@
         if ((stuck += dt) > 40) return false;
       }
       return true;
-    } finally { a.vx = a.vy = 0; if (act) act.travel = was; }
+    } finally { a.vx = a.vy = 0; a.goal = null; if (act) act.travel = was; }
   };
   /** Go to a point anywhere, through the front door if need be. */
   D.go = function* (a, scene, x, y, o) { if (a.scene !== scene) yield* D.through(a); return yield* D.walk(a, x, y, o); };

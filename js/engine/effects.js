@@ -9,7 +9,7 @@
   E.burst = (scene, x, y, n, s) => many(n || 26, () => { const a = r(0, TAU), v = r(40, 260) * (s || 1); add({ scene, kind: 'spark', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 120, drag: 2, life: r(.4, 1.1), size: r(4, 11) * (s || 1), hue: r(36, 56) }); });
   E.puff = (scene, x, y, n, c) => many(n || 5, () => add({ scene, kind: 'puff', x: x + r(-10, 10), y, depth: y + 2, vx: r(-46, 46), vy: r(-34, -6), drag: 2.4, life: r(.4, .9), size: r(6, 13), grow: 18, colour: c || '222,206,170', fade: .5 }));
   E.steam = (scene, x, y, n, depth) => many(n || 1, () => add({ scene, kind: 'puff', x: x + r(-4, 4), y, depth: depth || y + 90, vx: r(-6, 6), vy: r(-34, -20), life: r(1, 1.8), size: r(4, 7), grow: 9, colour: '255,255,255', fade: .42 }));
-  E.drops = (scene, x, y, vx, vy, n, depth, c) => many(n || 3, () => add({ scene, kind: 'drop', x: x + r(-3, 3), y: y + r(-3, 3), depth, vx: vx + r(-16, 16), vy: vy + r(-14, 14), g: 420, life: r(.35, .6), size: r(2, 4), colour: c || '150,205,240' }));
+  E.drops = (scene, x, y, vx, vy, n, depth, c, floor) => many(n || 3, () => add({ scene, kind: 'drop', x: x + r(-3, 3), y: y + r(-3, 3), depth, vx: vx + r(-16, 16), vy: vy + r(-14, 14), g: 420, life: r(.35, .6), size: r(2, 4), colour: c || '150,205,240', floor }));
   E.splash = (scene, x, y, n, s) => many(n || 26, () => { const a = r(-2.6, -.5), v = r(90, 330) * (s || 1); add({ scene, kind: 'drop', x: x + r(-18, 18), y, depth: y + 40, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 620, life: r(.6, 1.15), size: r(3, 8) * (s || 1), colour: '196,228,250' }); });
   E.ring = (scene, x, y, s) => add({ scene, kind: 'ring', x, y, life: 1.3, size: s || 26, grow: 60, flat: true });
   E.petalBurst = (scene, x, y, n, dir) => many(n || 40, () => add({ scene, kind: 'petal', x: x + r(-50, 50), y: y + r(-40, 20), depth: y + 60, vx: r(40, 300) * (dir || 1) + r(-60, 60), vy: r(-190, 10), g: 90, drag: 1.7, life: r(1.4, 3), size: r(4, 8), spin: r(-6, 6), colour: F.pickAny(['#f06aa0', '#ffd4e4', '#fff', '#d83a78', '#f7c948']) }));
@@ -22,7 +22,7 @@
   E.star = star;
 
   E.update = function (dt) {
-    for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; p.t += dt; if (p.t >= p.life) { P[i] = P[P.length - 1]; P.pop(); continue; } p.vy += p.g * dt; if (p.drag) { const k = Math.exp(-p.drag * dt); p.vx *= k; p.vy *= k; } p.x += p.vx * dt + (p.wob ? Math.sin(p.t * 5) * p.wob * dt * 9 : 0); p.y += p.vy * dt; p.a += p.spin * dt; p.size += p.grow * dt; }
+    for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; p.t += dt; if (p.t >= p.life || (p.floor && p.y > p.floor)) { P[i] = P[P.length - 1]; P.pop(); continue; } p.vy += p.g * dt; if (p.drag) { const k = Math.exp(-p.drag * dt); p.vx *= k; p.vy *= k; } p.x += p.vx * dt + (p.wob ? Math.sin(p.t * 5) * p.wob * dt * 9 : 0); p.y += p.vy * dt; p.a += p.spin * dt; p.size += p.grow * dt; }
     const ease = (n, to, s) => { E[n] += F.clamp(to - E[n], -dt * s, dt * s); };
     ease('fire', E.fireLit ? 1 : 0, .8); ease('foam', E.washing ? 1 : 0, E.washing ? .28 : .35); ease('flash', 0, 2.2);
     if (E.bloom > 0) E.bloom = Math.max(0, E.bloom - dt / 90); if (E.wilt > 0) E.wilt = Math.max(0, E.wilt - dt / 60);
@@ -48,7 +48,7 @@
   };
   E.doFlash = (scene, x, y) => { E.flash = 1; E.flashScene = scene; E.fx = x; E.fy = y; };
   /** A muddy footprint, or a scrap of paint, left on the floor. */
-  E.track = (scene, x, y, flip, colour) => { if (E.tracks.length < 90) E.tracks.push({ scene, x, y, flip, colour: colour || '74,52,28', a: r(.45, .7) }); };
+  E.track = (scene, x, y, flip, colour, size) => { if (E.tracks.length < 90) E.tracks.push({ scene, x, y, flip, size: size || 1, colour: colour || '74,52,28', a: size > 1 ? r(.7, .9) : r(.45, .7) }); };
   E.wipeTracks = (test) => E.tracks.forEach(t => { if (t.fade === undefined && (!test || test(t))) t.fade = .5; });
 
   // ---- things painted straight on to the scenery ------------------------------------------------------------------
@@ -64,19 +64,23 @@
       F.door.draw(ctx, 'outside'); water(ctx, t);
       if (E.crack) { ctx.save(); ctx.strokeStyle = 'rgba(20,16,24,.95)'; ctx.fillStyle = 'rgba(16,12,20,.92)'; ctx.lineWidth = 1.5; ctx.beginPath(); [[798, 640], [812, 648], [828, 638], [823, 656], [838, 668], [820, 672], [816, 688], [806, 674], [790, 680], [798, 662], [784, 652]].forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.closePath(); ctx.fill(); for (const [a, b, c, d] of [[828, 638, 846, 622], [838, 668, 858, 674], [784, 652, 768, 640], [790, 680, 776, 694], [816, 688, 820, 702]]) { ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); } ctx.restore(); }
     }
-    for (const k of E.tracks) if (k.scene === scene) { ctx.save(); ctx.globalAlpha = k.a * (k.fade === undefined ? 1 : k.fade * 2); const s = F.fhAt(scene, k.y) / 260; ctx.translate(k.x, k.y); ctx.scale(s * (k.flip ? -1 : 1), s); ctx.fillStyle = `rgba(${k.colour},1)`; ell(ctx, 0, 0, 13, 7); ctx.fill(); for (const [a, b] of [[14, -6], [17, 0], [14, 6]]) { ell(ctx, a, b, 5, 2.6, b * .06); ctx.fill(); } ctx.restore(); }
+    for (const k of E.tracks) if (k.scene === scene) { ctx.save(); ctx.globalAlpha = k.a * (k.fade === undefined ? 1 : k.fade * 2); const s = F.fhAt(scene, k.y) / 260 * (k.size || 1); ctx.translate(k.x, k.y); ctx.scale(s * (k.flip ? -1 : 1), s); ctx.fillStyle = `rgba(${k.colour},1)`; ell(ctx, 0, 0, 13, 7); ctx.fill(); for (const [a, b] of [[14, -6], [17, 0], [14, 6]]) { ell(ctx, a, b, 5, 2.6, b * .06); ctx.fill(); } ctx.restore(); }
     for (const p of P) if (p.flat && p.scene === scene) drawBit(ctx, p);
   };
+  // Tongues of flame over the painted coals, each one drawn as layers from red-orange outside to pale yellow within
+  const LICKS = [['232,72,18', 1, .62], ['250,140,30', .74, .80], ['255,206,72', .50, .88], ['255,246,196', .28, .9]];
   function flames(ctx, t) {
-    ctx.save(); ctx.globalAlpha = E.fire; ctx.globalCompositeOperation = 'screen';
+    ctx.save(); ctx.globalAlpha = E.fire;
     ctx.save(); F.polyPath(ctx, [[153, 548], [163, 522], [230, 474], [292, 428], [312, 424], [311, 590], [262, 640], [205, 676], [155, 676]]); ctx.clip();
-    for (let i = 0; i < 8; i++) {
-      const x = 170 + i * 14, h = (66 + 40 * Math.sin(i * 1.9 + 1)) * (1 + .22 * Math.sin(t * (7 + i) + i * 2)), w = 16 + 5 * Math.sin(t * 5 + i), sway = Math.sin(t * 4.3 + i * 1.3) * 9, y = 668 - i * 8;
-      const g = ctx.createLinearGradient(0, y, 0, y - h); g.addColorStop(0, 'rgba(255,200,90,0)'); g.addColorStop(.22, 'rgba(255,206,96,.42)'); g.addColorStop(.5, 'rgba(255,136,30,.42)'); g.addColorStop(1, 'rgba(230,50,10,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x - w, y); ctx.quadraticCurveTo(x - w * .9, y - h * .5, x + sway, y - h); ctx.quadraticCurveTo(x + w, y - h * .45, x + w, y); ctx.closePath(); ctx.fill();
+    for (let i = 0; i < 6; i++) {
+      const n = Math.sin(t * (5.3 + i * .9) + i * 2.1) * .6 + Math.sin(t * (9.1 + i * .7) + i * 4.2) * .4, x = 188 + i * 12.5, y = 662 - i * 6.5, h = (74 + 34 * Math.sin(i * 2.4 + .5)) * (1 + .26 * n), w = 15 + 4 * Math.sin(i * 1.7 + 1), sway = 9 * Math.sin(t * 3.1 + i * 1.9) + n * 5;
+      for (const [c, k, a] of LICKS) {
+        const W = w * (.35 + .65 * k), H = h * k, g = ctx.createLinearGradient(0, y + 6, 0, y - H); g.addColorStop(0, `rgba(${c},${a * .5})`); g.addColorStop(.3, `rgba(${c},${a})`); g.addColorStop(.75, `rgba(${c},${a * .8})`); g.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = g;
+        ctx.beginPath(); ctx.moveTo(x, y + 8); ctx.bezierCurveTo(x - W * 1.5, y + 4, x - W * 1.1, y - H * .42, x + sway * k * .5 - W * .2, y - H * .62); ctx.quadraticCurveTo(x + sway * k * .8, y - H * .82, x + sway * k, y - H); ctx.quadraticCurveTo(x + sway * k + W * .3, y - H * .70, x + W * .8, y - H * .44); ctx.bezierCurveTo(x + W * 1.4, y - H * .2, x + W * 1.4, y + 4, x, y + 8); ctx.fill();
+      }
     }
-    ctx.restore();
-    const f = 1 + .05 * Math.sin(t * 9) + .04 * Math.sin(t * 14.3), g = ctx.createRadialGradient(250, 680, 20, 300, 720, 480 * f); g.addColorStop(0, 'rgba(255,160,60,.22)'); g.addColorStop(.5, 'rgba(255,130,40,.10)'); g.addColorStop(1, 'rgba(255,100,20,0)'); ctx.fillStyle = g; ctx.fillRect(-300, 100, 1200, 1200); ctx.restore();
+    ctx.restore(); ctx.globalCompositeOperation = 'screen';
+    const f = 1 + .05 * Math.sin(t * 9) + .04 * Math.sin(t * 14.3), g = ctx.createRadialGradient(250, 680, 20, 300, 720, 480 * f); g.addColorStop(0, 'rgba(255,140,50,.16)'); g.addColorStop(.5, 'rgba(255,130,40,.10)'); g.addColorStop(1, 'rgba(255,100,20,0)'); ctx.fillStyle = g; ctx.fillRect(-300, 100, 1200, 1200); ctx.restore();
   }
   function sink(ctx, t) {
     const s = F.scenes.inside.marks.sinkTop, D = F.art.sprites.plates; ctx.save();

@@ -23,7 +23,7 @@
     wrapping: { name: 'Wrapping paper', sprite: 'wrapping', w: .30, pt: [.5, .5], hand: [.20, .16], sound: 'paper', drop: 'paper' },
     cup2: { name: 'Teacup', sprite: 'teacup', w: .19, at: 'grip', hand: [.20, .14] },
     slice: { name: 'Slice of cake', sprite: 'cakeslice', w: .19, pt: [.5, .62], hand: [.18, .10], drop: 'put' },
-    candle: { name: 'Candle', sprite: 'candle', w: .032, pt: [.5, .9], hand: [.20, .10] },
+    candle: { name: 'Candle', sprite: 'candle', w: .045, pt: [.5, .9], hand: [.20, .10] },
     brush: { name: 'Brush', sprite: 'handbrush', w: .26, at: 'grip', hand: [.22, .28] }
   };
   F.things = {};
@@ -51,7 +51,7 @@
     if (k.draw === 'rod') { drawRod(ctx, t, fh); return; }
     if (k.draw === 'barrow') { F.drawBarrow(ctx, t, fh); return; }
     const name = spriteOf(t), s = F.art.sprites[name]; if (!s) return; let w = k.w * fh; if (t.state === 'crumpled') w *= .92; if (name === 'teacup_full') w *= 1; const q = w / s.w;
-    if (!t.on) shadow(ctx, t.x, t.y + 1, w * (k.centre ? .62 : .95), .24 * F.clamp(1 - (t.z + (t.hop || 0)) / fh, .15, 1));
+    if (!t.on && !t.sill) shadow(ctx, t.x, t.y + 1, w * (k.centre ? .62 : .95), .24 * F.clamp(1 - (t.z + (t.hop || 0)) / fh, .15, 1));
     const p = k.centre ? [s.w / 2, s.h / 2] : (s.pts && s.pts.base) || [s.w / 2, s.h], yy = k.centre ? y - w * .47 : y;
     const sq = t.squash ? 1 - .34 * t.squash : 1; F.drawSprite(ctx, name, t.x, yy + (k.centre ? w * .47 * (1 - sq) : 0), q, { pt: p, rot: t.rot || 0, flip: !k.centre && t.flip, sx: 1 / sq, sy: sq });
     if (t.tint) { ctx.save(); ctx.globalAlpha *= .85; for (let i = 0; i < 3; i++) splodge(ctx, t.x + (i - 1) * w * .22, yy - (k.centre ? 0 : w * .12) + (i % 2) * w * .10, w * .10, t.tint); ctx.restore(); }
@@ -81,7 +81,7 @@
     if (k.glitter) F.effects.glint(g, .1, -.1, .5, 1);
   };
   /** Something used for a moment and not really carried: a slice of cake, an open newspaper, a paintbrush. want.prop = {sprite, w, pt or at, rot, over} */
-  F.drawProp = function (g, a, mode) { const p = a.want.prop; if (mode !== (p.over ? 'over' : 'under') && mode !== 'hang') return; const s = F.art.sprites[p.sprite]; if (!s) return; F.drawSprite(g, p.sprite, p.dx || 0, p.dy || 0, p.w / s.w, { pt: p.pt || (s.pts && s.pts[p.at || 'grip']), rot: (p.rot || 0) * Math.PI / 180, flip: p.flip }); if (p.paint) { g.fillStyle = p.paint; g.beginPath(); g.ellipse(p.tipx || .04, p.tipy || -.16, .02, .03, 0, 0, TAU); g.fill(); } };
+  F.drawProp = function (g, a, mode) { const p = a.want.prop; if (mode !== (p.over ? 'over' : 'under') && mode !== 'hang') return; const s = F.art.sprites[p.sprite]; if (!s) return; let pt = p.pt || (s.pts && s.pts[p.at || 'grip']), flip = p.flip; if (p.print && a.turn < 0) { pt = [s.w - pt[0], pt[1]]; flip = !flip; } F.drawSprite(g, p.sprite, p.dx || 0, p.dy || 0, p.w / s.w, { pt, rot: (p.rot || 0) * Math.PI / 180, flip }); if (p.paint) { g.fillStyle = p.paint; g.beginPath(); g.ellipse(p.tipx || .04, p.tipy || -.16, .02, .03, 0, 0, TAU); g.fill(); } };
 
   // ---- the fishing rod: a bamboo pole that bends -------------------------------------------------------------------
   function pole(ctx, x0, y0, x1, y1, bend, w) {
@@ -110,6 +110,7 @@
   F.furniture = function (scene) {
     if (scene !== 'inside') return []; const out = [], S = F.art.sprites, spots = F.scenes.inside.spots;
     for (const [n, x, y, spot, k] of chairs) { const d = spots[spot].depth, put = q => c => { const s = S[q]; c.drawImage(s.img, x, y, s.w * k, s.h * k); }; out.push({ y: d - .5, draw: c => { shadow(c, x + 150, y + 306, 270, .30); put(n)(c); } }, { y: d + 1, draw: put(n + '_front') }); }
+    out.push({ y: 304, draw: c => { shadow(c, 992, 306, 70, .28); F.drawSprite(c, 'stool', 992, 304, .42); } });
     out.push({ y: 726, draw: c => { shadow(c, 766, 728, 126, .3); F.drawSprite(c, 'sidetable', 764, 726, .43); } });
     out.push({ y: 1092, draw: c => { shadow(c, 846, 1092, 330, .32); F.drawSprite(c, 'roundtable', 845, 1092, .85); } });
     return out;
