@@ -36,7 +36,7 @@ button, select { font: inherit; color: inherit; cursor: pointer; }
 .card { max-width: 620px; padding: 22px 28px 26px; border: 3px solid var(--edge); border-radius: 26px; background: var(--cream); color: var(--ink); box-shadow: 0 18px 50px rgba(0, 0, 0, .5); } .card h2 { margin: 0 0 10px; font-size: 27px; }
 .hands { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; } .hands li { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: center; } .hands canvas { width: 76px; height: 76px; } .hands p { margin: 0; } .hands b { display: block; }
 .keys { font-size: 14px; color: #6b4a34; line-height: 2; } kbd { font: 600 13px/1 var(--font); padding: 3px 7px; border: 1px solid #b89a78; border-bottom-width: 3px; border-radius: 6px; background: #fff; color: var(--ink); }
-.finger { display: none; } @media (hover: none) { .mouse, .keys { display: none; } p.finger { display: block; } span.finger { display: inline; } }
+.finger { display: none; } .by-finger .mouse, .by-finger .keys { display: none; } .by-finger p.finger { display: block; } .by-finger span.finger { display: inline; }
 .done { display: block; margin: 4px auto 0; padding: 10px 30px; border: 0; border-radius: 22px; background: #b94e12; color: #fff; font-weight: 700; font-size: 18px; }
 
 /* the designer's view */

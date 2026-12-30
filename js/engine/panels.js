@@ -363,6 +363,10 @@
       else F.story.skipTo(+n);
     });
     sound(remember('sound') !== 'off');
+    // the help speaks of clicking or of tapping: a guess to begin with, then whichever the player really does
+    const byFinger = yes => document.body.classList.toggle('by-finger', yes);
+    byFinger(matchMedia('(hover: none)').matches);
+    for (const kind of ['pointerdown', 'pointermove']) addEventListener(kind, e => byFinger(e.pointerType === 'touch'), true);
     addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey || /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
       const k = e.key.toLowerCase(),
