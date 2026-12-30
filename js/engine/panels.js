@@ -18,7 +18,7 @@
   // ---- help -------------------------------------------------------------------------------------------------------------------
   function help(open) {
     const h = $('#help'); if (open === !h.hidden) return; h.hidden = !open;
-    if (open) { if (F.game.state === 'play' && !F.game.paused) { pausedByHelp = true; F.game.paused = true; } $$('#help canvas').forEach(c => { const d = Math.min(2, window.devicePixelRatio || 1), g = c.getContext('2d'), f = c.dataset.hand; c.width = 76 * d; c.height = 76 * d; g.scale(d, d); const at = { open: [38, 34], tap: [30, 62], beckon: [38, 34], point: [14, 14] }[f]; F.hand.draw(g, f, at[0], at[1], 58, 1, {}); }); $('#help .done').focus(); }
+    if (open) { if (F.game.state === 'play' && !F.game.paused) { pausedByHelp = true; F.game.paused = true; } $$('#help canvas').forEach(c => { const d = Math.min(2, window.devicePixelRatio || 1), g = c.getContext('2d'), f = c.dataset.hand; c.width = 76 * d; c.height = 76 * d; g.scale(d, d); const at = { open: [38, 34], tap: [30, 62], beckon: [38, 34], point: [14, 14] }[f]; F.hand.draw(g, f, at[0], at[1], 58, 1, {}); }); $('#help .done').focus({ preventScroll: true }); h.scrollTop = 0; }
     else if (pausedByHelp) { pausedByHelp = false; F.game.paused = false; } chip();
   }
 

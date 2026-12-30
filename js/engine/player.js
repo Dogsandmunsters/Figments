@@ -60,7 +60,8 @@
     const now = F.game.time, lead = F.game.lead, G = F.game; P.world = F.toWorld(P.x, P.y); P.press = Math.max(0, P.press - dt * 5); if (P.down) P.press = Math.max(P.press, .8); P.pings = P.pings.filter(p => (p.t += dt) < .7);
     if (lead && lead.after && !(lead.act && lead.act.must)) { lead.after = false; if (P.mode === 'beckon') lead.start('Follow The Hand', X['Follow The Hand'](lead), { rank: 9, why: 'tapped' }); }
     if (P.mode === 'beckon' && lead && !lead.act && !lead.after) lead.start('Follow The Hand', X['Follow The Hand'](lead), { rank: 9, quiet: true });
-    const o = P.over = P.seen ? under(...P.world) : null; P.form = P.mode === 'open' ? (o ? (o.cue.type === 'place' ? 'point' : 'tap') : 'open') : (o && !o.self ? 'point' : 'beckon');
+    const o = P.over = P.seen && (!P.touch || P.down) ? under(...P.world) : null;      // a finger only points while it is down
+    P.form = P.mode === 'open' ? (o ? (o.cue.type === 'place' ? 'point' : 'tap') : 'open') : (o && !o.self ? 'point' : 'beckon');
     P.alpha += ((P.seen && (!P.touch || P.down || now - P.movedAt < 1.4 || P.mode === 'beckon') ? 1 : 0) - P.alpha) * Math.min(1, dt * 10);
     if (V.scene !== 'outside' || G.fading) return; const idle = now - P.movedAt;
     if (G.watch) { if (G.watch.scene === 'outside') F.scrollTo(dt, G.watch.x, G.watch.y - 60, true); return; }

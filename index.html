@@ -17,6 +17,7 @@
   <div class="choices">
     <button data-play="story"><img src="assets/props/gift2.webp" alt=""><b>Filbert’s birthday</b><span>A story that needs your help</span></button>
     <button data-play="free"><img src="assets/props/football.webp" alt=""><b>Just play</b><span>See what they get up to</span></button>
+    <p class="sideways">Turn your phone sideways for a bigger picture</p>
   </div>
 </section>
 
@@ -33,10 +34,10 @@
   <div class="card">
     <h2 id="help-title">How to play</h2>
     <ul class="hands">
-      <li><canvas data-hand="open"></canvas><p><b>Move the hand</b> to look about. The garden scrolls with it.</p></li>
-      <li><canvas data-hand="tap"></canvas><p><b>Click on a friend.</b> He looks up to see what you want.</p></li>
-      <li><canvas data-hand="beckon"></canvas><p><b>Lead him about.</b> He comes wherever the hand goes, and the others tag along.</p></li>
-      <li><canvas data-hand="point"></canvas><p><b>Point at something and click.</b> He goes and does something with it.</p></li>
+      <li><canvas data-hand="open"></canvas><p class="mouse"><b>Move the hand</b> to look about. The garden scrolls with it.</p><p class="finger"><b>Drag to an edge</b> to look about the garden.</p></li>
+      <li><canvas data-hand="tap"></canvas><p><b><span class="mouse">Click on</span><span class="finger">Tap</span> a friend.</b> He looks up to see what you want.</p></li>
+      <li><canvas data-hand="beckon"></canvas><p><b>Lead him about.</b> He comes wherever <span class="mouse">the hand goes</span><span class="finger">you tap</span>, and the others tag along.</p></li>
+      <li><canvas data-hand="point"></canvas><p><b><span class="mouse">Point at something and click.</span><span class="finger">Then tap something.</span></b> He goes and does something with it.</p></li>
     </ul>
     <p>Leave them alone and they find things to do for themselves. In the birthday story, a ghostly hand shows where your help is wanted, but you can lead them off to play at any time; the story waits.</p>
     <p class="keys"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> watch Filbert, Clyde or Drizzle, like a film &nbsp; <kbd>Esc</kbd> let go &nbsp; <kbd>Space</kbd> pause &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>D</kbd> designer’s view</p>
