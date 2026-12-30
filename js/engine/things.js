@@ -53,7 +53,7 @@
     const name = spriteOf(t), s = F.art.sprites[name]; if (!s) return; let w = k.w * fh; if (t.state === 'crumpled') w *= .92; if (name === 'teacup_full') w *= 1; const q = w / s.w;
     if (!t.on) shadow(ctx, t.x, t.y + 1, w * (k.centre ? .62 : .95), .24 * F.clamp(1 - (t.z + (t.hop || 0)) / fh, .15, 1));
     const p = k.centre ? [s.w / 2, s.h / 2] : (s.pts && s.pts.base) || [s.w / 2, s.h], yy = k.centre ? y - w * .47 : y;
-    F.drawSprite(ctx, name, t.x, yy, q, { pt: p, rot: t.rot || 0, flip: !k.centre && t.flip });
+    const sq = t.squash ? 1 - .34 * t.squash : 1; F.drawSprite(ctx, name, t.x, yy + (k.centre ? w * .47 * (1 - sq) : 0), q, { pt: p, rot: t.rot || 0, flip: !k.centre && t.flip, sx: 1 / sq, sy: sq });
     if (t.tint) { ctx.save(); ctx.globalAlpha *= .85; for (let i = 0; i < 3; i++) splodge(ctx, t.x + (i - 1) * w * .22, yy - (k.centre ? 0 : w * .12) + (i % 2) * w * .10, w * .10, t.tint); ctx.restore(); }
     if (k.extra) { const e = F.art.sprites[k.extra]; if (k.extra === 'handbrush') F.drawSprite(ctx, 'handbrush', t.x + (t.flip ? -1 : 1) * w * .15, y - w * .10, fh * .25 / e.w, { at: 'base', rot: t.flip ? .25 : -.25, flip: t.flip }); else F.drawSprite(ctx, 'paintbrush', t.x + w * .12, y - w * .72, fh * .20 / e.h, { at: 'grip', rot: .55 }); }
     if (t.kind === 'cake') F.drawCakeBits(ctx, t, t.x, y, q);
@@ -73,7 +73,7 @@
     if (mode !== front && mode !== 'hang') return;
     const name = k.held || spriteOf(t), s = F.art.sprites[name]; if (!s) return; const w = k.heldW || k.w, q = w / s.w, r = ((a.want.holdRot === undefined ? k.rot || 0 : a.want.holdRot)) * Math.PI / 180;
     const f = k.heldPt || k.pt, at = k.centre ? [s.w / 2, s.h / 2] : f ? [f[0] * s.w, f[1] * s.h] : s.pts && s.pts[k.at];
-    F.drawSprite(g, name, .01, k.centre ? -.01 : 0, q, { pt: at, rot: r });
+    F.drawSprite(g, name, .01, (k.centre ? -.01 : 0) - (t.up || 0), q, { pt: at, rot: r, sx: t.sx || 1 });
     if (t.tint) for (let i = 0; i < 2; i++) splodge(g, (i - .5) * w * .4, -w * .05 + i * w * .16, w * .11, t.tint);
     if (k.extra === 'handbrush') F.drawSprite(g, 'handbrush', .06, -.02, .24 / F.art.sprites.handbrush.w, { at: 'grip', rot: -.5 });
     if (k.extra === 'paintbrush' && !a.want.brushOut) F.drawSprite(g, 'paintbrush', .03, .06, .18 / F.art.sprites.paintbrush.h, { at: 'grip', rot: .5 });
@@ -112,20 +112,20 @@
     out.push({ y: 1092, draw: c => { shadow(c, 846, 1092, 330, .32); F.drawSprite(c, 'roundtable', 845, 1092, .85); } });
     return out;
   };
-  F.tables = { tea: { scene: 'inside', x: 764, y: 726, z: 68, standAt: [858, 744] }, round: { scene: 'inside', x: 845, y: 1092, z: 126 } };
+  F.tables = { tea: { scene: 'inside', x: 764, y: 726, z: 68, standAt: [858, 744], stands: [[858, 744], [672, 748]] }, round: { scene: 'inside', x: 845, y: 1092, z: 126, stands: [[652, 1046], [1036, 1046], [700, 1008], [985, 1008]] } };
   F.putOn = function (t, table, dx, dy) { const b = F.tables[table]; if (t.by) { t.by.carry = null; t.by = null; } Object.assign(t, { scene: b.scene, x: b.x + dx, y: b.y, z: b.z + (dy || 0), on: table, over: .3 + (dy || 0) * -.002, gone: false, hidden: false, flip: false }); };
 
   // ---- Filbert's front door -----------------------------------------------------------------------------------------------------
   F.DOOR_COLOURS = [['green', 'rgb(150,212,140)'], ['blue', 'rgb(120,176,236)'], ['red', 'rgb(236,104,92)'], ['yellow', 'rgb(250,214,96)'], ['purple', 'rgb(186,136,226)'], ['orange', 'rgb(250,162,82)'], ['pink', 'rgb(250,164,196)'], ['turquoise', 'rgb(104,214,206)']];
   F.door = {
-    open: 0, colour: 0, users: new Set(),
+    open: 0, colour: 0, next: 0, mix: 0, users: new Set(),
     hold(a) { if (!this.users.size && this.open < .1) F.audio.sfx('doorOpen', { vol: F.view.scene === a.scene ? 1 : .8, pan: F.view.scene === 'inside' ? .7 : 0 }); this.users.add(a); }, release(a) { this.users.delete(a); },
     update(dt) { const was = this.open; this.open = F.clamp(this.open + (this.users.size ? 1 : -1) * dt * 3.2, 0, 1); if (was > 0 && this.open === 0) F.audio.sfx('doorClose', { pan: F.view.scene === 'inside' ? .7 : 0 }); },
     draw(ctx, scene) {
       const inside = scene === 'inside', n = inside ? 'door_in' : 'door_out', s = F.art.sprites[n], [x, y, w, h] = inside ? [1310, 320, 190, 465] : [980, 585, 100, 135], im = F.tinted(n, F.DOOR_COLOURS[this.colour][1]), tr = F.art.sprites[n + '_trim'], o = F.smooth(this.open), sx = 1 - o * (inside ? .80 : .74); if (!im) return;
       if (!inside && o > .02) { ctx.fillStyle = '#1b0f0a'; ctx.beginPath(); ctx.ellipse(1030, 640, 44, 54, 0, Math.PI, 0); ctx.lineTo(1074, 718); ctx.lineTo(986, 718); ctx.fill(); const g = ctx.createRadialGradient(1030, 690, 4, 1030, 680, 60); g.addColorStop(0, 'rgba(255,190,90,.75)'); g.addColorStop(1, 'rgba(255,150,40,0)'); ctx.fillStyle = g; ctx.fillRect(980, 590, 100, 130); }
       ctx.save(); if (inside) { ctx.translate(x, y); ctx.transform(sx, -o * .10, 0, 1, 0, 0); } else { ctx.translate(x + w, y); ctx.transform(sx, o * .06, 0, 1, 0, 0); ctx.translate(-w, 0); }
-      ctx.drawImage(im, 0, 0, w, h); if (tr && tr.img) ctx.drawImage(tr.img, 0, 0, w, h); if (o > .01) { ctx.globalCompositeOperation = 'source-atop'; } ctx.restore();
+      ctx.drawImage(im, 0, 0, w, h); if (this.mix > 0) { const im2 = F.tinted(n, F.DOOR_COLOURS[this.next][1]), m = this.mix; ctx.drawImage(im2, 0, s.h * (1 - m), s.w, s.h * m, 0, h * (1 - m), w, h * m); } if (tr && tr.img) ctx.drawImage(tr.img, 0, 0, w, h); if (o > .01) { ctx.globalCompositeOperation = 'source-atop'; } ctx.restore();
     }
   };
 })();

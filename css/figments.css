@@ -1,0 +1,6 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #120b08; color: #fff3d6; font: 16px/1.45 "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; }
+#stage { display: block; cursor: none; touch-action: none; }
+#loading { position: fixed; inset: 0; display: grid; place-content: center; gap: 14px; text-align: center; }
+#loading p { margin: 0; font: 700 40px/1 Georgia, "Times New Roman", serif; letter-spacing: .06em; color: #f0a54a; }
+#loading .track { width: 220px; height: 8px; border-radius: 4px; background: #3a2414; overflow: hidden; }
+#bar { width: 0; height: 100%; background: #f0a54a; }

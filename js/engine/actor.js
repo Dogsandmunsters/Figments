@@ -5,9 +5,9 @@
 (function () {
   const F = FIG;
   F.TRAITS = {                                     // speed ratios come from the design notes: 0.81 : 0.9 : 1
-    filbert: { name: 'Filbert', letter: 'F', speed: .90, stride: 1.02, hip: 232 / 745, rest: [-.097, .306], head: .72 },
-    clyde: { name: 'Clyde', letter: 'C', speed: 1.0, stride: 1.18, hip: 197 / 575, rest: [.052, .282], head: .95 },
-    drizzle: { name: 'Drizzle', letter: 'D', speed: .81, stride: .62, hip: 64 / 540, rest: [-.055, .311], head: .74 }
+    filbert: { name: 'Filbert', letter: 'F', speed: .90, stride: 1.02, hip: 232 / 745, rest: [-.097, .306], head: .72, sh: [-.134, .593] },
+    clyde: { name: 'Clyde', letter: 'C', speed: 1.0, stride: 1.18, hip: 197 / 575, rest: [.052, .282], head: .95, sh: [-.066, .696] },
+    drizzle: { name: 'Drizzle', letter: 'D', speed: .81, stride: .62, hip: 64 / 540, rest: [-.055, .311], head: .74, sh: [-.233, .637] }
   };
   const WALK = 1.25;                               // Filbert-heights per second
   const NUM = ['lean', 'head', 'tilt', 'crouch', 'lift', 'tail', 'swing', 'ears'], QUICK = { head: 9, lean: 8, crouch: 9, tilt: 9, lift: 14, tail: 6, swing: 9, ears: 9 };
@@ -21,7 +21,10 @@
     get fh() { return F.fhAt(this.scene, this.y); }
     get tall() { return this.fh * F.PROPORTION[this.who]; }
     headAt() { return [this.x + this.turn * this.fh * .06, this.y + this.hopY - this.fh * (this.head * (this.pose.sit ? .84 : 1) - .16 * this.pose.crouch - .10 * Math.abs(this.pose.lean) / 34)]; }
-    handAt() { const h = this.pose.hand || this.rest; return [this.x + this.turn * this.fh * (h[0] + .02), this.y + this.hopY - this.fh * (this.head - .16 - h[1])]; }
+handAt() { // where the hand is in the world, allowing for leaning and crouching
+      const h = this.pose.hand || this.rest, l = this.pose.lean * Math.PI / 180, x = this.sh[0] + h[0], y = this.sh[1] - h[1] - this.hip, c = Math.cos(l), s = Math.sin(l);
+      return [this.x + this.turn * this.fh * (x * c + y * s), this.y + this.hopY - this.fh * (this.hip + y * c - x * s - .16 * this.pose.crouch)];
+    }
     onScreen(m) { return F.inView(this.scene, this.x, this.y - this.tall / 2, m === undefined ? this.fh * .4 : m); }
     get pan() { return F.clamp((this.x - F.view.x) / F.view.w * 1.4, -1, 1); }
     heard() { return this.scene === F.view.scene ? (this.onScreen(200) ? 1 : .35) : 0; }
@@ -40,7 +43,7 @@
       this.stop(); this.act = Object.assign({ name, gen, rank: 1, must: false, t: 0, cue: '', travel: false }, o); this.leftFor = 0; this.idleFor = 0; this.boredom = 0; this.lastStep = null;
       if (!(o && o.quiet)) F.note(this, (o && o.why ? o.why + ' → ' : '') + name); return this.act;
     }
-    stop() { const a = this.act; if (!a) return; this.act = null; try { a.gen.return(); } catch (e) { F.oops(e, this, a); } this.vx = this.vy = 0; if (!this.act) this.relax(this.seat); }
+    stop() { const a = this.act; if (!a) return; this.act = null; try { a.gen.return(); } catch (e) { F.oops(e, this, a); } this.vx = this.vy = 0; if (!this.act) { if (!this.seat) this.hopY = 0; this.relax(this.seat); } }
     get busy() { return !!this.act; }
 
     update(dt) {
@@ -87,7 +90,6 @@
       if (!this.noShadow) { ctx.save(); ctx.globalAlpha *= .26 * F.clamp(1 + this.hopY / fh * 1.2 - this.pose.lift * .8, .2, 1); ctx.fillStyle = '#1a1420'; ctx.beginPath(); ctx.ellipse(this.x + (this.who === 'clyde' ? -this.turn * fh * .03 : 0), this.y + 1, fh * (this.pose.roll ? .42 : .25), fh * .055, 0, 0, 7); ctx.fill(); ctx.restore(); }
       const face = Math.abs(this.turn) < .22 ? .22 * (this.turn < 0 ? -1 : 1) : this.turn, hold = this.carry && !this.want.stowed ? (g, mode) => F.drawHeld(g, this, mode) : this.want.prop ? (g, mode) => F.drawProp(g, this, mode) : null;
       F.drawPuppet(ctx, this.who, this.x, y, fh, face, this.pose, this.st, hold);
-      if (this.splotch > 0 && this.who === 'drizzle') F.drawSplotch(ctx, this);
       const w = fh * .30, h = this.tall * (this.pose.sit ? .8 : 1); this.box = [this.x - w, y - h, this.x + w, y];
     }
   }
@@ -130,6 +132,10 @@
   /** Go and stand at arm's length from something, facing it. */
   D.beside = function* (a, what, gap, o) {
     if (what.scene && a.scene !== what.scene) yield* D.through(a);
+if (what.on) { // on a table: use the nearest place that nobody is standing in
+      const T = F.tables[what.on], free = T.stands.filter(q => !F.cast.some(b => b !== a && b.scene === a.scene && !b.seat && F.dist(b.x, b.y, q[0], q[1]) < 60)), list = (free.length ? free : T.stands).slice().sort((p, q) => F.dist(p[0], p[1], a.x, a.y) + Math.abs(p[0] - what.x) * .8 - F.dist(q[0], q[1], a.x, a.y) - Math.abs(q[0] - what.x) * .8);
+      yield* D.walk(a, list[0][0], list[0][1], Object.assign({ exact: true }, o)); yield* D.face(a, what.x); return;
+    }
     if (what.standAt) { const s = what.standAt; yield* D.walk(a, s[0], s[1], o); yield* D.face(a, what.x); return; }
     const g = (gap || .36) * F.fhAt(a.scene, what.y), side = what.side || (a.x < what.x ? -1 : 1), y = what.y + (what.dy === undefined ? 3 : what.dy); let best = null;
     for (const s of [side, -side]) for (const k of [1, 1.3, .8]) { const x = what.x + s * g * k; if (F.canStand(a.scene, x, y) && !best) best = [x, y]; }

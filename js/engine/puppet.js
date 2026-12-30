@@ -177,7 +177,7 @@
         const S = R.shoulder, sw = (pose.swing || 0) - Math.cos(c) * 6 * w;
         if (tgt) boneArm(ctx, P, R, S, tgt, 'uparm', 'foarm', 'upper', pose.bend); else within(ctx, () => { turn(ctx, sw, S[0], S[1]); layer(ctx, P, 'uparm'); });
         const drawHead = () => {
-          within(ctx, () => { HM(); if (pose.mouth > .04) openMouth(ctx, R.mouth[0], R.mouth[1] - 2 + 5 * pose.mouth, 20, 4 + 10 * pose.mouth, -20); layer(ctx, P, 'head'); const l = pose.lid === undefined ? 0 : pose.lid; if (l > .72) layer(ctx, P, 'blink'); else if (l > .22) layer(ctx, P, 'lid'); });
+          within(ctx, () => { HM(); if (pose.mouth > .04) openMouth(ctx, R.mouth[0], R.mouth[1] - 2 + 5 * pose.mouth, 20, 4 + 10 * pose.mouth, -20); layer(ctx, P, 'head'); const l = pose.lid === undefined ? 0 : pose.lid; if (l > .72) layer(ctx, P, 'blink'); else if (l > .22) layer(ctx, P, 'lid'); if (st.splotch) { ctx.fillStyle = '#2f74d8'; ctx.beginPath(); ctx.ellipse(140, 274, 22, 16, -.9, 0, 7); ctx.fill(); ctx.fillStyle = '#5b9bf0'; ctx.beginPath(); ctx.ellipse(136, 268, 8, 5, -.9, 0, 7); ctx.fill(); } });
           within(ctx, () => { HM(); turn(ctx, ear + (pose.ears || 0), R.ear[0], R.ear[1]); layer(ctx, P, 'ear'); });
         };
         const under = () => { if (held && tgt) held(ctx, tgt, unit, 'under'); };

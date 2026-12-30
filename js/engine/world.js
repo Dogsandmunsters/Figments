@@ -93,6 +93,7 @@
     if (F.effects) F.effects.items(V.scene, ctx).forEach(f => items.push(f));
     items.sort((p, q) => p.y - q.y); items.forEach(i => { ctx.save(); i.draw(ctx); ctx.restore(); });
     if (F.effects) F.effects.over(ctx, V.scene);
+    if (F.player && F.player.drawWorld) F.player.drawWorld(ctx);
     if (F.drawBubbles) F.drawBubbles(ctx);
     if (F.designer && F.designer.on) F.designer.drawWorld(ctx);
     ctx.restore();

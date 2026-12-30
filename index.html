@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Figments</title>
+<meta name="claude:search" content="A playable browser prototype of Figments, a storytelling game for young children. Filbert the squirrel, Clyde the fox and Drizzle go about their day in a garden and a house inside an oak tree. The player guides them with a hand: tap a character, beckon him over, point something out. Includes the birthday storyline and free play.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/figments.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Figments: a garden and a house where three animal friends live"></canvas>
+<div id="loading"><p>Figments</p><div class="track"><div id="bar"></div></div></div>
+<div id="ui"></div>
+
+<script src="js/engine/core.js"></script>
+<!-- things a designer might change -->
+<script src="js/data/settings.js"></script>
+<script src="js/data/places.js"></script>
+<script src="js/data/cues.js"></script>
+<script src="js/data/art.js"></script>
+<!-- the engine -->
+<script src="js/engine/assets.js"></script>
+<script src="js/engine/audio.js"></script>
+<script src="js/engine/hands.js"></script>
+<script src="js/engine/world.js"></script>
+<script src="js/engine/puppet.js"></script>
+<script src="js/engine/actor.js"></script>
+<script src="js/engine/things.js"></script>
+<script src="js/engine/effects.js"></script>
+<script src="js/engine/acts.js"></script>
+<script src="js/engine/events.js"></script>
+<script src="js/engine/director.js"></script>
+<script src="js/engine/player.js"></script>
+<script src="js/engine/ui.js"></script>
+<script src="js/main.js"></script>
+<script>FIG.boot();</script>
+</body>
+</html>
