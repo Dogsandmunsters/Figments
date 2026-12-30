@@ -213,21 +213,6 @@
     return i === 2 ? want : LINE[i + Math.sign(2 - i)];
   }
 
-  const gaze = (dx, dy) =>
-    Math.abs(dx) < 62
-      ? dy < -56
-        ? 'up'
-        : dy > 56
-          ? 'down'
-          : 'look'
-      : dx < 0
-        ? dx < -112
-          ? 'left'
-          : 'left1'
-        : dx > 118
-          ? 'right'
-          : 'right1';
-
   function watchTheHand(dt) {
     const s = B.s,
       t = B.t,
@@ -271,7 +256,7 @@
       s.end = theirs || q < 16 ? s.end : Math.min(s.end, s.tap + 23); // nobody about: no need to play the whole tune
       s.end = Math.max(s.end, s.tap + 23);
       const left = s.end - t;
-      want = q < 1.1 ? 'look' : left < 5.4 ? 'look' : gaze(s.gx, s.gy);
+      want = q < 1.1 || left < 5.4 ? 'look' : F.rug.lookTo(F.rug.headAt()[0] + s.gx, F.rug.headAt()[1] + s.gy);
       if (s.blinkAt > t - 0.9 || (left < 4.4 && left > 3.3)) want = 'blink'; // a slow blink, which is how a cat says thank you
       if (q > 1.2 && q < 2) want = 'cross';
     }

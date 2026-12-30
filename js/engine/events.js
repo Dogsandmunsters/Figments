@@ -57,6 +57,14 @@
     point: () => [rug.x - 88, rug.y - 14],
     headAt: () => [rug.x - 88, rug.y - 14],
     onScreen: () => F.inView('outside', rug.x, rug.y, 40),
+    /** Which way to turn his head to see a place in the garden. */
+    lookTo(x, y) {
+      const [hx, hy] = rug.headAt(),
+        dx = x - hx,
+        dy = y - hy;
+      if (Math.abs(dx) < 62) return dy < -56 ? 'up' : dy > 56 ? 'down' : 'look';
+      return dx < 0 ? (dx < -112 ? 'left' : 'left1') : dx > 118 ? 'right' : 'right1';
+    },
     get fh() {
       return 118;
     },
@@ -142,7 +150,7 @@
           return;
         }
       } else if (!h || F.dist(h.x, h.y, rug.x, rug.y) > 800) rug.told = false;
-      const near = F.cast.some(a => a.scene === 'outside' && F.dist(a.x, a.y, out.rugStand[0], out.rugStand[1]) < 95);
+      const near = F.cast.find(a => a.scene === 'outside' && F.dist(a.x, a.y, out.rugStand[0], out.rugStand[1]) < 95);
       if (near && !rug.visited) {
         rug.visited = true;
         rug.busy = 3.4;
@@ -150,9 +158,11 @@
         F.audio.voice('rug', 'purr', { vol: 0.6 });
         F.run(
           (function* () {
-            yield* wait(0.7);
-            rug.state = 'awake';
-            yield* wait(1.6);
+            yield* wait(0.5);
+            for (let t = 0; t < 1.8; t += 0.3) {
+              rug.state = rug.lookTo(...near.headAt()); // he turns his head to whoever it is, and that is all
+              yield* wait(0.3);
+            }
             rug.state = 'look';
             yield* wait(0.8);
             rug.state = 'sleep';

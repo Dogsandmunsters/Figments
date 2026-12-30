@@ -67,6 +67,7 @@
               ? 'Watching ' + G.watch.name
               : '';
     c.hidden = !text;
+    document.body.classList.toggle('bowing', F.bows.on); // the button moves out of the way of the names
     if (text) $('#chip span').textContent = text;
     $('#chip button').textContent = G.paused ? 'Carry on' : F.bows.on ? 'Skip' : 'Stop watching';
   }
