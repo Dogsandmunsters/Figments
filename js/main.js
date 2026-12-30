@@ -12,7 +12,7 @@
     T('rod', 'rod', 'outside', ...O.rod, home('outside', ...O.rod)); T('football', 'football', 'outside', 1300, 950); T('paint', 'paint', 'outside', 1580, 850); T('barrow', 'barrow', 'outside', 1430, 806);
     const A = (w, s, x, y, f) => { const a = new F.Actor(w, s, x, y); a.face = a.turn = f; F.cast.push(a); return a; }; const f = A('filbert', 'inside', ...I.start, -1); A('clyde', 'outside', 1240, 960, -1); A('drizzle', 'outside', 560, 890, 1); G.lead = f; G.state = 'play'; F.setScene('inside');
   };
-  F.freePlay = function () { F.story.stop(); F.setTheStage(); F.things.teacup.state = 'full'; G.mode = 'free'; };
+  F.freePlay = function () { F.story.stop(); F.setTheStage(); const f = F.who('filbert'); f.x = 1020; f.y = 800; F.things.teacup.state = 'full'; G.mode = 'free'; };
 
   // ---- changing between indoors and outdoors: a quick fade -------------------------------------------------------------------
   F.switchView = function (to, x, y) { if (G.fading) return; if (V.scene === to) return; if (x === undefined) { const d = F.scenes.outside.spots.door.stand; x = d[0]; y = d[1]; } G.fading = { to, x, y, t: 0 }; };

@@ -81,5 +81,5 @@
   }
   // a couple of butterflies, for the look of the thing
   const flies = [0, 1, 2].map(i => ({ s: i * 2.1, x: 700 + i * 520, y: 860 - i * 70 }));
-  function butterflies(list) { const t = F.game.time; flies.forEach((b, i) => { const x = b.x + Math.sin(t * .21 + b.s) * 300 + Math.sin(t * .9 + b.s) * 46, y = b.y + Math.sin(t * .33 + b.s * 2) * 110 + Math.sin(t * 2.3 + b.s) * 16, dx = Math.cos(t * .21 + b.s); if (!F.inView('outside', x, y, 40)) return; list.push({ y: y + 60, draw: c => F.drawSprite(c, 'butterfly', x, y, .17 + .02 * i, { pt: [65, 42], sx: .25 + .75 * Math.abs(Math.sin(t * 11 + i)), rot: .35 * dx }) }); }); }
+  function butterflies(list) { const t = F.game.time; flies.forEach((b, i) => { const x = b.x + Math.sin(t * .21 + b.s) * 300 + Math.sin(t * .9 + b.s) * 46, y = b.y + Math.sin(t * .33 + b.s * 2) * 110 + Math.sin(t * 2.3 + b.s) * 16, dx = Math.cos(t * .21 + b.s); if (!F.inView('outside', x, y, 40)) return; list.push({ y: y + 60, draw: c => F.drawSprite(c, 'butterfly', x, y, .21 + .025 * i, { pt: [65, 42], sx: .25 + .75 * Math.abs(Math.sin(t * 11 + i)), rot: .35 * dx }) }); }); }
 })();

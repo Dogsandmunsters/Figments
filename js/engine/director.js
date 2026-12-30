@@ -106,12 +106,13 @@
   }
   function* join(a, b) { yield* D.wait(a, F.rr(.1, .7)); for (let i = 0; i < 12; i++) { const side = a.x < b.x ? -1 : 1, [x, y] = F.nearestGround(b.scene, b.x + side * b.fh * F.rr(1, 1.5), b.y + F.rr(-20, 34)), t0 = F.game.time; if (a.scene !== b.scene) return; yield* D.walk(a, x, y, { run: F.paces(a.scene, a.x, a.y, b.x, b.y) > 5, stop: () => F.game.time - t0 > 1.4 }); if (F.paces(a.scene, a.x, a.y, b.x, b.y) < 1.8 && !b.moving) break; } a.look = b; yield* D.wait(a, .6); }
 
+  const JOURNEY = /^(Go Inside|Go Outside|Follow|Who Did That\?)$/;      // these carry on even while nobody is looking
   // ---- thinking ---------------------------------------------------------------------------------------------------------------------
   function think(a, dt) {
     a.heeded = a.heeded || new Set(); if (a.carry && a.carryLeft !== undefined) a.carryLeft -= dt; const cur = a.act;
     if (a.queue && !(cur && cur.must)) { const q = a.queue; a.queue = null; dir.order(a, q); return; } if (F.story.holds(a)) return;
-    const o = overrides(a); if (o && (!cur || (!cur.must && cur.rank < o.rank))) { a.heeded.add(o.tag); if (a.seat && o.name === 'Watch') { /* he can watch from his chair */ } a.start(o.name, o.gen(), { rank: o.rank, cue: o.cue, why: 'override: ' + o.cue }); return; }
-    const thinking = !cur || (cur.rank === 1 && !cur.must); if (thinking && !(cur && a.seat)) { const p = priorities(a); if (p && !(cur && cur.name === p.name)) { a.start(p.name, p.gen(), { rank: 3, cue: p.cue, why: 'priority: ' + p.cue }); return; } }
+    const o = overrides(a); if (o && (!cur || (!cur.must && cur.rank < o.rank))) { a.heeded.add(o.tag); if (a.seat && o.name === 'Watch') { /* he can watch from his chair */ } a.start(o.name, o.gen(), { rank: o.rank, cue: o.cue, why: 'override: ' + o.cue, travel: JOURNEY.test(o.name) }); return; }
+    const thinking = !cur || (cur.rank === 1 && !cur.must); if (thinking && !(cur && a.seat)) { const p = priorities(a); if (p && !(cur && cur.name === p.name)) { a.start(p.name, p.gen(), { rank: 3, cue: p.cue, why: 'priority: ' + p.cue, travel: JOURNEY.test(p.name) }); return; } }
     if (cur) { if (a.limit && cur.rank <= 2 && !cur.must && !cur.travel && a.boredom > a.limit * 1.25) { F.note(a, 'is bored with ' + cur.name); a.stop(); a.pause = .4; } return; }
     if (a.pause === undefined || a.pause === null) { a.pause = F.rr(.7, 2.3); const c = dir.cuesFor(a).filter(q => q.type !== 'self'); a.scan = c.length ? [F.pick(c), F.pick(c)] : []; }
     a.pause -= dt; if (a.scan && a.scan.length) { const c = a.scan[a.pause > .6 ? 0 : 1] || a.scan[0]; a.look = () => [c.x, c.y - 30]; } if (a.pause > 0) return; a.pause = null; a.look = null;

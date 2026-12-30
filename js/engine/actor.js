@@ -21,7 +21,7 @@
     get fh() { return F.fhAt(this.scene, this.y); }
     get tall() { return this.fh * F.PROPORTION[this.who]; }
     headAt() { return [this.x + this.turn * this.fh * .06, this.y + this.hopY - this.fh * (this.head * (this.pose.sit ? .84 : 1) - .16 * this.pose.crouch - .10 * Math.abs(this.pose.lean) / 34)]; }
-handAt() { // where the hand is in the world, allowing for leaning and crouching
+    handAt() { // where the hand is in the world, allowing for leaning and crouching
       const h = this.pose.hand || this.rest, l = this.pose.lean * Math.PI / 180, x = this.sh[0] + h[0], y = this.sh[1] - h[1] - this.hip, c = Math.cos(l), s = Math.sin(l);
       return [this.x + this.turn * this.fh * (x * c + y * s), this.y + this.hopY - this.fh * (this.hip + y * c - x * s - .16 * this.pose.crouch)];
     }
@@ -132,7 +132,7 @@ handAt() { // where the hand is in the world, allowing for leaning and crouching
   /** Go and stand at arm's length from something, facing it. */
   D.beside = function* (a, what, gap, o) {
     if (what.scene && a.scene !== what.scene) yield* D.through(a);
-if (what.on) { // on a table: use the nearest place that nobody is standing in
+    if (what.on) { // on a table: use the nearest place that nobody is standing in
       const T = F.tables[what.on], free = T.stands.filter(q => !F.cast.some(b => b !== a && b.scene === a.scene && !b.seat && F.dist(b.x, b.y, q[0], q[1]) < 60)), list = (free.length ? free : T.stands).slice().sort((p, q) => F.dist(p[0], p[1], a.x, a.y) + Math.abs(p[0] - what.x) * .8 - F.dist(q[0], q[1], a.x, a.y) - Math.abs(q[0] - what.x) * .8);
       yield* D.walk(a, list[0][0], list[0][1], Object.assign({ exact: true }, o)); yield* D.face(a, what.x); return;
     }

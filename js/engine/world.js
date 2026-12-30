@@ -89,7 +89,7 @@
     for (const n in F.art.sprites) { const o = F.art.sprites[n]; if (o.scene === V.scene && o.img) items.push({ y: o.base, draw: () => ctx.drawImage(o.img, o.at[0], o.at[1]) }); }
     if (F.furniture) F.furniture(V.scene).forEach(f => items.push(f));
     for (const id in F.things) { const t = F.things[id]; if (t.scene === V.scene && !t.by && !t.hidden && !t.gone) items.push({ y: t.y + (t.over || 0), draw: () => F.drawThing(ctx, t) }); }
-    F.cast.forEach(a => { if (a.scene === V.scene && a.alpha > .01) items.push({ y: a.depth === null ? a.y : a.depth, draw: () => a.draw(ctx) }); });
+    F.cast.forEach(a => { if (a.scene === V.scene && a.alpha > .01 && !a.riding) items.push({ y: a.depth === null ? a.y : a.depth, draw: () => a.draw(ctx) }); });
     if (F.effects) F.effects.items(V.scene, ctx).forEach(f => items.push(f));
     items.sort((p, q) => p.y - q.y); items.forEach(i => { ctx.save(); i.draw(ctx); ctx.restore(); });
     if (F.effects) F.effects.over(ctx, V.scene);

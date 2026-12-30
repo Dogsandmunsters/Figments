@@ -91,7 +91,6 @@
     ctx.fillStyle = '#c9a12c'; ctx.strokeStyle = '#4a3308'; ctx.lineWidth = w * .4; const t = .13, rx = F.lerp(x0, x1, t), ry = F.lerp(y0, y1, t); ctx.beginPath(); ctx.arc(rx, ry + w * 1.3, w * 1.7, 0, TAU); ctx.fill(); ctx.stroke();
   }
   function drawRod(ctx, t, fh) { const up = F.isHome(t) || t.lean; if (up) { pole(ctx, t.x, t.y, t.x + fh * .22, t.y - fh * 1.30, [fh * .05, 0], fh * .020); t.box = [t.x - fh * .14, t.y - fh * 1.32, t.x + fh * .30, t.y]; } else { shadow(ctx, t.x + fh * .1, t.y + 2, fh * 1.3, .16); pole(ctx, t.x - fh * .5, t.y, t.x + fh * .72, t.y - fh * .14, [0, -fh * .03], fh * .020); t.box = [t.x - fh * .54, t.y - fh * .26, t.x + fh * .76, t.y + fh * .06]; } }
-  F.rodTip = { x: .62, y: -1.02 };
   function rodInHand(g, a, t) { const p = a.want.rod || { x: .34, y: -1.02, b: 0 }; pole(g, -.05, .16, p.x, p.y, [p.x * .14 - (p.b || 0) * .1, -.05 - (p.b || 0) * .16], .018); }
 
   // ---- the wheelbarrow ------------------------------------------------------------------------------------------------
@@ -99,9 +98,12 @@
     const s = F.art.sprites.wheelbarrow, w = K.barrow.w * fh, q = w / s.w, p = s.pts.base, tip = t.tip || 0; shadow(ctx, t.x, t.y + 1, w * .8, .25); const pivot = [s.w * .80, p[1]];
     const at = f => { ctx.save(); ctx.translate(t.x, t.y); if (t.flip) ctx.scale(-1, 1); ctx.scale(q, q); ctx.translate(pivot[0] - p[0], 0); ctx.rotate(((t.lift || 0) * .10 + tip * 1.05)); ctx.translate(-(pivot[0] - p[0]), 0); ctx.translate(-p[0], -p[1]); f(); ctx.restore(); };
     at(() => ctx.drawImage(s.img, 0, 0)); const r = t.rider;
-    if (r) { const seat = [(s.pts.seat[0] - p[0]) * q * (t.flip ? -1 : 1), (s.pts.seat[1] - p[1]) * q - (t.lift || 0) * fh * .05]; r.x = t.x + seat[0]; r.y = t.y + seat[1] + r.hip * fh + fh * .05; r.drawRiding = true; r.draw(ctx); }
+    if (r) { F.seatRider(t); r.draw(ctx); }
     const f = F.art.sprites.wheelbarrow_front; if (f) at(() => ctx.drawImage(f.img, 0, 0)); t.box = [t.x - w / 2, t.y - s.h * q * 1.02, t.x + w / 2, t.y + 4];
   };
+
+  /** Whoever sits in the barrow goes where the barrow goes. */
+  F.seatRider = function (t) { const r = t.rider, s = F.art.sprites.wheelbarrow, fh = F.fhAt(t.scene, t.y), q = K.barrow.w * fh / s.w, p = s.pts.base; r.x = t.x + (s.pts.seat[0] - p[0]) * q * (t.flip ? -1 : 1); r.y = t.y + (s.pts.seat[1] - p[1]) * q - (t.lift || 0) * fh * .05 + r.hip * fh + fh * .05; };
 
   // ---- furniture (always there) -------------------------------------------------------------------------------------------
   const chairs = [['chair_red', 475, 368, 'redchair', .72], ['chair_green', 858, 347, 'greenchair', .72]];
