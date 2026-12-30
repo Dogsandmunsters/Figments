@@ -164,7 +164,7 @@
     const c = (t + q.p) % 9,
       waving = c > 2 && c < 4.4,
       blink = (t * 0.9 + q.p) % 3.4 < 0.13,
-      w = Math.sin(t * 9) * 0.05,
+      wave = F.waving(q.who, Math.sin(t * 9)),
       pose = {
         walk: 0,
         phase: 0,
@@ -175,11 +175,11 @@
         head: q.who === 'filbert' ? -4 : 0
       };
     if (waving) {
-      pose.hand = [0.2 + w, -0.3];
+      Object.assign(pose, wave);
       pose.lean = -3;
     }
     if (T.going && T.t > 1) {
-      pose.hand = [0.2 + w, -0.34];
+      Object.assign(pose, wave);
       pose.squash = 1 + 0.04 * Math.sin(t * 9);
     }
     const fh = F.fhAt('outside', q.y);
@@ -192,6 +192,31 @@
     ctx.restore();
     F.drawPuppet(ctx, q.who, q.x, q.y, fh, q.face, pose, q);
   }
+
+  /** The willow curtains. part: how far they are drawn apart. go: 0..1 as the boat pushes through them. */
+  T.willows = function (ctx, W, H, t, part, go) {
+    prepare();
+    const tall = H / 820;
+    for (const s of strands) {
+      const near = [0.8, 1, 1.35][s.l],
+        x = s.x * (0.78 + 0.25 * near),
+        side = x < 0 ? -1 : 1,
+        shift = part * (0.75 + 0.55 * near) * (1.05 - Math.abs(x) * 0.45),
+        X = W / 2 + (x + side * shift) * W * 0.56,
+        sway =
+          Math.sin(t * (0.9 - s.l * 0.12) + s.p) * 0.022 +
+          Math.sin(t * 0.37 + s.p * 2) * 0.016 -
+          side * (0.03 + 0.1 * Math.min(1, go * 3)) * near,
+        z = s.s * tall * near * F.lerp(1, 1.25, go),
+        w = s.k.width * z;
+      if (X < -w * 2 || X > W + w * 2) continue;
+      ctx.save();
+      ctx.translate(X, H * s.up - 10);
+      ctx.rotate(sway);
+      ctx.drawImage(s.k, -w / 2, 0, w, s.k.height * z);
+      ctx.restore();
+    }
+  };
 
   T.draw = function (ctx) {
     const V = F.view,
@@ -334,28 +359,7 @@
       F.drawSprite(ctx, 'boat', 0, 0, q, { pt: [b.w / 2, 0] });
       ctx.restore();
     }
-    // the willow curtains: they draw apart a little to begin with, and right away as the boat goes through
-    const part = 0.3 * arrive + 1.25 * go * go,
-      tall = H / 820;
-    for (const s of strands) {
-      const near = [0.8, 1, 1.35][s.l],
-        x = s.x * (0.78 + 0.25 * near),
-        side = x < 0 ? -1 : 1,
-        shift = part * (0.75 + 0.55 * near) * (1.05 - Math.abs(x) * 0.45),
-        X = W / 2 + (x + side * shift) * W * 0.56,
-        sway =
-          Math.sin(t * (0.9 - s.l * 0.12) + s.p) * 0.022 +
-          Math.sin(t * 0.37 + s.p * 2) * 0.016 -
-          side * (0.03 + 0.1 * Math.min(1, go * 3)) * near,
-        z = s.s * tall * near * F.lerp(1, 1.25, go),
-        w = s.k.width * z;
-      if (X < -w * 2 || X > W + w * 2) continue;
-      ctx.save();
-      ctx.translate(X, H * s.up - 10);
-      ctx.rotate(sway);
-      ctx.drawImage(s.k, -w / 2, 0, w, s.k.height * z);
-      ctx.restore();
-    }
+    T.willows(ctx, W, H, t, 0.3 * arrive + 1.25 * go * go, go); // they draw apart a little to begin with, then right away
     const v = ctx.createRadialGradient(W / 2, H * 0.45, H * 0.35, W / 2, H * 0.5, Math.max(W, H) * 0.72);
     v.addColorStop(0, 'rgba(20,26,6,0)');
     v.addColorStop(1, 'rgba(14,20,4,.55)');
@@ -408,6 +412,7 @@
   T.open = function () {
     prepare();
     F.story.on = false;
+    F.bows.stop();
     F.audio.stopMusic(1.2);
     F.audio.ambience(null);
     Object.assign(F.game, { state: 'title', time: 0, lead: null, watch: null, curtain: 0, paused: false });

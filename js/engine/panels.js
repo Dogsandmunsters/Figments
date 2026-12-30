@@ -20,6 +20,8 @@
 
   let pausedByHelp = false;
 
+  const live = () => F.game.state === 'play' || F.game.state === 'bows';
+
   // ---- sound, pause, watching ---------------------------------------------------------------------------------------------
   function sound(on) {
     F.audio.setOn(on);
@@ -55,10 +57,18 @@
   function chip() {
     const G = F.game,
       c = $('#chip'),
-      text = G.state !== 'play' ? '' : G.paused && !pausedByHelp ? 'Paused' : G.watch ? 'Watching ' + G.watch.name : '';
+      text = !live()
+        ? ''
+        : G.paused && !pausedByHelp
+          ? 'Paused'
+          : F.bows.on
+            ? 'Curtain call'
+            : G.watch
+              ? 'Watching ' + G.watch.name
+              : '';
     c.hidden = !text;
     if (text) $('#chip span').textContent = text;
-    $('#chip button').textContent = G.paused ? 'Carry on' : 'Stop watching';
+    $('#chip button').textContent = G.paused ? 'Carry on' : F.bows.on ? 'Skip' : 'Stop watching';
   }
 
   P.chip = chip;
@@ -69,7 +79,7 @@
     if (open === !h.hidden) return;
     h.hidden = !open;
     if (open) {
-      if (F.game.state === 'play' && !F.game.paused) {
+      if (live() && !F.game.paused) {
         pausedByHelp = true;
         F.game.paused = true;
       }
@@ -125,7 +135,8 @@
       F.story
         .read(F.storyScript)
         .map((q, i) => `<option value="${i + 1}">${i + 1}. ${esc(q.title)}</option>`)
-        .join('');
+        .join('') +
+      '<option value="bows">The curtain call</option>';
   }
 
   function mind(a) {
@@ -307,6 +318,7 @@
     close: () => help(false),
     chip: () => {
       if (F.game.paused) pause(false);
+      else if (F.bows.on) F.bows.leave();
       else unwatch();
     },
     ground: () => {
@@ -338,15 +350,16 @@
       F.game.speed = +e.target.value;
     });
     $('#jump').addEventListener('change', e => {
-      const n = +e.target.value;
+      const n = e.target.value;
       e.target.value = '';
       if (!n) return;
       if (F.game.state === 'title') {
         F.title.going = null;
-        F.title.begin('story');
+        F.title.begin(n === 'bows' ? 'free' : 'story');
       }
       F.game.curtain = 0;
-      F.story.skipTo(n);
+      if (n === 'bows') F.bows.start(F.story.read(F.storyScript).bows);
+      else F.story.skipTo(+n);
     });
     sound(remember('sound') !== 'off');
     addEventListener('keydown', e => {
@@ -355,6 +368,7 @@
         on = F.game.state === 'play';
       if (k === 'escape') {
         if (!$('#help').hidden) help(false);
+        else if (F.bows.on) F.bows.leave();
         else if (on) {
           F.player.release();
           unwatch();
@@ -362,7 +376,7 @@
       } else if (k === 'h' || k === '?') help($('#help').hidden);
       else if (k === 'm') DO.sound();
       else if (k === 'd') designer(!D.on);
-      else if (on && k === ' ' && e.target.tagName !== 'BUTTON') {
+      else if (live() && k === ' ' && e.target.tagName !== 'BUTTON') {
         e.preventDefault();
         if ($('#help').hidden) pause(!F.game.paused);
       } else if (on && '123'.includes(k)) watch(+k - 1);

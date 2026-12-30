@@ -745,18 +745,25 @@
   // ---- gestures ----------------------------------------------------------------------------------------------
   D.wave = function* (a, n) {
     for (let i = 0; i < (n || 3); i++) {
-      a.set({ hand: [0.02, -0.2], tilt: 4 });
+      a.set({ ...F.waving(a.who, -1), tilt: 4 });
       yield* D.wait(a, 0.16);
-      a.set({ hand: [0.15, -0.17], tilt: -3 });
+      a.set({ ...F.waving(a.who, 1), tilt: -3 });
       yield* D.wait(a, 0.16);
     }
-    a.set({ hand: undefined, tilt: 0 });
+    a.set({ [a.who === 'drizzle' ? 'hand' : 'far']: undefined, tilt: 0 });
   };
 
   D.shrug = function* (a) {
     a.look = null;
     a.say('shrug');
-    a.set({ front: true, hand: [0.2, 0.06], far: [0.24, 0.06], tilt: 9, lift: 0, squash: 1.03 });
+    a.set({
+      front: true,
+      hand: a.who === 'drizzle' ? [0.2, 0.2] : [0.2, 0.06],
+      far: [0.24, 0.06],
+      tilt: 9,
+      lift: 0,
+      squash: 1.03
+    });
     yield* D.wait(a, 0.75);
     a.set({ front: false, hand: undefined, far: undefined, tilt: 0, squash: 1 });
     yield* D.wait(a, 0.2);
@@ -765,7 +772,7 @@
   D.point = function* (a, what) {
     yield* D.face(a, what);
     a.look = what.headAt ? what : null;
-    a.set({ hand: [0.3, 0.02] });
+    a.set({ hand: a.who === 'drizzle' ? [0.26, 0.14] : [0.3, 0.02] });
   };
 
   D.nod = function* (a, n) {

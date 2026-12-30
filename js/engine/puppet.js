@@ -125,6 +125,12 @@
 
   F.RIG = RIG;
 
+  /** Arms for a wave; w swings between -1 and 1. The arm goes up beside the face, never across it. */
+  F.waving = (who, w) =>
+    who === 'drizzle' ? { hand: [-0.16 - 0.05 * w, -0.23 - 0.03 * w] } : { far: [0.27 + 0.06 * w, -0.24 + 0.06 * w] };
+
+  F.ARMS_UP = { hand: [-0.12, -0.26], far: [0.27, -0.24] };
+
   /** Works out where the hand is, in picture coordinates, so that held things can be drawn there. */
   function handPoint(who, pose, unit) {
     const R = RIG[who],

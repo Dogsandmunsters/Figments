@@ -7,6 +7,7 @@
    HAND         the player is invited to do something: tap the first, then point at the second.
                 If the player does not, a ghostly hand shows how after a while (data/settings.js, storyPatience).
    STORY        things that nobody in particular does: MUSIC, WAIT, DROP MYSTERIOUS PRESENT.
+   CURTAIN CALL who takes a bow at the end, and in what order. Leave the line out and the game simply carries on.
 
    The player may break in at any time and do something else altogether. The story then waits, and carries on
    from the same line once Filbert is indoors and nobody has been asked to do anything for a while.
@@ -241,6 +242,8 @@ SCENE  What can it be for?
   CLYDE     SAY GOSH "Gosh!"
   DRIZZLE   WAIT 1.7
   DRIZZLE   SAY WOW "Wow!"
+
+CURTAIN CALL  FILBERT, CLYDE, DRIZZLE, RUG
 
 THE END
 `;

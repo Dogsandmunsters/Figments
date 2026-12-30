@@ -357,11 +357,15 @@
       P.down = false;
       P.movedAt = F.game.time;
       if (!was) return;
-      if (F.game.state !== 'play') {
+      if (F.game.state === 'title') {
         if (F.title.going) F.title.go();
         return;
       }
       if (F.game.paused) return;
+      if (F.bows.on) {
+        F.bows.click(P.x, P.y);
+        return;
+      }
       if (e.button === 2) {
         P.release();
         return;

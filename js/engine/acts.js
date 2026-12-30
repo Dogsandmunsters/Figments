@@ -289,7 +289,7 @@
         if (F.chance(0.16)) {
           for (let i = 0; i < 4; i++) {
             a.face = -a.face;
-            a.set({ hand: [0.06, -0.2], far: [0.2, -0.16] });
+            a.set(F.ARMS_UP);
             yield* D.jump(a, 0.05, 0.2);
           }
         } else {
@@ -1485,7 +1485,7 @@
         if (b.pusher && !a.cheered) {
           a.cheered = true;
           a.say(a.who === 'drizzle' ? 'gasp' : 'hooray');
-          a.set({ hand: [0.08, -0.2] });
+          a.set(F.ARMS_UP);
           t = 0;
         }
       }
@@ -1866,7 +1866,7 @@
   };
 
   X['Fall Over'] = function* (a) {
-    a.set({ tail: 12, lean: -8, hand: [0.1, -0.2], far: [0.2, -0.18] });
+    a.set({ tail: 12, lean: -8, ...F.ARMS_UP });
     a.say('gasp');
     yield* D.wait(a, 0.4);
     a.set({ lean: 6 });
@@ -1993,7 +1993,7 @@
     a.set({ lean: 12, head: 14 });
     yield* D.wait(a, 1);
     if (a.act) a.act.must = true;
-    a.set({ lean: 26, hand: [0.1, -0.24], far: [0.24, -0.2] });
+    a.set({ lean: 26, ...F.ARMS_UP });
     a.say('gasp');
     yield* D.wait(a, 0.3);
     const x0 = a.x,

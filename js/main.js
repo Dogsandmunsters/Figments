@@ -10,6 +10,7 @@
 
   // ---- setting the scene --------------------------------------------------------------------------------------------
   F.setTheStage = function (o) {
+    F.bows.stop();
     F.cast.forEach(a => {
       a.stop();
     });
@@ -121,6 +122,10 @@
       F.title.draw(ctx);
       return;
     }
+    if (G.state === 'bows') {
+      F.bows.draw(ctx);
+      return;
+    }
     if (G.state !== 'play') return;
     ctx.save();
     if (F.shake > 0) ctx.translate(Math.sin(G.time * 61) * F.shake * 9, Math.cos(G.time * 53) * F.shake * 7);
@@ -184,6 +189,7 @@
         G.time += dt;
         F.title.update(dt);
       }
+      if (F.bows.on) F.bows.update(dt);
     }
     F.audio.update(dt);
     if (G.curtain > 0 && G.state === 'play' && !G.holdCurtain) G.curtain = Math.max(0, G.curtain - dt * 0.9);

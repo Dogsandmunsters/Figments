@@ -972,7 +972,7 @@
           yield* D.wait(a, 0.5);
           delete a.want.mouth;
           a.relax();
-          a.set({ hand: [0.04, -0.22], far: [0.22, -0.2] });
+          a.set(F.ARMS_UP);
           yield* D.jump(a, 0.1, 0.3);
         })()
     ],
@@ -998,7 +998,7 @@
           yield* D.unwrapIt(a);
           S.bird = true;
           F.magicBird(a, { tidy: true });
-          a.set({ hand: [0.06, -0.2], far: [0.22, -0.18] });
+          a.set(F.ARMS_UP);
           yield* D.wait(a, 0.3);
         })()
     ],
@@ -1120,11 +1120,19 @@
   // ---- reading the script ------------------------------------------------------------------------------------------------------
   S.read = function (text) {
     const scenes = [];
+    scenes.bows = [];
     let sc = null;
     text.split('\n').forEach((raw, i) => {
       const l = raw.trim().replace(/\s+/g, ' ');
       if (!l || l[0] === '#' || l === 'THE END') return;
       const bad = why => console.warn(`birthday story, line ${i + 1}: ${why}: ${l}`);
+      if (/^CURTAIN CALL\b/.test(l)) {
+        const names = l.slice(12).split(/[ ,]+/).filter(Boolean),
+          odd = names.find(n => !WHO[n] && n !== 'RUG');
+        if (odd) return bad('there is nobody called ' + odd + ' to take a bow');
+        scenes.bows = names.map(n => n.toLowerCase());
+        return;
+      }
       if (/^SCENE\b/.test(l)) {
         scenes.push((sc = { title: l.slice(5).trim(), lines: { filbert: [], clyde: [], drizzle: [], story: [] }, hand: null }));
         return;
