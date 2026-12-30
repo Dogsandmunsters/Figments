@@ -441,11 +441,31 @@
     a.pause = null;
     a.look = null;
     if (a.carry && a.carryLeft !== undefined && a.carryLeft < 0) {
+      if (tempted(a)) {
+        a.carryLeft = 8; // if he loses his nerve he carries it a little longer
+        dir.begin(
+          a,
+          cueOf.place('outside', 'wall'),
+          { action: 'Throw Away', interest: 9, carry: true },
+          2,
+          'why put it back, when there is a wall?'
+        );
+        return;
+      }
       a.carryLeft = undefined;
       a.start('Put Down', X['Put Down'](a), { rank: 1, why: 'tired of carrying it' });
       return;
     }
     choose(a);
+  }
+
+  /** Clyde is tired of whatever he is carrying. He could put it down nicely, or ... */
+  function tempted(a) {
+    const W = F.world;
+    if (a.who !== 'clyde' || a.scene !== 'outside' || a.carry.kind === 'key' || F.lost().length > 1) return false;
+    if (F.game.time - (W.temptedAt || -100) < 90 || !F.chance(F.settings.temptation)) return false;
+    W.temptedAt = F.game.time;
+    return true;
   }
 
   function choose(a) {

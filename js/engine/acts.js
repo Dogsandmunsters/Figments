@@ -2159,6 +2159,17 @@
     const w = place('outside', 'wall'),
       t = a.carry;
     if (!t) return;
+    if (a.act.rank < 9) {
+      // his own idea: a look at it, a look round, a look at you, and off he goes
+      a.look = t;
+      yield* D.wait(a, 0.7);
+      a.look = null;
+      a.face = -a.face;
+      yield* D.wait(a, 0.55);
+      a.face = -a.face;
+      yield* D.lookOut(a, 0.6);
+      a.say('ask');
+    }
     yield* D.walk(a, w.stand[0], w.stand[1]);
     const peek = function* () {
       a.look = null;
