@@ -1,0 +1,702 @@
+@TITLE = FIGMENTS demo spec
+
+@SHOUTLINE = <BS>6/11/97<D><R>
+
+
+@STATTO = <MI>SUMMARY<D>
+
+Characters perform actions which are prompted by Cues. A Cue can be 
+an object, character, or special location. The character chooses one 
+of the available Cues at random, chooses one of the actions listed 
+for that Cue, performs that action for its set duration, then looks 
+around for another Cue.
+
+
+
+@STATTO = <B>1  Cues<D>
+
+Actions are initiated by choosing a <MI>cue<D>. Cues are any of the 
+following that are on-screen at the time the character finishes his 
+last action:
+
+@BULLET = free objects (ie, those not held by other characters)
+
+@BULLET = any object the character himself is carrying
+
+@BULLET = other characters
+
+@BULLET = special locations<R>
+
+
+After finishing an action, the character looks at all the cues in 
+his vicinity and randomly selects one. The cue then presents him with 
+one or more options, and again one of these is randomly selected: 
+this is the action that the character performs.
+
+Example: Drizzle is on-screen with:
+
+@BULLET = Clyde (character)
+
+@BULLET = Drizzle (character)
+
+@BULLET = Filbert (character)
+
+@BULLET = a balloon (object)
+
+@BULLET = an accordion (object)
+
+@BULLET = a watering can (object)
+
+@BULLET = the fishpond (location)<R>
+
+
+Say he selects the fishpond. This presents him with two possible actions:
+
+@BULLET = go fishing
+
+@BULLET = fall in<R>
+
+
+Suppose he chooses Go Fishing - this activates a routine where Drizzle 
+will go fetch the rod, bring it back, and sit fishing until either 
+(i) he's interrupted by another character or the player, or (ii) the 
+Go Fishing action is completed.
+
+If the player clicks on an object, character or location then the 
+same process applies only without the random element.
+
+(Note that a character includes himself as one of the Cues that could 
+initiate an action. This is so as to sometimes get "introspective" 
+actions such as looking around, whistling, tapping the foot, pacing 
+up and down, etc.) See <B>3.1<D>.
+
+<B>1.1  Special Cues<D>
+
+Two kinds of Cue are different from the rest. These are <MI>Override 
+Cues<D> and <MI>Priority Cues<D>:
+
+@INDENTED TEXT = Override Cues are those that assert precedence over 
+anything else that characters are doing. Example: anything the player 
+clicks on (in Pointing Hand mode) becomes a temporary Override Cue. 
+Another example is the Magic Bird, which causes all characters to 
+stop and look at it.
+
+@INDENTED TEXT = Priority Cues are those that bypass the normal random 
+selection process. So, whenever a character is looking around for 
+something to do, if there's a Priority Cue available he'll pick it. 
+Example: the lead character when following the cursor off screen; 
+other characters who aren't doing anything will choose to follow him.
+
+Both Override and Priority Cues are given a precedence number in case 
+more than one is available at the same time. (Overrides always take 
+precedence over Priorities.)
+
+<B>1.2  Characters reacting to the cursor<D>
+
+Most actions can of course be interrupted - the player will expect 
+characters to drop what they're doing whenever the cursor is clicked 
+on them. The exceptions are when the animation for the action has 
+to be completed for some reason (eg, Filbert's on his way to put something 
+in the dustbin).
+
+When the player clicks (with Tapping Hand cursor) on a character, 
+that character should briefly look out of the screen as if looking 
+straight at the player. Similarly, when the player clicks (with Pointing 
+Hand) on something, the lead character should approach it and then 
+glance briefly out of the screen before going on with whatever action 
+is called.
+
+<B>1.3  Scrolling away from a character<D>
+
+Characters who aren't doing anything will move to stay on screen with 
+the lead character (see Priority Cues, above). Characters who are 
+already in the middle of an action will get left behind. For the demo 
+they just get frozen in mid-action. When we come back to where they 
+were, they'll finish the action.
+
+@STATTO = <B>2  Objects<D>
+
+Objects appearing in the demo are:
+
+@INDENTED TEXT = ACCORDION
+
+@INDENTED TEXT = CAKE
+
+@INDENTED TEXT = DUSTPAN
+
+@INDENTED TEXT = FISHING ROD
+
+@INDENTED TEXT = FLOWERS
+
+@INDENTED TEXT = FOOTBALL
+
+@INDENTED TEXT = GIFT
+
+@INDENTED TEXT = GOLD KEY
+
+@INDENTED TEXT = NEWSPAPER
+
+@INDENTED TEXT = PAINT (CAN & BRUSH)
+
+@INDENTED TEXT = TEACUP
+
+@INDENTED TEXT = TEAPOT
+
+@INDENTED TEXT = WATERING CAN
+
+@INDENTED TEXT = WHEELBARROW
+
+@INDENTED TEXT = WRAPPING PAPER
+
+<B>2.1  Object-based actions<D>
+
+<B>ACCORDION<D>
+
+@BULLET = Pick Up<R>
+The character carries the object around for a time. (See <B>2.2<D> 
+below.)
+
+@BULLET = Play<R>
+The character plays the accordion. Filbert and Clyde produce a melody 
+that acts as a Priority to cause other characters to dance; Drizzle 
+makes an awful sound that acts as an Override to force other characters 
+to hurry away.<R>
+
+
+<B>CAKE<D><R>
+<MI>(The cake is usually on the table at the front of Filbert's lounge.)<D>
+
+@BULLET = Eat <B>*<D><R>
+The character takes a slice of cake and eats it. (We can have a never-ending 
+cake - that is, the cake spawns a slice each time but never seems 
+to get smaller.)
+
+@BULLET = Look At <B>*<D><R>
+(Filbert only) The cake acquires a Priority Cue for this action anytime 
+that someone else takes a slice while Filbert's back is turned. He 
+looks at the cake, then at anyone else who's present.
+
+@BULLET = Dribble <B>*<D><R>
+(Drizzle only) Drizzle bends over the cake and drips a bit of snot 
+on it. He looks around. If the others are facing in his direction, 
+they stare at him and Filbert gets Clear Away as an Override.
+
+@BULLET = Clear Away <B>*<D><R>
+(Filbert only, and only if Drizzle has dribbled on the cake.) Filbert 
+carries the cake over to the bin under the sink. (It'll be back next 
+time they enter the house.)<R>
+
+
+<B>DUSTPAN<D>
+
+@BULLET = Pick Up<R>
+The character carries the object around for a time. (See <B>2.2<D> 
+below.)
+
+@BULLET = Sweep Up<R>
+(Filbert only) A Priority; this action only happens after the Magic 
+Bird has gone up the chimney. Filbert gets the dustpan and sweeps 
+up the soot, revealing the Gold Key.
+
+@BULLET = Clear Away <B>*<D><R>
+(Filbert only) Filbert carries the dustpan back to its place inside 
+his front door.
+
+@BULLET = Clean Path<R>
+(Drizzle only, if outdoors) Drizzle backs along while sweeping the 
+ground.<R>
+
+
+<B>FISHING ROD<D>
+
+@BULLET = Go Fishing<R>
+The character takes the rod to the pond and starts fishing. After 
+a while, a huge fish leaps up, slaps the character in the face with 
+its tail so he falls backwards, then plops back into the pond.
+
+@BULLET = Pick Up<R>
+The character carries the fishing rod around for a time. (See <B>2.2<D> 
+below.)
+
+@BULLET = Clear Up <B>*<D><R>
+(Filbert only) Filbert takes the rod back to its place beside his 
+front door.<R>
+
+
+<B>FLOWERS<D>
+
+@BULLET = Pick Up<R>
+The character carries the flowers around for a time. (See <B>2.2<D> 
+below.) (A bunch of flowers object is spawned when a character selects 
+the flowerbed as a locational Cue and then selects the Pick Flowers 
+action.)<R>
+
+
+<B>FOOTBALL<D>
+
+@BULLET = Pick Up<R>
+The character carries the football around for a time. (See <B>2.2<D> 
+below.)
+
+@BULLET = Play Football<R>
+If playing alone, the character kicks the ball against a tree or wall 
+for a while. If several characters are playing, they kick it from 
+one to another. (<MI>Specials:<D> (1) If Drizzle kicks the ball near 
+Filbert's house he'll smash the window; if Filbert's indoors at the 
+time he'll come out and stare at Drizzle, who Picks Up the ball and 
+walks away. (2) If anyone kicks the ball near the wall, there's a 
+chance it will go over the wall and be lost. (3) If Clyde kicks the 
+ball near Rug, there's a chance he'll knock him off the wall; he'll 
+be back in his usual place next time the view passes this way.
+
+@BULLET = Paint <B>*<D><R>
+(Drizzle only, if carrying the paint can) Drizzle daubs paint on the 
+football.<R>
+
+
+<B>GIFT<D>
+
+@BULLET = Unwrap<R>
+(Filbert only) This is an Override. Filbert gets the gift, shakes 
+it, then unwraps it. The Magic Bird flies out. (See <B>5 <D>Special 
+Events.)
+
+@BULLET = Watch <B>*<D><R>
+(Clyde & Drizzle) An Override: Clyde and Drizzle stand looking at 
+the Gift until Filbert has unwrapped it.<R>
+
+
+<B>GOLD KEY<D>
+
+@BULLET = Pick Up<R>
+The character carries the gold key around for a time. (See <B>2.2<D> 
+below.)
+
+@BULLET = Take To Rug <B>*<D><R>
+The character takes the gold key to Rug.
+
+@BULLET = Comment<R>
+(Rug only) An Override. Rug looks up as the character with the key 
+gets within half a screen. He comments: "That's the Golden Key. You 
+should take it to the well."<R>
+
+
+<B>NEWSPAPER (NEAT)<D>
+
+@BULLET = Pick Up<R>
+The character carries the object around for a time. (See <B>2.2<D> 
+below.)
+
+@BULLET = Read<R>
+(Clyde only) Clyde must be sitting in the chair. He picks up the paper, 
+reads it for a while, then tosses it down in a crumpled heap beside 
+him.
+
+@BULLET = Paint <B>*<D><R>
+(Drizzle only, if carrying the paint can) Drizzle daubs paint on the 
+newspaper.<R>
+<R>
+<R>
+
+
+<B>NEWSPAPER (CRUMPLED)<D>
+
+@BULLET = Clear Up <B>*<D><R>
+(Filbert only) Filbert takes the newspaper back to its place beside 
+the armchair. It reverts to "neat" form.<R>
+
+
+<B>PAINT (CAN & BRUSH)<D>
+
+@BULLET = Pick Up<R>
+The character carries the object around for a time. (See <B>2.2<D> 
+below.)
+
+@BULLET = Paint<R>
+The character paints one of several things in the world. (Filbert's 
+door, etc.) Drizzle can paint things that aren't sensible - eg, the 
+flowers.
+
+@BULLET = Slurp<R>
+(Drizzle only) Drizzle sticks his snout in the paint can and it comes 
+out with a blue splotch on the end. He looks around in puzzlement, 
+sneezes, and the blue paint disappears.<R>
+
+
+<B>TEACUP<D><R>
+<MI>(The cup stays on the table beside the armchair when not involved 
+in an animation - ie, characters can't wander around the world carrying 
+it. To save Leo some work, these actions could apply just to Clyde 
+and just when he's sitting in the chair.)<D>
+
+@BULLET = Drink<R>
+The cup must be flagged as "full". The character picks it up and drinks, 
+and the cup is then flagged as "empty".
+
+@BULLET = Splutter<R>
+(Not Drizzle) The cup must be flagged as "tapwater". The character 
+picks it up and drinks, then spits the contents out in disgust. The 
+cup is then flagged as "empty".<R>
+
+
+<B>TEAPOT<D>
+
+@BULLET = Pick Up<R>
+The character carries the object around for a time. (See <B>2.2<D> 
+below.)
+
+@BULLET = Pour <B>*<D><R>
+(Filbert only, if indoors) The teacup must be "empty". Filbert tips 
+the teapot over the cup, which is then flagged as "full" (maybe steam 
+could appear over it).
+
+@BULLET = Water Flowers <B>*<D><R>
+(Drizzle only) Drizzle takes the teapot outside and tips it over the 
+flowerbed. A curl of steam rises up and the flowers wilt.<R>
+
+
+<B>WATERING CAN<D>
+
+@BULLET = Pick Up<R>
+The character carries the object around for a time. (See <B>2.2<D> 
+below.)
+
+@BULLET = Pour in Teacup <B>*<D><R>
+(Drizzle only) Drizzle goes and pours the watering can over the teacup, 
+which is then flagged as "tapwater".
+
+@BULLET = Water Flowers <B>*<D><R>
+The character goes and pours the can over the flowerbed. The flowers 
+visibly bloom.
+
+@BULLET = Fill<R>
+The character takes the can to the sink and runs tapwater into it.<R>
+
+
+<B>WHEELBARROW<D>
+
+@BULLET = Sit <B>*<D><R>
+The characters goes and sits in the wheelbarrow until (i) he's tipped 
+out (see Push, below) or (ii) a random time has elapsed.
+
+@BULLET = Push<R>
+The character pushes the wheelbarrow along for a while, tipping it 
+at the end so that anyone sitting in it falls out.<R>
+
+
+<B>WRAPPING PAPER<D>
+
+@BULLET = Clear Away <B>*<D><R>
+(Filbert only) Filbert picks up the discarded wrapping paper and carries 
+it to the bin under the sink.<R>
+<R>
+
+
+<B>2.2  Special actions<D>
+
+<MI>Pick Up<D> means the character takes the object but does not use 
+it. He carries it around until one of three things happens:
+
+@INDENTED TEXT = (i) A random time elapses and he puts it down, <MI>or<D>
+
+@INDENTED TEXT = (ii) He selects another activity that he can't do 
+while carrying something else. (Eg, you can't play the accordion while 
+carrying the fishing rod. Actions that can be taken while carrying 
+something are marked with a <B>*<D>.), <MI>or<D>
+
+@INDENTED TEXT = (iii) Another character chooses him as a Cue and 
+the action associated with the object he's carrying is then prompted. 
+(Eg, Filbert is carrying the football. Clyde selects Filbert as his 
+next Cue. Filbert with the football prompts Play Football, which they 
+both then do.)
+
+@STATTO = <B>3  Characters<D>
+
+Characters are:
+
+@BULLET = Filbert
+
+@BULLET = Clyde
+
+@BULLET = Drizzle
+
+@BULLET = Rug
+
+@BULLET = Magic Bird<R>
+
+
+Filbert, Clyde and Drizzle act normally. Rug takes very few actions 
+(see <B>3.3<D>). The Magic Bird does only one thing: right after appearing, 
+it flies around Filbert's room and then flies up the chimney.
+
+When a character is selected as a Cue, standard actions are as follows. 
+(Bear in mind that these are the actions of other characters in response 
+to the character chosen as Cue.)
+
+<B>FILBERT<D>
+
+@BULLET = Greet <B>*<D><R>
+The character waves at Filbert, who always waves back.
+
+@BULLET = Watch <B>*<D><R>
+The character watches what Filbert is doing for a while.
+
+@BULLET = Accompany <B>*<D><R>
+The character "suggests" a walk to Filbert and waits for a while. 
+If Clyde, this is a Priority Cue. If accepted, the two go for a walk 
+together to a random location.
+
+@BULLET = Follow <B>*<D><R>
+(Drizzle only) Drizzle tags along a little way behind Filbert.<R>
+
+
+<B>CLYDE<D>
+
+@BULLET = Greet <B>*<D><R>
+The character waves at Clyde. (If it's Filbert, Clyde waves back.)
+
+@BULLET = Watch <B>*<D><R>
+The character watches what Clyde is doing for a while.
+
+@BULLET = Accompany <B>*<D><R>
+The character "suggests" a walk to Clyde and waits for a while. If 
+Filbert, this is a Priority Cue. If accepted, the two go for a walk 
+together to a random location.
+
+@BULLET = Follow <B>*<D><R>
+(Drizzle only) Drizzle tags along a little way behind Clyde.<R>
+
+
+<B>DRIZZLE<D>
+
+@BULLET = Greet <B>*<D><R>
+(Filbert only.) Filbert waves at Drizzle, who looks at him mournfully 
+and gives a sigh in response.
+
+@BULLET = Watch <B>*<D><R>
+The character watches what Drizzle is doing for a while.
+
+@BULLET = Accompany <B>*<D><R>
+(Filbert only) Filbert "suggests" a walk to Drizzle and waits for 
+a while. If accepted, the two go for a walk together to a random location.
+
+@BULLET = Ignore <B>*<D><R>
+(Clyde only) Clyde turns his back on Drizzle and stands still for 
+a while. If approached by Drizzle, he walks away.
+
+
+
+<B>3.1  "Introspective" actions<D>
+
+Introspective actions are those that a character performs if he selects 
+himself as a Cue. 
+
+The idea behind them is just to fill in time so that characters aren't 
+always running around the screen doing things. These actions are automatically 
+overridden by any Priority Cue or if the lead character is moving 
+off-screen in pursuit of the cursor: the "introspecting" character 
+will set off to see what's so interesting.
+
+Introspective actions are:
+
+@BULLET = Tap Foot <B>*<D><R>
+The character stands in place, tapping his foot and looking around.
+
+@BULLET = Pace <B>*<D><R>
+The character walks briskly to and fro while humming.
+
+@BULLET = Fall Over <B>*<D><R>
+The character falls over backwards.
+
+@BULLET = Stroll <B>*<D><R>
+The character goes for a walk to a random location.
+
+@BULLET = Doze<R>
+The character lies down for a short nap.
+
+@BULLET = Find Others<R>
+The characters goes to the location of the nearest other character 
+not currently on-screen.
+
+@BULLET = Wave<R>
+(Filbert only) Filbert looks out of the screen at the player, waves 
+and says "Coo-ee."
+
+@BULLET = Pratfall<R>
+(Drizzle only) Drizzle walks along looking at the player (ie, right 
+out of the screen) instead of where he's going. After a short distance 
+he trips overs his feet.
+
+
+
+<B>3.2  Characters with objects<D>
+
+A character carrying an object (as a result of the Pick Up action) 
+may have special actions.
+
+If clicked on with the cursor and pointed to a object, other character, 
+etc, the character should always use the object he's carrying if possible. 
+(Example, Filbert is carrying the watering can and the player directs 
+him to the flowerbed; he will water the flowers, not smell or pick 
+them.)
+
+Character interactions (either due to the player or the character's 
+own choice) will sometimes occur when one or both characters is carrying 
+an object:
+
+@INDENTED TEXT = If the lead character (the one last clicked on) doesn't 
+have an object but the character he's been directed to does, he takes 
+it from the second character.<MI>
+
+@INDENTED TEXT = If <MI>(a)<D> the interaction is player-initiated 
+and the lead character has an object, or <MI>(b)<D> if the interaction 
+between the characters resulted from their own "choice" and either 
+has an object, the character with the object can "propose" an action 
+involving it. This applies to: <MI>
+
+@VERY INDENTED = the football - they kick it back and forth
+
+@VERY INDENTED = the accordion - one plays, the other dances
+
+@VERY INDENTED = the teapot - one pours, the other drinks
+
+<R>
+<B>3.3  Rug the cat<D>
+
+Rug is a special case. He normally doesn't do anything except lie 
+on the wall. If another character approaches with the Gold Key he 
+looks up and makes a comment: "That's the Golden Key. You should take 
+it to the well." If another character comes right up to him, he'll 
+raise his head lazily for a brief look. If clicked on by the player, 
+he makes a grumpy sound and scratches himself.<R>
+
+
+@STATTO = <B>4  Special locations<D>
+
+Locations that are potential action Cues are:
+
+<B>FISHPOND<D>
+
+@BULLET = Fish<R>
+The character goes to where the fishing rod is, and acquires Go Fishing 
+as an override.
+
+@BULLET = Fall In<R>
+(Drizzle only) The character falls in with a huge splash and wades 
+out looking bedraggled.<R>
+
+
+<B>FLOWERBED<D>
+
+@BULLET = Pick Flowers<R>
+The character stoops over the flowerbed and a bunch of flowers object 
+is generated. The character Picks Up the flowers (an Override).
+
+@BULLET = Sniff <B>*<D><R>
+The character stoops over the flowerbed and sniffs them.
+
+@BULLET = Sneeze <B>*<D><R>
+(Drizzle only) The character sniffs the flowers, then gives a huge 
+sneeze which scatters petals in all directions.
+
+@BULLET = Paint <B>*<D><R>
+(Drizzle only, if carrying the paint can) Drizzle daubs paint on the 
+flowers.
+
+@BULLET = Water Flowers <B>*<D><R>
+(Only if character is carrying the watering can.) The character goes 
+and pours the can over the flowerbed. The flowers visibly bloom and 
+get richer in colour.<R>
+
+
+<B>WALL<D>
+
+@BULLET = Throw Away<R>
+(Clyde only, if carrying an object.) If Clyde is carrying an object 
+and no-one else is on screen, he looks left and right and then tosses 
+the object over the wall.
+
+@BULLET = Retrieve <B>*<D><R>
+(If character is carrying the fishing rod <MS>AND<D> at least one 
+object has been Thrown Away by Clyde.) The character hangs the fishing 
+rod over the wall and pulls it back with a missing object on the end. 
+The object is deposited on the ground.
+
+@BULLET = Kick Football <B>*<D><R>
+(If character is carrying the football.) The character kicks the football 
+against the wall. Specials: (i) If anyone kicks the ball near the 
+wall, there's a chance it will go over the wall and be lost. (ii) 
+If Clyde kicks the ball near Rug, there's a chance he'll knock him 
+off the wall; he'll be back in his usual place next time the view 
+passes this way.<R>
+
+
+<B>Filbert's FIREPLACE<D>
+
+@BULLET = Sweep Up<R>
+(Filbert only) A Priority. This only happens after the Magic Bird 
+has gone up the chimney. Filbert gets the dustpan and sweeps up the 
+soot, revealing the Gold Key.
+
+@BULLET = Light Fire<R>
+The character strikes sparks off the mantelpiece and stoops to light 
+the fire. (The fire is out whenever Filbert returns to the house.)<R>
+
+
+<B>Filbert's DOOR<D><R>
+<MI>Clicking on the door with the cursor switches the view from outside 
+to inside (or vice versa). The view also switches if the lead character 
+goes through the door.<D>
+
+@BULLET = Go Outside <B>*<D><R>
+(If indoors:) Characters selecting the door as a Cue will go outside. 
+(Override: if Filbert goes out, so will other characters in the house.)
+
+@BULLET = Go Inside <B>*<D><R>
+(If outdoors:) Filbert will go in. Other characters will go in only 
+if Filbert's already inside. Unless they're following him, they'll 
+pause and knock first. If Filbert isn't in, other characters will 
+knock at the door, look inside, shrug and wander off.
+
+@BULLET = Paint Door <B>*<D><R>
+(If character is carrying the paint can.) The character paints the 
+door a different colour (ie, it changes to a different colour every 
+time it's painted).<R>
+
+
+<B>Filbert's ARMCHAIR<D>
+
+@BULLET = Sit Down<R>
+The character sits down for a while.<R>
+
+
+<B>Filbert's SINK<D>
+
+@BULLET = Wash Up<R>
+(Filbert only) Filbert goes over to where the dirty plates are stacked 
+in the sink. The taps run and foam covers the plates and spills up 
+onto the draining board. After a bit, the foam disappears and there 
+are now clean plates on the draining board. (Whenever Filbert leaves 
+the house, the clean plates are removed and dirty plates replaced 
+in the sink ready for next time.
+
+
+
+@STATTO = <B>5  Special Events<D>
+
+@INDENTED TEXT = <B>Filbert's Mystery Present<D><R>
+When Filbert, Clyde and Drizzle are all inside Filbert's house, the 
+Gift lands with a thud on the mat. They all look at the Gift, then 
+at each other, then back at the Gift. Filbert goes over and picks 
+it up, shakes it and unwraps it. Wrapping paper falls to the floor. 
+The Magic Bird flies up and circles the room while they all look at 
+it. Then it zips up the chimney and a moment later there's a flash 
+and a bang and soot pours down. When Filbert sweeps up the soot, he 
+finds the Gold Key.
+
+@INDENTED TEXT = <B>Returned Objects<D><R>
+From time to time, and only when the gate in the wall is off screen, 
+there is the squeak of rusty hinges. Any objects that have gone over 
+the wall are placed just inside the gate.
+
+

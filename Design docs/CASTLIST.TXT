@@ -1,0 +1,104 @@
+
+Filbert
+A squirrel
+Filbert is a decent little chap: polite, houseproud and loyal to his 
+chums, if a bit staid at times. Inquisitive but timid, he's happy 
+to pick up objects but usually requires egging on from his friend 
+Clyde before he'll try anything too daring.
+Distinctive traits: distributes nuts around the place and then wanders 
+high and low looking for them.
+
+Clyde
+A fox
+A devil-may-care rogue, forever bounding into trouble without thinking. 
+Clyde is Filbert's best friend and is often to be found at Filbert's 
+house (he doesn't seem to have a home of his own).
+Distinctive traits: a terrible scrounger.
+
+Brie
+A mouse
+A plucky, pretty, energetic little mouse who is always up to something. 
+She grows vegetables on her allotment which she sells at the "shop" 
+(actually an old barrel with a log for a counter). She is the only 
+character small enough to use the tunnels dotted about here and there 
+- when you point out a hole and Brie squeezes into it, there's no 
+telling where she'll pop up.
+Distinctive traits: energetic; prone to tantrums if bored or if not 
+getting her own way.
+
+Emily
+A brontosaurus (Emily Brontesaurus)
+Emily is a bossy boots, always telling everyone else what to do. She 
+will even send other characters home to bed at five o'clock unless 
+distracted. On the plus side, she can be counted on to organize parties. 
+Emily is too dim to be afraid of anything - she'll always go storming 
+up to investigate any object that's pointed out to her.
+Distinctive traits: wades about in the river; writes party invitations 
+(which she expects Filbert to deliver).
+
+Wiggers
+A ferret
+A busy, fussy fellow, Wiggers bustles about doing various projects. 
+The other characters tend not to have much to do with him unless he 
+happens to have an interesting toy. Clyde is always looking for ways 
+to prick Wiggers' pomposity!
+Distinctive traits: very well-dressed (wears a waistcoat and bow tie); 
+often carries an umbrella.
+
+Rug
+A cat
+Rug is very knowledgeable. He can usually be counted on to comment 
+on objects brought to him, so that children who are interested in 
+following one of the special storylines can rely on Rug for helpful 
+hints.
+Distinctive traits: extremely lazy - Rug never moves from the spot 
+on the garden wall where he lies draped like an old battered carpet 
+from dawn to dusk.
+
+Cobble
+A hedgehog
+Cobble is an inventor. He's always collecting bits of junk and taking 
+them back to his workshop to turn into some new invention. Most of 
+his inventions aren't up to much, but he can make a ball with incredible 
+bounce, a magic crayon that creates moving drawings and temporary 
+doorways, and some other surprising things.
+Distinctive traits: sometimes emerges from ditches or behind hedges 
+clutching odds and ends he's found.
+
+Drizzle
+No-one knows quite what Drizzle is
+A hairy long-nosed creature of no identifiable species, Drizzle is 
+always the odd one out. Scatter-brained, lugubrious and unassertive, 
+Drizzle nonetheless mumbles occasional comments that help move stories 
+along.
+Distinctive traits: can't help making a mess.
+
+In addition to these main characters, there are half a dozen more 
+who are introduced in special storylines. These include Timms, a rather 
+superior raven; Doolally, a finely-dressed parrot claiming to be a 
+rajah; Poot, a llama who clowns around; talking bits of topiary that 
+appear for a short time when shears are used on the garden hedge; 
+and a sinister big tench that lurks in the pool under the willow tree 
+but is never seen.
+
+@SUBHEADING = The world
+
+Filbert and his friends live along Woodlands Ridge, near the river 
+that runs past the overgrown lawn of an old manor house. The world, 
+comprising an area of about thirty-six screens, is shown in isometric 
+view which the user can scroll across with the mouse. (Alternatively 
+a keyboard command can be used to lock onto one character, and the 
+view will then follow him or her around. This would be used when leaving 
+very young children to watch the game like a video.)
+
+Filbert's home is in a oak tree. You enter it, like other character's 
+homes, by clicking on the door. The screen then fades to an interior 
+view which is slightly larger scale than the exterior views. The orientation 
+is consistent between both views (ie, a door on the left of the tree 
+trunk appears on the left indoors as well), which is important so 
+that younger children can keep their bearings. This is also why we 
+use a scrolling world-view instead of flipping between fixed camera 
+positions.both views (ie, a door on the left of the tree 
+trunk appears on the left indoors as well), which is important so 
+that younger children can keep their bearings. This is also why we 
+use a scrolling world-view instead of flipping between f

@@ -1,0 +1,563 @@
+@UP TITLE = FIGMENTS demo
+
+Preliminary notes
+
+<MI>Figments<D> will be a "storytelling game", comprising a small world populated by children's characters. The computer screen is like a window into that world, where we can see the characters going about their daily lives.
+
+Very young children can simply watch the characters as they spring clean their houses, play, have picnics, go exploring, etc. Older children (up to about 7 years) can affect the characters - not by directly controlling them, but by pointing out things of interest for them to interact with.
+
+Mostly the characters will just carry out variations on their daily routines. To a child, watching a group of characters set up a picnic on an island in the river is fun in itself. But there will also be some special locations for more adventurous children (or their parents!) to discover. For example, the characters find an overgrown steam train and once it's cleaned up they take a ride to the beach. On the beach is a boat which they can take out to a wizard's island. Adventures like this willbe constructed so that the child can leave them and come back later - so the characters might take a dozen trips to the seaside before finally going out to that island and getting the next stage of the adventure.
+
+We are not thinking of Figments as a true Artificial Life system. CyberLife's <MI>Creatures<D> showed the problem with that: the emergent behaviour you get often isn't fun. And we do not want our characters to learn so that they might get traumatized into inactivity by dangers around them - these guys are archetypes, so the whole point is that they never change! Instead of Artificial Life, we could say that with Figments we're aiming for Artificial Fiction. Hard-coded solutions that an A-Life purist would disdain will be not only adequate but preferable.
+
+The purpose of this document is to be a framework for the programmer(s) to develop a working demo of the product. I have not tried to anticipate design solutions but am merely stating as designer what I want the product to be like. Thus, rather than a demo spec this is a discussion document intended to clarify the problem domain.
+
+@MAJOR HEADING = The world
+
+@MID-HEADING = Outdoors
+
+The world is shown in isometric view (at 30<198> to horizontal). The 
+view scrolls N-S and E-W but does not rotate. For the demo this could 
+simply involve a backdrop painting against which the characters move. 
+For the full version of the game we could investigate other possibilities, 
+as it would be nice if some features of the landscape (especially 
+characters' homes) could be 3D models. However, it is important to 
+keep the "painterly" look of the game.
+
+In the finished game, the world will comprise maybe 6x6 screens, plus 
+a few extra screens that can only be reached as part of special adventures. 
+For the demo, we'll just cover 9 screens around Filbert's house up 
+to the wall where Rug lies. (Obviously this is technically no simpler 
+than using the full world, but since we're only populating the demo 
+with a handful of characters we don't want them wandering off too 
+far.)
+
+@MID-HEADING = Indoors
+
+The player moves to an indoors view when:
+
+@INDENTED TEXT = (a) The cursor is clicked on a doorway, or
+
+@INDENTED TEXT = (b) When the <MI>lead character<D> (defined in <B>Interface<D> 
+below) goes through the doorway.
+
+And you can get back to an outdoors view the same way.
+
+When the view goes indoors, the screen fades to an interior view. 
+Interior sets are always a single screen. (In the demo, the only indoor 
+screen will be Filbert's house inside the oak tree.)
+
+Interiors are shown in the same isometric perspective as outdoors, 
+except with the viewpoint a little closer in - ie, so that characters 
+are a bit bigger on screen than they are outside.
+
+If there are windows at the back of a house, it would be nice (but 
+not essential) to be able to see characters passing by outside. This 
+could be achieved by making the indoor set extend further back than 
+the actual interior of the house, so that the back wall is effectively 
+a bit of "stage scenery" with holes (ie, windows) in it.
+
+@MAJOR HEADING = Characters
+
+The full game will involve eight permanent characters and several 
+others who appear in special adventures. For the demo, we'll just 
+have three fully animated characters (Filbert, Clyde, and Drizzle) 
+and one (Rug the cat) who barely needs animating at all.
+
+We have to decide how to animate the characters. It's anticipated 
+that a few basic animations can be used for many different actions 
+- eg, moving hands back and forth could be used for eating (playing 
+the sequence once), sweeping up (repeating sequence with a broom in 
+the hands), washing up (repeating more slowly with a dishcloth), etc.
+
+It must be possible to put different objects into a character's hands 
+without having to do different animation frames for every object!
+
+Different animations must blend seamlessly, of course, and hopefully 
+the fact that our characters are cartoon animals will make that easier.
+
+Ideally it will also be possible to animate parts of the body separately 
+(so that a character might turn his head while walking along, and 
+so forth).
+
+How will characters be rendered? We've been assuming that they'll 
+be cell animations rather than polygon models. The technical implications 
+of this need to be looked at - will it use too much memory, etc? (Recently 
+it's been proved that polygon models can be given "fluidity" as in 
+<MI>Little Big Adventure 2<D>, so maybe that's a viable alternative.)
+
+@MAJOR HEADING = Interface
+
+The key thing in Figments is that the user does not have direct control 
+of the characters. Instead, you guide them by:
+
+@BULLET = getting them to follow the cursor
+
+@BULLET = pointing out objects to interact with
+
+@BULLET = pointing out other characters to talk to
+
+@MID-HEADING = The cursor
+
+The cursor has four forms:
+
+@INDENTED TEXT = <MS>OPEN HAND<D><R>
+In this mode, the screen scrolls with the cursor when the cursor is 
+being moved, but otherwise scrolls with the <MI>lead character<D> 
+as defined below. (If the screen's on the lead character and you start 
+to move the mouse, the cursor appears at the side of the screen if 
+it wasn't visible already.)
+
+@INDENTED TEXT = <MS>TAPPING HAND<D><R>
+The cursor changes to this mode when it was in <MS>OPEN HAND<D> mode 
+and is moved over a character. Moving off the character without clicking 
+returns it to <MS>OPEN HAND<D>. Clicking on the character makes him 
+or her the new <MI>lead character<D> and alters the cursor to <MS>BECKONING 
+HAND<D>.
+
+@INDENTED TEXT = <MS>BECKONING HAND<D><R>
+In this mode the screen scrolls with the cursor. The <MI>lead character<D> 
+follows, along with any <MI>companions<D>.
+
+@INDENTED TEXT = <MS>POINTING HAND<D><R>
+The cursor changes to this mode when it was in <MS>BECKONING HAND<D> 
+mode and is moved over a character (except the <MI>lead character<D>) 
+or an object. Moving off the character or object without clicking 
+returns the cursor to <MS>BECKONING HAND<D>. Clicking on the character 
+or object causes the <MI>lead character<D> to interact with the character/object. 
+The cursor then switches back to <MS>OPEN HAND<D>, but note that the 
+<MI>lead character<D> is not redefined until you click on someone 
+else.
+
+When you tap a character on the shoulder, he will look straight out of the screen for a moment and then turn to look at the cursor.
+
+@MAJOR HEADING = Route finding
+
+<MI>Large-scale<D> movement applies to journeys across the world ("I'll 
+go visit Clyde") and <MI>small-scall<D> movement applies to routes 
+from one point to another on screen.
+
+It isn't likely that route finding problems will often crop up. An example of when they might is a character deciding to play football. He's more likely to do this if the ball is on the same screen as he is. But the ball might be on the other side of the river, 
+so to get it the character has to go along the riverbank to the bridge, 
+cross, and come back.
+
+Large-scale movement could be handled very well by constraining characters 
+to use pre-set pathways. Some of these would correspond to the footpaths 
+shown on the screen, others would be invisible. When a character needs 
+to get an object (eg the football in the example above) he is just 
+told to go first to the nearest node to that object.
+
+Some characters move faster or slower than the average, which becomes 
+a problem when they're taking a walk with a character who moves at 
+a different speed. We can solve that by having say three "tracks" 
+whose lengths from node to node are in the ratio 0.81:0.9:1, assuming 
+character movement rates in the same ratio. That is, one track goes 
+directly between the nodes and the others meander slightly around 
+that direct route. So when a slow, average and fast character all 
+go for a walk together, each just chooses the track that will keep 
+them more or less together. (A character on his own, of course, always 
+takes the most direct route.)
+
+It would be nice if small-scale movement could be worked out on the 
+fly. The reason is that when you get a lot of characters on one screen 
+(having a party or whatever), the queuing routines as they wait their 
+turn to use constrained pathways will make things look rather artificial.
+
+@MAJOR HEADING = Visibility
+
+Conditions for something to be visible to a character are:
+
+@BULLET = It's on screen
+
+@BULLET = It's in front of the character
+
+@BULLET = It's not hidden
+
+Hidden objects are those to which a "hidden" flag has been applied, 
+for instance by an invisibility spell or by putting a cloth over the 
+object.
+
+@MAJOR HEADING = Audibility
+
+Characters can hear loud sounds (laughter, song, etc) from areas adjacent 
+to the screen they're on. They can hear normal sounds only if the 
+source of the sound is on-screen.
+
+@MAJOR HEADING = Scrolling
+
+The scroll focus (lead character or active cursor) can move in the 
+central area of the screen without causing it to scroll. It's only 
+when the scroll focus moves to the outer edge (say the outer 1/4) 
+of the screen that scrolling starts. The screen then scrolls gently 
+(ie with apparent inertia) to centre on the scroll focus' position.
+
+The inertia in scrolling means that the screen slowly follows the 
+scroll focus. When the scroll focus stops moving, the screen will 
+drift until centred on the scroll focus. Scrolling is then turned 
+off until needed again.
+
+That is:
+
+@INDENTED TEXT = <MI>Is scroll focus in outer part of screen?<D><R>
+<MI>Yes:<D> Find scroll focus position and move screen to centre there.<R>
+<MI>No:<D> If currently scrolling, finish centring and stop. If not 
+currently scrolling, stay centred at current position until scroll 
+focus moves to outer part of screen.
+
+@MAJOR HEADING = Objects
+
+The full game might have a hundred objects. The demo will need about 
+ten. I haven't decided all of these yet but they could include:
+
+@INDENTED TEXT = FOOTBALL<R>
+<MI>Used for: <D>Playing Football, Carrying Object<R>
+<MI>Attributes: <D>Bounces off objects or characters who aren't facing 
+it; stops when colliding with character who is facing it.
+
+@INDENTED TEXT = TEACUP
+
+@INDENTED TEXT = TEAPOT
+
+@INDENTED TEXT = CAKE
+
+@INDENTED TEXT = BALLOON
+
+@INDENTED TEXT = FLOWERS
+
+@INDENTED TEXT = GIFT
+
+@INDENTED TEXT = KNITTING NEEDLES
+
+@INDENTED TEXT = PAINT
+
+@INDENTED TEXT = WATERING CAN
+
+@INDENTED TEXT = WRAPPING PAPER
+
+@INDENTED TEXT = KITE
+
+@INDENTED TEXT = KEY
+
+@INDENTED TEXT = WATERING CAN
+
+There are three heights that an object could be located at:
+
+@BULLET = ground
+
+@BULLET = mid-height (eg table)
+
+@BULLET = high (eg shelf)
+
+Shorter characters (eg Drizzle) cannot reach the high level without 
+a stool.
+
+@MAJOR HEADING = Activities
+
+Activities are defined by:
+
+@INDENTED TEXT = <B>Interest<R>
+<D>How appealing is the idea of that activity? (An activity with a 
+high Interest value is likely to be chosen often.)
+
+@INDENTED TEXT = <B>Applies to<R>
+<D>Which characters can take part in the activity?
+
+@INDENTED TEXT = <B>Requires<R>
+<D>What objects and/or conditions are needed for the activity?
+
+@INDENTED TEXT = <B>Prohibited<R>
+<D>What conditions prevent the activity?
+
+@INDENTED TEXT = <B>Boredom<R>
+<D>How quickly do characters lose interest in the activity?
+
+The detailed breakdown of an activity might go something like this:
+
+<B>PLAY FOOTBALL<R>
+Interest: <D>7<R>
+<B>Applies to: <D>All<R>
+<B>Requires: <D>Football and Goal. (A "goal" can be another character, 
+or an object such as a tree from which the ball will rebound.)<R>
+<B>Prohibited:<D> Indoors, outside Filbert's house if window broken<R>
+<B>Boredom:<D> +1 each time you kick ball, +2 each time someone else kicks 
+ball, -2 each time ball is kicked to you, +3 each time you wait 10 
+seconds without it being kicked.<R>
+<B>Special: <D>If Drizzle kicks the football near Filbert's house, 
+there's a chance it will hit the window and smash it. If ball bounces 
+into river it floats away. If kicked near wall by any character, there's 
+a chance it will go over the wall and be lost. If Clyde kicks it near 
+Rug, he may select Rug as a "goal" and knock him off the wall (accompanied 
+by an outraged "Meow!").<R>
+<B>Actions: <D>(1) If you have the ball, select an on-screen goal 
+and kick ball to the goal.<R>
+(2) If you don't have the ball and it's moving, face its current position.<R>
+(3) If you don't have the ball and it's stationary, if you are nearest 
+character then walk over to it.<R>
+(4) Otherwise, if no-one kicks the ball for 10 seconds, walk over 
+to it.
+
+Below is a partial list of activities required for the demo. Note 
+that activities are not always mutually exclusive. For example, a 
+character might be carrying an unbrella and whistling while going 
+for a walk.
+
+@INDENTED TEXT = CARRY OBJECT<R>
+CLOSE DOOR<R>
+DANCE<R>
+FIND OBJECT/CHARACTER<R>
+FOLLOW OBJECT/CHARACTER<R>
+GO FISHING<R>
+INTENDING TO...<R>
+LOOK AT OBJECT/CHARACTER
+
+@INDENTED TEXT = MAKE TEA<R>
+OPEN DOOR<R>
+PAINT (OBJECT)<R>
+PICK FLOWERS<R>
+PLAY FOOTBALL<R>
+POP BALLOON<R>
+FLY KITE<R>
+READ PAPER<R>
+SIT<R>
+SINGING/WHISTLING<R>
+SMELL FLOWERS<R>
+STROLL<R>
+TEAM WITH CHARACTER<R>
+TELEPHONE CHARACTER<R>
+UNWRAP PRESENT<R>
+VISIT CHARACTER<R>
+WATER FLOWERS<R>
+WRAP PRESENT
+
+@INDENTED TEXT = SAYING HELLO<R>
+SAYING GOODBYE<R>
+WAVING<R>
+SHRUGGING<R>
+PACING
+
+Some of these require explanation.
+
+CARRY OBJECT means the character picks up the object and continues 
+to hold it until he either gets bored of carrying it or selects an 
+activity which he can't do while he has it. Eg, Filbert picks up the 
+football and goes for a stroll; when he gets home and decides to make 
+the tea, he'll have to put the football down. (The reason for having the CARRY 
+activity is to make sure objects stay "in circulation" around the world.)
+
+INTENDING TO is selected when a character has chosen another activity 
+but doesn't have objects &/or characters needed for that activity. 
+Eg, Clyde decides to play football but hasn't got the football or 
+anyone to play with. He keeps PLAY FOOTBALL in mind but first carries 
+out the INTENDING TO (PLAY FOOTBALL) activity, wandering around till 
+he finds the ball, then until he has a person or object to kick it 
+at.
+
+TEAM WITH CHARACTER bonds characters together so that they travel 
+as a pair (or larger group) and select group &/or complementary activities. (So if one chooses PLAY FOOTBALL so we the other, but if one chooses MAKE TEA the other chooses DRINK TEA.) In the finished 
+game, there will be a weighting for certain characters to team with 
+others (their close friends) so that Filbert would be likely to play 
+for longer with his pal Clyde than with Drizzle, whom he finds a bit 
+annoying.
+
+VISIT CHARACTER is the same as FIND CHARACTER except that when arriving 
+at the character's house the two characters will automatically TEAM.
+
+@MAJOR HEADING = Behaviour
+
+There are three ways characters' behaviour can be initiated. One is 
+for an object to be pointed out to the character, who then chooses 
+some way of interacting with it. This is the way player-prompted action 
+works. Another way is for the character to decide on an activity 
+that he wants to do and then go and get the object he needs (if any). 
+This is how autonomous action is usually initiated. Lastly, some actions result from scripting - eg, if characters have been invited to a party at four o'clock then the clock will tell them to drop what they're doing and go to the party.
+
+@MID-HEADING = Player-prompted action
+
+Figments is a game of virtual friends. This means that players do 
+not control characters the way they would in a traditional computer 
+game. Instead, you can lead characters around by tapping them on the 
+shoulder, beckoning them over to an object or other character, and 
+pointing it out. As if to say, "Look at this. Do something with this."
+
+When you point something out to a character, he must choose one of 
+the possible ways he could interact with that object or character. 
+For example, suppose Drizzle is carrying the paint can and you point 
+out some flowers. Drizzle has several things he can do. Standard activities 
+for flowers are LOOK, PICK and SMELL. Since he has the paint 
+can, Drizzle also has the option PAINT FLOWERS. The activity chosen 
+will be a random selection with weighting towards the activities of 
+higher intrinsic Interest.
+
+If you point out an object that a character has no actions for, he will if possible point out another character who could interact with that object (by looking out of the screen, then turning to that character and pointing and saying something like "A!"). If there isn't a character in sight who can interact with the object, the lead character will just look at the object and shrug.
+
+@MID-HEADING = Autonomous action
+
+When characters are left to themselves, their behaviour is initiated 
+by <MI>moods<D>. In the finished game there will be five moods:
+
+@BULLET = Boredom
+
+@BULLET = Nervousness
+
+@BULLET = Hunger/Thirst
+
+@BULLET = Excitement
+
+@BULLET = Sleepiness
+
+These moods alter in value continually depending on what the character 
+is doing, where he is, etc.
+
+For the demo we'll just use the main mood, Boredom. Boredom is what 
+prompts characters to do things in the absence of any input from the 
+player. For instance, each time Filbert kicks a football his Boredom 
+increases. Eventually Boredom will exceed a limiting value (the intrinsic 
+Interest of the activity plus the character's Attention Span). The 
+character will then discontinue the activity and think of something 
+else to do.
+
+So, to sum up: the procedure is to periodically compare the character's 
+Boredom to the Interest level of his current activity (different for 
+each activity) plus his own Attention Span. When Boredom is greater, 
+he discontinues the activity, resets Boredom to 0, and selects a new 
+activity. This selection will be weighted towards more Interesting 
+activities, but will have enough randomness to ensure characters' 
+activities remain varied. (For the same reason, characters are very 
+unlikely to select the activity they've just been doing, no matter 
+how interesting it is.) There will also be some weighting towards 
+activities using objects that are near at hand; eg:
+
+@MULTI COLUMN = <MI>condition			activity Interest bonus<D><R>
+required object on screen 		+1<R>
+character already has required object 	+2
+
+In the final game, activities will be semantically classified so we 
+can differentiate Clyde's preference for mischievous activities, Filbert's 
+for domestic chores, etc. That is, the character will give an Interest 
+bonus to activities that come under his preference.
+
+There is another factor which we will use in the demo: Appeal. This 
+is a property of certain objects that means they can grab a character's 
+attention away from what he's doing. Glittering or 
+noise-producing 
+objects always have Appeal. In effect they do the same thing as 
+a player using the cursor to point something out, except characters 
+will always respond to the player's prompting but will not always 
+react to an Appealing object. (The object's Appeal must be greater 
+than the Interest of the character's current activity.)
+
+Music
+
+The demo begins with the Overture. When a new lead character is chosen, that character's theme will play. When a character appears on screen, his theme will play if no other music is already playing. At other times there's no music, just the sounds of the countryside to give ambience.
+
+Summary
+
+For the finished product we'll need to categorize objects and activities. A logical object classification system will make writing the product much simpler: characters can have generic responses to musical instruments, food, sports objects, garden tools, or whatever.
+
+We'll also develop a classification framework for activities. LOOK AT and FOLLOW are logically the same thing, for instance - you have to follow a moving object to keep looking at it. You're likely to follow something for longer than you would just stand looking at it, but that can be reflected by making a moving object less boring than a stationary one, and one that's moving across the world (requiring scrolling) less boring than one that's just moving around in one location.
+
+Complex activities in fact consist of simple component actions. This is why I said earlier that Figments won't be a true A-Life product. In Creatures, the Norns could only play football if they learned all the component actions: kick, look at, follow, walk to, etc. Each component would be separately rated for Boredom and the Norn would only continue to play football if the average worked out "interesting" rather than "boring". Not only do we not need that kind of complexity, it isn't even how intelligent action works! In reality, I decide that I want to do something (make a cup of tea, play tennis, develop a computer game) and it's that action that motivates me, not the boredom factor of component actions like writing this demo document!
+
+contact:
+
+Dave Morris<R>
+0181 673 5175
+
+
+Activities are base-level and top-level. A base-level activity is something like moving your arm; a top-level activity is eg sweeping a floor.
+
+By putting together base-level activitys we construct top-level activities. Take STAY NEAR (OBJECT/CHARACTER). This is a 
+base-level activity. Coupled with FACE (OBJECT/CHARACTER), another base-level activity, it gives the top-level activity FOLLOW (OBJECT/CHARACTER) for a moving object. On the other hand, STAY NEAR if not coupled with FACE gives the conditions for the TEAM WITH (CHARACTER) top-level activity. 
+
+Base-level Activities
+
+Note that characters will usually have many base-level activities applying at one time, even if they're only doing one top-level activity. This could lead to logical conflicts if we don't assign priorities. Eg, Filbert at a picnic STAY NEAR PICNIC BLANKET (10 YARDS) but also has STAY NEAR CLYDE (5 YARDS), so if Clyde wandered off Filbert must know which STAY NEAR to disregard.
+
+Activities are:
+
+LOOK AT (OBJ/CHAR)<R>
+Turn face towards obj/char, but not whole body. Duration is variable, set either by the character or the thing he's looking at, or both. (A double take is constructed by a LOOK AT of short duration, turned of for the same duration, then turned on for much longer. This is used when a character is "surprised" by what he sees.)
+
+FACE (OBJ/CHAR)<R>
+Turn whole body towards obj/char. Very often this is preceded by a LOOK AT while the character "registers" what he's reacting to.
+
+STAY NEAR (OBJ/CHAR)<R>
+Remain within designated range of the obj/char. If the obj/char moves, the character follows. By setting the range close we represent things like nervousness - Filbert won't let Clyde out of his sight while they're in the Dark Woods. Setting range to 0 means character will pick the object up if it's not in someone else's hands.
+
+
+Top-level Activities
+
+These are the activities that a character decides to do or discontinue as a result of Boredom checks.
+
+@INDENTED TEXT = CARRY OBJECT<R>
+CLOSE DOOR<R>
+DANCE<R>
+FIND OBJECT/CHARACTER<R>
+
+GO FISHING<R>
+INTENDING TO...<R>
+
+
+@INDENTED TEXT = MAKE TEA<R>
+OPEN DOOR<R>
+PAINT (OBJECT)<R>
+PICK FLOWERS<R>
+PLAY FOOTBALL<R>
+POP BALLOON<R>
+FLY KITE<R>
+READ PAPER<R>
+SIT<R>
+SINGING/WHISTLING<R>
+SMELL FLOWERS<R>
+STROLL<R>
+TEAM WITH CHARACTER<R>
+TELEPHONE CHARACTER<R>
+UNWRAP PRESENT<R>
+VISIT CHARACTER<R>
+WATER FLOWERS<R>
+WRAP PRESENT
+
+@INDENTED TEXT = SAYING HELLO<R>
+SAYING GOODBYE<R>
+WAVING<R>
+SHRUGGING<R>
+PACING
+
+
+
+Clicking on an object generates an infinite Interest in that object 
+till the character gets to it, then provides a finite Interest boost 
+to the object's intrinsic Interest.
+
+Interaction with objects:
+
+(1) Does it catch your eye? Some objects "call" to characters - especially 
+bored characters. The character will pursue based on the object's 
+Interest - ie, the pursuit itself is an activity which will gradually 
+bore the character if he can't get to the object (eg, a floating balloon).
+
+(2) Do you pick it up? Reference Interest, Aversion and character's 
+mood. The first two may be modified by friends: a ball is less fun 
+if there's no-one to play with, and Aversion (fear of the object) 
+is always lessened by the safety of numbers.
+
+(3) What do you do with it? This depends on the object, the character, 
+and the character's mood.
+
+NERVOUSNESS Caused by: Object or location As it climbs: Character 
+looks around nervously Critical point: Drop object or leave location
+
+BOREDOM Set to 0 when starting activity. Climbs as activity continues. 
+The higher Boredom gets, the more the chance of the character discontinuing 
+the activity.
+
+HAPPINESS Different activities or events give different Happiness 
+increases. The best activities are those that are low in Boredom, 
+high in Happiness, as characters will continue with them long enough 
+to get Happy.
+
+INTENTION (to visit a friend, go to a picnic, etc) Start at certain 
+level of boredom, decreasing as character gets nearer to the place 
+or activity.
+
+                                                                                                          

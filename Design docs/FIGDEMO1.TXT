@@ -1,0 +1,203 @@
+FILBERT
+
+1. Filbert has been watering flowers at the sink. Puts down can, crosses to hearth, bends down to take brush.
+
+2. Filbert sweeping grate.
+
+3. Filbert still sweeping grate.
+
+4. Filbert puts down brush, goes to his chair (the nearer of the two beside the hearth).
+
+5. Filbert about to sit down, hears doorbell, looks at door.
+
+6. Filbert goes over and opens door.
+
+7. Filbert steps back to let Clyde in, closing door behind him.
+
+8. Filbert looks at flowers, then window sill, then Clyde.
+
+9. Filbert goes and puts flowers back.
+
+10. Filbert picks up cup of tea.
+
+11. Filbert brings cup of tea over to Clyde.
+
+12. Filbert puts cup on occasional table beside Clyde.
+
+13. Filbert crosses to his own chair and is about to sit down.
+
+14. Filbert hears doorbell. He looks at door, then at Clyde.
+
+15. Filbert sighs, gets up and goes over to door.
+
+16. Filbert opens door. No-one there. Looks each way, closes door.
+
+17. Filbert walks back to his chair.
+
+18. Filbert is about to sit down.
+
+19. Filbert looks sharply at door, then at Clyde.
+
+20. Filbert goes over to door to find Drizzle on the porch. (Drizzle has a present in his hands.)
+
+21. Filbert closes door behind Drizzle and looks at grubby footprints, then at Drizzle.
+
+22. Filbert takes present, thanks Drizzle.
+
+23. Filbert unwraps present. It's a ball. (He drops the wrapping paper on the floor.)
+
+24. Filbert tosses ball up in the air once.
+
+25. Filbert now tries bouncing the ball. It lands like a sack of wet rice.
+
+26. Filbert looks at grubby footprints Drizzle is leaving, then goes to kitchen area at back.
+
+27. Filbert comes back with a cake, which he puts on the occasional table.
+
+29. Filbert goes back to kitchen area.
+
+30. Filbert takes candle from top of dresser.
+
+31. Filbert comes back with candle. Pauses when he sees slice missing. Looks at cake, then at Clyde.
+
+32. Filbert continues with what he was doing: puts candle on cake.
+
+34. Filbert bends and blows out candle.
+
+36. Filbert looks at the present, then at Clyde.
+
+37. After a pause, Filbert goes over and picks up the present. He turns to face the others.
+
+38. Filbert unwraps the present.
+
+39. Seeing the golden bird, Filbert lifts both hands in surprise. (Assuming we can do that easily using the frames we have!)
+
+42. Filbert looks at chimney, lifting head as though following the bird even though it's now vanished.
+
+44. Filbert stares at heap of soot.
+
+45. Filbert goes over to the dustpan and brush.
+
+CLYDE
+
+2. Clyde looks in through window.
+
+3. Clyde takes flowers and moves off towards front door (disappearing out of view).
+
+8. Clyde hands flowers to Filbert.
+
+9. Clyde goes and sits by hearth (in the other chair, the one further from us).
+
+13. Clyde picks up teacup and sips.
+
+14. Clyde puts down cup. (He doesn't look at the door.)
+
+15. Clyde picks up newspaper and starts to read.
+
+19. Clyde continues to read paper.
+
+22. Clyde discards crumpled newspaper on floor and looks up at Filbert.
+
+23. Clyde is looking at Filbert.
+
+26. Clyde sees the ball is useless, loses interest in it, takes another sip from the teacup.
+
+28. Clyde looks at the cake.
+
+30. Clyde takes a slice of cake.
+
+31. Clyde is nibbling his cake without looking at Filbert.
+
+32. Clyde looks at Filbert.
+
+33. Clyde gets up, looks at Filbert, sings "Happy Birthday."
+
+34. Clyde watches Filbert blow out the candle. ("Hooray!")
+
+36. Clyde looks at the present, then at Filbert.
+
+37. Clyde is watching Filbert.
+
+39. ("Gosh!") Clyde looks at bird.
+
+42. Clyde looks at chimney, lifting head as though following the bird even though it's now vanished.
+
+44. Clyde continues to look up at the ceiling.
+
+DRIZZLE
+
+11. Drizzle looks in window just as Filbert turns away.
+
+12. Drizzle vanishes off towards door.
+
+16. Drizzle appears again at the window just as Filbert opens the door.
+
+17. Drizzle vanishes from view as Filbert closes door. 
+
+21. Drizzle comes in, leaving grubby footprints.
+
+22. Drizzle hands present to Filbert.
+
+23. Drizzle is looking at Filbert.
+
+26. Drizzle goes to sit in chair to right of scene.
+
+28. Drizzle looks at the cake.
+
+33. Drizzle gets up, looks at Filbert, sings "Happy Birthday."
+
+34. Drizzle watches Filbert blow out the candle. ("Hooray!")
+
+36. Drizzle looks at the present, then at Filbert.
+
+37. Drizzle is watching Filbert.
+
+39. ("Wow!") Drizzle watches bird.
+
+42. Drizzle looks at chimney, lifting head as though following the bird even though it's now vanished.
+
+44. Drizzle continues to look up at the ceiling.
+
+F/X
+
+0. Intro screen with opening music, fade to black, fade to Filbert's house. Filbert is in the kitchen area at the back.
+
+1. "Hand" taps Filbert on shoulder, goes to grate, points out dustpan and brush.
+
+2. "Hand" taps Clyde, points out flowers.
+
+5. Doorbell rings.
+
+10. "Hand" taps Filbert, points to teacup.
+
+14. Doorbell rings.
+
+19. Door bell rings.
+
+29. Hand taps Clyde, points out cake.
+
+35. A gorgeously-wrapped present drops through the letterbox and lands with a <MI>thunk<D> on the mat.
+
+39. A golden bird flies up out of the present. (Maybe even the "hand" could register surprise here?)
+
+40. The bird flies around the room, leaving a faint trail of sparks. The others watch as it flies in turn to the crumpled paper, the discarded present wrapper, the pots and pans in the sink, and Drizzle's grubby footprints. Each time there is a flash of light and the offending mess is tidied up.
+
+41. The bird circles the room, watched by the three amazed friends.
+
+42. Suddenly the bird shoots off up the chimney. They all watch it go.
+
+43. Pause, then <MI>boomf!<D> - a flash from the chimney, followed by a huge heap of soot in the grate.
+
+46. Filbert music starts, then fade to black. Music continues as Filbert's picture appears rotating on screen. 
+
+47. Filbert music and image fade.
+
+48. Clyde music starts as Clyde's picture comes up, again rotating to show off the 3D.
+
+49. Clyde music and image fade.
+
+50. A new (static) image appears: a wall with Rug lolling on it. The "hand" comes in and taps him.
+
+51. Rug's music starts. He turns just his head to look around as the music plays, lazily watching the "hand" but doing nothing else.
+
+52. Rug looks straight out of the screen. The music ends. The scene fades.             

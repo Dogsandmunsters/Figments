@@ -1,0 +1,577 @@
+@TITLE = Figments
+
+@SUBHEADING = A new genre
+
+Figments is a new concept in leisure software. Much more than just 
+another computer game, Figments will move the medium into a new era. 
+This is a mass market product that parents will enjoy along with their 
+children. Story and characterization are brought to the forefront, 
+making Figments a software development that can sit as comfortably 
+on the shelves of a bookshop as on a games store rack.
+
+The information revolution has thrown up a whole slew of questions 
+that the industry has yet to address. What perspective on the current 
+use of software for entertainment will we have gained by the next 
+century? What will someone looking back ten years from now think of 
+the early attempts to integrate computers and books? Will the trends 
+of the 1990s continue, or will we see the development of a new kind 
+of software product? It was in answering these questions that the 
+idea of Figments was born.
+
+Over the last decade computers have revolutionized the way we look 
+at books and home entertainment in general. But that revolution has 
+yet to create a new genre in the way that the fusion of photography 
+and drama created a new medium in the form of cinema. Multimedia products 
+provide much better ways of looking up information and much more interesting 
+presentation. Games are more attractive and absorbing. Books can be 
+enlivened with animations and sound samples.
+
+All of these products are valid and exciting in themselves, but none 
+of them utilizes the potential of software to create a new <MI>genre<D> 
+- a new kind of book. It is as if we were still at a point where cinemas 
+showed nothing but short films of onrushing trains and crowds at racetracks. 
+What we have to do now is get to the point where a new technology 
+metamorphoses into a new <MI>medium<D>.
+
+Figments aims to do something absolutely new. Up till now, software 
+products aimed beyond the hobby market have not demonstrated an ability 
+to innovate. Thus we have children's interactive books that are really 
+no more than simple adventure games, because it's assumed by the designers 
+that problem-solving is what children want. They just produce the 
+same product they would produce for the adult hobby games market, 
+but in a stripped-down version.
+
+These edutainment and `Living Book' products are undeniably popular, 
+but to break through to the mass market they need an extra ingredient: 
+characterization. Figments goes that step further. The product we 
+envisage is not a story but a storyteller.
+
+@SUBHEADING = Virtual worlds
+
+Figments are virtual worlds inhabited by a small number of characters 
+who interact according to simple AI personalities and short pre-scripted 
+routines. These combine to create multiple stories, rather like having 
+a window to Pooh Corner, say, and watching as the characters who live 
+there go through their games and picnics and adventures.
+
+The possible settings for a Figments product include:
+
+@BULLET = Fairy tales & nursery rhymes
+
+@BULLET = <MI>The Wind in the Willows<D>
+
+@BULLET = The Arabian Nights
+
+@BULLET = <MI>Gulliver's Travels<D>
+
+@BULLET = Myths of Greece, Scandanavia, etc
+
+@BULLET = Camelot
+
+@BULLET = <MI>The Borrowers<D>
+
+@BULLET = Bible stories
+
+@BULLET = <MI>The Jungle Book<D>
+
+@BULLET = <MI>The Wombles<D>
+
+@BULLET = <MI>The Clangers<D>
+
+@BULLET = Everyday lives (castles, Victorian towns, other countries, 
+etc)
+
+@BULLET = Shakespeare plays
+
+@BULLET = Whodunnits
+
+@BULLET = A haunted house
+
+@BULLET = Outer space
+
+@BULLET = Dinosaurs
+
+@BULLET = <MI>The Little Prince<D>
+
+@BULLET = A living atlas
+
+As this list indicates, Figments don't have to be for children. Our 
+reasoning in tackling a children's product is firstly that we have 
+experience in this field and secondly the artificial intelligence 
+requirements are not as challenging as would be needed for an adult 
+product. However, once the first Figments world is designed much of 
+the same work could be used to develop further titles.
+
+@SUBHEADING = Filbert's Friends
+
+The start-up screen shows the view from a boat nosing through curtains 
+of willows to enter a little enchanted world of fields and hedgerows. 
+As the intro music fades, the scene is replaced by an isometric view 
+- starting at the middle of a world which overall is say 6x6 screens 
+in extent. Here at the middle is an oak tree where Filbert the squirrel 
+lives.
+
+This is our Figments flagship product, intended to primarily appeal 
+to young children (2-8 years old). The setting is an "end-of-the-garden" 
+world of anthropomorphic animals that has a place in every child's 
+imagination. Each character is an archetype whose traits children 
+will soon become familiar with.
+
+Time in the world runs according to the computer clock, so characters' 
+daily lives will be something the children can relate to. Seasons 
+similarly, so you get bright sunshine in summer, Christmas trees go 
+up in December, etc.
+
+The idea with Filbert's Friends is to capture a bit of that feeling 
+of nostalgic rural life - a milieu of sunny fields, riverboats and 
+country houses. We believe that this is something with long-term worldwide 
+appeal - as the enduring success of classics like <MI>The Wind in 
+the Willows<D> demonstrates.
+
+@SUBHEADING = How it works
+
+The world is a large scrolling isometric map where the characters 
+wander to and fro, continually interacting with each other and with 
+various objects and locations.
+
+You can just leave the characters alone and they will get on with 
+their lives: having tea parties, going boating, etc. This is the way 
+very young children would probably use the product: just watching 
+it like a video and deriving pleasure from familiar scenes, sounds 
+and situations - although, unlike a video, it will never be quite 
+the same each time. In this mode you can lock the view to one character 
+(whoever is the child's favourite) and the view will automatically 
+scroll around after him or her.
+
+For older children the interface is still very simple. The mouse cursor 
+is a small hand that when you click on a character will tap him or 
+her on the shoulder. The cursor then beckons the character, who will 
+follow it and interact with whatever object or other character you 
+point out. In AI terms, clicking makes the character find the cursor 
+interesting, and that interest is transferred to anything the cursor 
+touches. The degree of interest depends on: 
+
+@INDENTED TEXT = <MI>the character's mood to start with:<D><R>
+A bored character will happily drop what he's doing to follow the 
+cursor. An annoyed character might be too absorbed in himself to take 
+much notice.
+
+@INDENTED TEXT = <MI>external factors:<R>
+<D>Some characters will not voluntarily go to certain places or pick 
+up certain objects. (If you moved the cursor into the Dark Wood, a 
+nervous character would stop following it.)
+
+@SUBHEADING = Cast of characters
+
+The world features a small group of characters whom children will 
+soon come to look on as old friends. If left to their own devices, 
+these characters will go about their usual routines (a number of pre-scripted 
+activities selected at random with weighting according to mood states). 
+Alternatively the child can lead characters around and point out things 
+to them so as to steer their activities.
+
+Unlike a regular computer game, however, direct control of a character 
+is not possible. Nor desirable. The idea of Figments is to have a 
+bunch of virtual friends, not puppets.
+
+Most of the characters won't actually speak. Only Rug the cat and 
+a couple of the special characters featured in storylines speak normally; 
+Drizzle occasionally mutters things under his breath. Other characters 
+have "mood" sounds (laughter, humming, whistling, growling, quizzical 
+sounds, etc) to show what they're thinking.
+
+The main characters are:
+
+@INDENTED TEXT = <B>Filbert<R>
+<D>A squirrel<R>
+Filbert is a decent little chap: polite, houseproud and loyal to his 
+chums, if a bit staid at times. Inquisitive but timid, he's happy 
+to pick up objects but usually requires egging on from his friend 
+Clyde before he'll try anything too daring.<R>
+Distinctive traits: distributes nuts around the place and then wanders 
+high and low looking for them.
+
+@INDENTED TEXT = <B>Clyde<D><R>
+A fox<R>
+A devil-may-care rogue, forever bounding into trouble without thinking. 
+Clyde is Filbert's best friend and is often to be found at Filbert's 
+house (he doesn't seem to have a home of his own).<R>
+Distinctive traits: a terrible scrounger.
+
+@INDENTED TEXT = <B>Brie<R>
+<D>A mouse<R>
+A plucky, pretty, energetic little mouse who is always up to something. 
+She grows vegetables on her allotment which she sells at the "shop" 
+(actually an old barrel with a log for a counter). She is the only 
+character small enough to use the tunnels dotted about here and there 
+- when you point out a hole and Brie squeezes into it, there's no 
+telling where she'll pop up.<R>
+Distinctive traits: energetic; prone to tantrums if bored or if not 
+getting her own way.
+
+@INDENTED TEXT = <B>Emily<D><R>
+A brontosaurus (Emily Bront<137>saurus)<R>
+Emily is a bossy boots, always telling everyone else what to do. She 
+will even send other characters home to bed at five o'clock unless 
+distracted. On the plus side, she can be counted on to organize parties. 
+Emily is too dim to be afraid of anything - she'll always go storming 
+up to investigate any object that's pointed out to her.<R>
+Distinctive traits: wades about in the river; writes party invitations 
+(which she expects Filbert to deliver).
+
+@INDENTED TEXT = <B>Wiggers<D><R>
+A ferret<R>
+A busy, fussy fellow, Wiggers bustles about doing various projects. 
+The other characters tend not to have much to do with him unless he 
+happens to have an interesting toy. Clyde is always looking for ways 
+to prick Wiggers' pomposity!<R>
+Distinctive traits: very well-dressed (wears a waistcoat and bow tie); 
+often carries an umbrella.
+
+@INDENTED TEXT = <B>Rug<D><R>
+A cat<R>
+Rug is very knowledgeable. He can usually be counted on to comment 
+on objects brought to him, so that children who are interested in 
+following one of the special storylines can rely on Rug for helpful 
+hints.<R>
+Distinctive traits: extremely lazy - Rug never moves from the spot 
+on the garden wall where he lies draped like an old battered carpet 
+from dawn to dusk.
+
+@INDENTED TEXT = <B>Cobble<R>
+<D>A hedgehog<R>
+Cobble is an inventor. He's always collecting bits of junk and taking 
+them back to his workshop to turn into some new invention. Most of 
+his inventions aren't up to much, but he can make a ball with incredible 
+bounce, a magic crayon that creates moving drawings and temporary 
+doorways, and some other surprising things.<R>
+Distinctive traits: sometimes emerges from ditches or behind hedges 
+clutching odds and ends he's found.
+
+@INDENTED TEXT = <B>Drizzle<D><R>
+No-one knows quite <MI>what<D> Drizzle is<R>
+A hairy long-nosed creature of no identifiable species, Drizzle is 
+always the odd one out. Scatter-brained, lugubrious and unassertive, 
+Drizzle nonetheless mumbles occasional comments that help move stories 
+along.<R>
+Distinctive traits: can't help making a mess.
+
+In addition to these main characters, there are half a dozen more 
+who are introduced in special storylines. These include Timms, a rather 
+superior raven; Doolally, a finely-dressed parrot claiming to be a 
+rajah; Poot, a llama who clowns around; talking bits of topiary that 
+appear for a short time when shears are used on the garden hedge; 
+and a sinister big tench that lurks in the pool under the willow tree 
+but is never seen.
+
+@SUBHEADING = The world
+
+Filbert and his friends live along Woodlands Ridge, near the river 
+that runs past the overgrown lawn of an old manor house. The world, 
+comprising an area of about thirty-six screens, is shown in isometric 
+view which the user can scroll across with the mouse. (Alternatively 
+a keyboard command can be used to lock onto one character, and the 
+view will then follow him or her around. This would be used when leaving 
+very young children to watch the game like a video.)
+
+Filbert's home is in a oak tree. You enter it, like other character's 
+homes, by clicking on the door. The screen then fades to an interior 
+view which is slightly larger scale than the exterior views. The orientation 
+is consistent between both views (ie, a door on the left of the tree 
+trunk appears on the left indoors as well), which is important so 
+that younger children can keep their bearings. This is also why we 
+use a scrolling world-view instead of flipping between fixed camera 
+positions.
+
+Just a few of the features of the world are:
+
+@BULLET = From time to time the garden gate creaks open and then bangs 
+shut again. This never happens when you're looking. Permanent objects 
+that Clyde has previously thrown over the garden wall (eg, Wiggers' 
+brolly) are returned to the world this way.
+
+@BULLET = Some sequences of actions/events happen again and again, 
+though you can't be sure what part of the sequence you'll notice for 
+the first time. Eg: Filbert and Clyde are exploring the riverbank 
+when Wiggers goes floating by inside his umbrella. Later you get to 
+see that Wiggers occasionally bustles across the bridge, slips and 
+falls in the water, and has to use his umbrella to float to safety.
+
+@BULLET = Emily now and again writes party invitations. (The user 
+can prompt this by using the cursor to direct Emily to her writing 
+desk.) She takes the invitations to Filbert's tree and stuffs them 
+in a hole in the trunk, apparently under the impression that it's 
+a postbox. This means poor old Filbert then has to dash around delivering 
+them.
+
+@BULLET = Time and date are keyed to the computer clock. So in the 
+evening it gets dark and characters go to bed, at midday they have 
+lunch, etc. (A keyboard command can be used by the parent to cause 
+characters to have lunch at  the same time as their child if they 
+want.) By the same token, in autumn the leaves turn red and in winter 
+characters can go skating or get into snowball fights.
+
+@BULLET = Under the weeping willow is a deep dark pool where you can 
+see a big fish swimming. All the characters are very nervous of this 
+place and won't stay there long. Occasionally bubbles rises to the 
+surface and float off across the landscape. The curious thing is that 
+if Cobble the hedgehog is touched by one of these bubbles, it pops 
+and he gets an idea.
+
+@BULLET = Another taboo area is the deserted manor house. Characters 
+will go into the garden (Drizzle in fact lives in the tool shed) but 
+not further than the patio. The exception is when you get all the 
+characters together except Clyde. They are then brave enough to go 
+right up to the french windows and will see Clyde with his feet up 
+inside. It turns out he lives in the manor house. Since he's forever 
+scrounging off other people and has never invited anyone up to the 
+house, this is a bit thick.
+
+@SUBHEADING = Artificial Life
+
+Aritificial Life (AL) has been gaining prominence in the last few 
+months with the release of computer products like <MI>Dogz<D> and 
+the forthcoming <MI>Creatures<D>. Briefly, the idea is that simple 
+motivational factors combine to produce lifelike behaviour patterns.
+
+The characters in Filbert's Friends will behave according to their 
+moods. Moods are:
+
+@INDENTED TEXT = happy<R>
+sad<R>
+bored<R>
+annoyed<R>
+inquisitive<R>
+nervous<R>
+neutral
+
+Moods are the outward result of basic AL motivations, namely:
+
+@INDENTED TEXT = hunger<R>
+tiredness<R>
+playfulness
+
+plus environment factors - eg, noticing that it's three o'clock and 
+you should be at Emily's tea party. The player's own prompting temporarily 
+overrides motivations but does not alter mood unless the character 
+is affected by the object/character he or she is directed to.
+
+A character's response to an event depends on his current mood and 
+the levels of his motivations. Eg, Filbert is bored and finds a pillow; 
+if high tiredness he might take a nap, if at low tiredness but high 
+playfulness he starts a pillow fight. If not bored in the first place 
+he'd normally just ignore the pillow unless its interest factor was 
+increased by the player clicking on it. (Note that a character can 
+for instance be annoyed but also playful, indicating a need to do 
+something to alleviate the irritation.)
+
+Moods don't change the instant that one factor gets more significant 
+than another. There's a transition barrier that means characters "snap" 
+to a new mood only once it is strongly urged by the underlying motivations.
+
+@SUBHEADING = Routine behaviour
+
+Most of the characters' activities do not conform to plot-intensive 
+storylines as in a traditional adventure game. Instead they have picnics, 
+go exploring, play with objects, tidy up their houses and enact other 
+small routines that parallel a child's daily life.
+
+@SUBHEADING = Storylines
+
+These are pre-scripted adventures that the characters can undertake. 
+Simple puzzles can be solved, the emphasis however being mainly on 
+characterization. For example: there is a wand that needs to be thrown 
+into a well in the Dark Wood. Filbert who has the wand will not put 
+it down (he likes the way it sparkles) and is too timid to follow 
+the cursor into the wood even when in an inquisitive mood. One way 
+to solve this is to get Filbert with his friend Clyde, get them both 
+in inquisitive mood, and then lead Clyde into the wood. Since he feels 
+safe with his friend, Filbert will follow.
+
+The idea behind this is that children will get to learn the characters' 
+personalities and will therefore have a better idea how to get the 
+story moving on than their parents do. Younger children can ignore 
+the adventure storylines and just enjoy watching the characters get 
+up to their daily routines.
+
+Storylines are flexible and open-ended. You might ignore that wand 
+for weeks, but when you have Filbert take it to Rug the cat he gets 
+told, "You want to throw that in the old well." If you then pass near 
+the Dark Wood with Drizzle, he'll mutter, "The Dark Wood. There's 
+an old well in there somewhere."
+
+Some of the scripted storylines will be specific to times of year, 
+ensuring that you have to have had the game for at least a year before 
+you've experienced every adventure.
+
+@SUBHEADING = Technical implementation
+
+<B><R>
+Program profile<D>
+
+To handle an interactive environment inhabited by our characters and 
+numerous objects. Characters moods change according to motivational 
+factors plus objects. Characters interact with objects and each other 
+according to mood plus input from the user.
+
+Characters' actions are not dependent on user input but will occur 
+naturally as a result of motivations and daily routines.
+
+The program must be able to incorporate linear scripted adventures 
+which will be expressed as a series of keyed mood changes and "cursor" 
+interventions unseen by the user.
+
+<B><R>
+Program subsystems<D>
+
+@INDENTED TEXT = <MI>1. Personality system<D><R>
+How the characters interact with reference to moods, objects, locations 
+and other characters when not operated on by the user. This is the 
+AL-based system.
+
+@INDENTED TEXT = <MI>2. Scripting language<D><R>
+This will allow Dave to write the scripted storylines in the form 
+of predefined mood changes, interest in objects, and changes in location. 
+Flags will be set to indicate when a further step in that storyline 
+can be keyed, or earlier steps removed from the possibility list. 
+(Eg: Filbert finds note in bottle; set flag to not have this bottle 
+show up in future. If with Clyde, both change mood to excited and 
+go off to get boat. If no-one else in boat, they sail downstream "off 
+the map" as far as the seaside. Flag that they can now sail to this 
+location anytime until further flag shows that the entire seaside 
+storyline has been completed.)
+
+@INDENTED TEXT = <MI>3. Geographic system<R>
+<D>Where are characters in the world? Where are they going?
+
+@INDENTED TEXT = <MI>4. User interface<D><R>
+The way the rest of the program integrates input from mouse and keyboard. 
+Mouse input is intentionally very simple: characters respond to the 
+cursor grabbing their attention and pointing out objects. Keyboard 
+input will allow older children to centre on a character, specify 
+who is to be called on the telephone, etc.
+
+@INDENTED TEXT = <MI>5. Animation and graphics handling<R>
+<D>Chracters `intelligently' position themselves to pick up or put 
+down objects, sit/stand, etc. Also to move around the world at walk 
+or run, and stick together when moving as a group.
+
+@INDENTED TEXT = <MI>6. Sound<D><R>
+To synchronize sound effects, including music, with events in the 
+game world.
+
+@INDENTED TEXT = <MI>7. System management<D><R>
+The program's interface with the computer clock, Windows 95 intallation, 
+etc.
+
+@SUBHEADING = Packaging
+
+A CD plus fold-out poster cover (a map of Filbert's world) and maybe 
+a short storybook. Retailing around #28. Grandma will say, "Oh, a 
+nice picture book <MI>and<D> you get one of those CD thingies." Parents 
+will say, "That's good value for a computer game, storybook and poster 
+combined."
+
+Broderbund's <MI>Living Books<D> are very popular, consistently scoring 
+close to the top of PC-product sales lists even though they're not 
+honestly much good. This does show there is a big market out there. 
+Figments will have much more enduring appeal, being a fusion of computer 
+game, video and book which is more than the sum of its parts.
+
+@SUBHEADING = Further potential
+
+Earlier we mentioned how the Figments system will create a new type 
+of software product. Many other settings and characters are possible 
+- educational (dinosaurs, wild animals on the African plains, etc) 
+and well as just entertaining.
+
+"Edutainment" can particularly benefit from the Figments approach, 
+as it is far better for a child to learn about, say, wild animals 
+by watching them in a mock-up of their real environment than to read 
+a book or even explore a virtual museum.
+
+Also, of course, there are countless spinoff opportunities for Filbert 
+and his chums: colouring books, cutaways, story books, dolls, pencil 
+cases, mugs, traditional computer games, etc. The innovative form 
+in which our characters are introduced to the world ensures there 
+will be a lot of media interest. Our intention is to involve Copyright 
+Promotions in exploring these cross-marketing opportunities.
+
+@SUBHEADING = The authors
+
+<B><R>
+Leo Hartas<D> (artist/co-creator)<R>
+Graphic Arts MA (Brighton)<R>
+Acclaimed illustrator of many innovative books (King Arthur's Spaceship, 
+This Old House, etc). Leo's work displays humour, deft characterization 
+and inventive detail. He is also expert in 3D computer artwork and 
+has already produced animated models of Filbert and his chums.
+
+<B>Dave Morris <D>(writer/co-creator)<R>
+Physics MA (Oxon)<R>
+Author of dozens of children's books over the last ten years, many 
+of them in the interactive genre. Dave's science degree and freelance 
+experience in the computer games industry provide him with unique 
+qualifications for the new genre of software literature.
+
+@SUBHEADING = The development team
+
+<R>
+<B>Andrew Rollings<D> (software designer)<R>
+Physics BSc (Bristol)<R>
+Co-developer of a voxel-based graphics system that produces attractively 
+rounded 3D characters. Author of Crystal, the AI scripting language 
+on which the project will be based.
+
+<B>Ram deSilva<D> (programmer)<R>
+Physics BSc (Bristol)<R>
+Co-developer of the voxel graphics. Ram is a specialist in network 
+and multi-operating systems and is currently employed at IBM.
+
+<B>Rikki Gullick<D> (programmer)<R>
+Computer Science BSc (Brighton)<R>
+Rikki has been a freelance tutor in computer game design and programming 
+for several years.
+
+<B>Stephane Marchi<D> (musician)<R>
+Stephane is a Paris-based bond dealer whose background in classical 
+and pop music stands him in good stead when creating eminently hummable 
+tunes for our project.
+
+<B>Roz Barnes<D> (musician)<R>
+Roz is a writer and journalist who has worked with Stephane on character 
+themes for Filbert, Clyde, Drizzle and Rug.
+
+@SUBHEADING = The next step
+
+There are several ways the project could be tackled. One is for Dorling 
+Kindersley to completely finance development. This is likely to cost 
+in the region of <156>400,000 if we take it on as independent developers, 
+and maybe <156>300,000 if done in-house. The latter option would require 
+DK to have suitable supervisory staff. Either way development would 
+take around eighteen months to two years.
+
+A better option would be to involve a company games company who would 
+enter a co-publishing deal with DK. The advantage here is that they 
+would bring the technical expertise that's needed on a project of 
+this scale. Sales Curve Interactive, based in Southampton, have the 
+advantage of a pre-existing graphics system and scripting language 
+that could easily be adapted for incorporation into the Figments project, 
+at a considerable saving in development time.
+
+@SUBHEADING = Key features
+
+To summarize the ways in which Figments represents a new kind of software 
+fiction genre:
+
+@INDENTED TEXT = <B>Virtual lives<D><R>
+To children, the Figments characters are imaginary friends whose world 
+can be viewed through the magical window of the computer screen. Like 
+friends, they can be influenced but not steered around like puppets.
+
+@INDENTED TEXT = <B>Stories<R>
+<D>Figments is a computer program that tells stories. Not just one 
+story, but many - each one a little different, but with familiar elements. 
+Every parent knows that this is exactly what appeals to children.
+
+

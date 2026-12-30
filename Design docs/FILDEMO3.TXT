@@ -1,0 +1,157 @@
+@CHAPTER TITLE = Filbert's World
+
+The world of Filbert and his friends comprises an isometric map viewed 
+at an angle of 30<198> above the horizontal. That is, each invisible 
+"tile" is twice as wide as it is deep:
+
+
+
+
+
+
+
+The whole map might consist of say 6x6 or 7x7 screens. Listed below 
+are the kinds of places, objects, etc, that we could include.
+
+@MINOR HEADING = RIVER
+
+pond<R>
+rapids<R>
+waterfall<R>
+wier<R>
+swimming area<R>
+beach<R>
+reeds<R>
+steep bank<R>
+stream/brook<R>
+tributary<R>
+flooded area<R>
+tunnel<R>
+marsh<R>
+weeping willows
+
+<BV>RIVER BUILDINGS/LOCATIONS<D>
+
+riverboat<R>
+boathouse<R>
+island<R>
+landing stage<R>
+bridge
+
+<BV>RIVER OBJECTS<D>
+
+lily pads<R>
+rocks<R>
+post<R>
+stepping stones
+
+@MINOR HEADING = COUNTRYSIDE
+
+woodlands<R>
+dark forest<R>
+marsh<R>
+fields<R>
+meadow<R>
+cave<R>
+bluebell dell<R>
+railway<R>
+road/lane/path<R>
+interlinking tunnels<R>
+poppy field<R>
+orchard<R>
+anthill
+
+@MINOR HEADING = GARDEN
+
+lawn<R>
+shrubs<R>
+patio<R>
+steps<R>
+ornamental walls/fences<R>
+flower beds<R>
+rockery<R>
+fountain<R>
+fishpond<R>
+well<R>
+dead tree<R>
+trees<R>
+rose bushes<R>
+topiary<R>
+cabbage patch<R>
+apple tree
+
+<BV>GARDEN BUILDINGS/LOCATIONS<D>
+
+bell tower<R>
+bandstand/gazebo<R>
+under hedge<R>
+arbour<R>
+shed<R>
+greenhouse<R>
+summer house<R>
+maze
+
+<BV>GARDEN OBJECTS<D>
+
+garden furniture<R>
+plant pots<R>
+wheelbarrow<R>
+garden roller<R>
+statue<R>
+sun dial<R>
+tree-stump<R>
+hose<R>
+sprinkler<R>
+buckets<R>
+gnomes (!)<R>
+ladder<R>
+urns<R>
+baskets<R>
+swing<R>
+garden tools<R>
+frames<R>
+giant marrows<R>
+bas-relief<R>
+stone fruit
+
+@MINOR HEADING = BOUNDARIES
+
+hedge<R>
+gate<R>
+path<R>
+lane<R>
+stone wall<R>
+brick wall<R>
+fence<R>
+river<R>
+stile<R>
+ditch<R>
+kissing gate<R>
+patio
+
+@MINOR HEADING = HOMES
+
+shed (Drizzle's home?)<R>
+barrel (Drizzle's home?)<R>
+manor house (Clyde)<R>
+oak tree (Filbert)<R>
+tree roots<R>
+burrow with door in bank (Wiggers)<R>
+"homemade" house (Cobble?)<R>
+folly on hill (Cobble?)<R>
+hedge (mouse?)<R>
+thatched house in the reeds (Emily)<R>
+rusty old car<R>
+treehouse<R>
+shop
+
+@MINOR HEADING = MISCELLANEOUS
+
+fairy rings<R>
+barrel<R>
+beehive<R>
+old sink/bath<R>
+haystack<R>
+boulder
+
+

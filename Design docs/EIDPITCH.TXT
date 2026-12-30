@@ -1,0 +1,49 @@
+<B>Figments<D> is not a game, nor even just a new software toy. It's 
+a completely new entertainment genre. <B>Figments<D> are products 
+that tell stories.
+
+
+
+@BULLET = <B>Innovation<D><R>
+Software entertainment has been constrained by old models and old 
+thinking. In an increasingly competitive market, something <MI>new<D> 
+can really make a splash.
+
+@BULLET = <B>Characters<D><R>
+Traditional computer games just don't offer much scope for creating 
+merchandisable characters. <B>Figments<D> is a new kind of fiction 
+product featuring characters with immense long term spin-off potential.
+
+@BULLET = <B>Simplicity<D><R>
+As a mainstream software product, <B>Figments<D> won't have to rely 
+for its appeal on the very latest in AI and 3D graphics. Most components 
+of the engine could in fact be licenced from existing products if 
+need be. It's the way they'll be put together that's original.
+
+@BULLET = <B>Fast return on investment<D><R>
+Development would require only a very small team: me to script the 
+story sequences, Leo Hartas as lead artist, an art assistant for Leo, 
+and a couple of programmers. This is about half the size of an average 
+team. Beginning now could see release by Christmas 1998.
+
+@BULLET = <B>Book tie-ins<D><R>
+Hodder Headline, one of the big five publishers, intend to back the 
+project with a series of full-colour books. The children's novelty 
+book market is huge - larger than for bestselling novels. The books 
+will ensure breadth of market impact, establishing our characters' 
+sales potential over many years.
+
+@BULLET = <B>Versatility<D><R>
+Developing the first <B>Figments<D> title will provide us with the 
+tools to produce many more. Possible settings for <B>Figments<D> products 
+are almost unlimited. Such products can be pure fiction, educational, 
+or game-oriented as required. Some are described on page 2 of the 
+<B>Figments<D> document.
+
+@BULLET = <B>Spin-offs<D><R>
+The characters from <MI>each<D> product can be used in TV, books, 
+films, traditional Sony-type games, comics, etc. This means that investment 
+in any one <B>Figments<D> title will continue to pay back for years 
+to come. These titles have the potential to become modern classics.
+
+
