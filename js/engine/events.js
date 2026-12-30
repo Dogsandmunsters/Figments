@@ -12,7 +12,7 @@
   // ------------------------------------------------------------------------------------------ Rug
   const WORDS = 'That’s the Golden Key. You should take it to the well.';
   const rug = F.rug = {
-    who: 'rug', name: 'Rug', scene: 'outside', x: out.rug[0], y: out.rug[1], base: 236, state: 'sleep', t: 0, off: false, saidIt: false, talking: false, visited: false, box: null, k: .42, act: null,
+    who: 'rug', name: 'Rug', scene: 'outside', leftBubble: true /* his body is to the right of his head */, x: out.rug[0], y: out.rug[1], base: 236, state: 'sleep', t: 0, off: false, saidIt: false, talking: false, visited: false, box: null, k: .42, act: null,
     point: () => [rug.x - 88, rug.y - 14], headAt: () => [rug.x - 88, rug.y - 14], onScreen: () => F.inView('outside', rug.x, rug.y, 40), get fh() { return 118; },
     reset() { Object.assign(rug, { state: 'sleep', t: 0, off: false, saidIt: false, talking: false, visited: false, fall: 0, busy: 0 }); },
     /** The player tapped him: a grumpy noise and a scratch. */
