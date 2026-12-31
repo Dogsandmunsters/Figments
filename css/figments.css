@@ -2,7 +2,7 @@
 :root { --ink: #3a2012; --cream: #fff6df; --edge: #6b4021; --orange: #e87028; --font: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #120b08; color: var(--cream); font: 16px/1.45 var(--font); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
-button, select { font: inherit; color: inherit; cursor: pointer; }
+button, select { font: inherit; color: inherit; cursor: default; } /* a plain arrow: the only hand is the one in the game */
 :focus-visible { outline: 3px solid #ffd45e; outline-offset: 2px; }
 #stage { display: block; cursor: none; touch-action: none; }
 
@@ -37,7 +37,7 @@ button, select { font: inherit; color: inherit; cursor: pointer; }
 .hands { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; } .hands li { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: center; } .hands canvas { width: 76px; height: 76px; } .hands p { margin: 0; } .hands b { display: block; }
 .keys { font-size: 14px; color: #6b4a34; line-height: 2; } kbd { font: 600 13px/1 var(--font); padding: 3px 7px; border: 1px solid #b89a78; border-bottom-width: 3px; border-radius: 6px; background: #fff; color: var(--ink); }
 .finger { display: none; } .by-finger .mouse, .by-finger .keys { display: none; } .by-finger p.finger { display: block; } .by-finger span.finger { display: inline; }
-.done { display: block; margin: 4px auto 0; padding: 10px 30px; border: 0; border-radius: 22px; background: #b94e12; color: #fff; font-weight: 700; font-size: 18px; }
+.done { display: block; margin: 4px auto 0; padding: 10px 30px; border: 0; border-radius: 22px; background: #b94e12; color: #fff; font-weight: 700; font-size: 18px; } .done:hover { background: #cf5a18; }
 
 /* the designer's view */
 #designer { position: fixed; top: 0; right: 0; bottom: 0; width: 352px; box-sizing: border-box; padding: 14px 16px; overflow: auto; background: #241711; color: #f4e6d2; font-size: 14px; border-left: 2px solid #6b4021; -webkit-user-select: text; user-select: text; }

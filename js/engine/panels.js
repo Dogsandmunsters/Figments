@@ -80,6 +80,7 @@
     if (open === !h.hidden) return;
     h.hidden = !open;
     if (open) {
+      F.player.putAway(); // there are four pictures of the hand on the card already
       if (live() && !F.game.paused) {
         pausedByHelp = true;
         F.game.paused = true;

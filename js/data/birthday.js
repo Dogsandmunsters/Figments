@@ -5,7 +5,7 @@
                 Lines for one character happen one after another; different characters act at the same time.
    ... KEEP ... goes on until he is given something else to do, even if that is several scenes later.
    HAND         the player is invited to do something: tap the first, then point at the second.
-                If the player does not, a ghostly hand shows how after a while (data/settings.js, storyPatience).
+                If the player does not, the hand moves by itself and shows how (data/settings.js, storyPatience).
    STORY        things that nobody in particular does: MUSIC, WAIT, DROP MYSTERIOUS PRESENT.
    CURTAIN CALL who takes a bow at the end, and in what order. Leave the line out and the game simply carries on.
 

@@ -101,6 +101,7 @@ It is plain JavaScript, with no framework. The parts most worth knowing in `js/e
 These are guesses. Most are one number in `settings.js`.
 
 - Somebody waiting on a hand that has stopped moving gives up after 25 seconds and goes his own way.
+- There is only ever one hand on the screen. When the birthday story needs help, the thing it needs glows. If the player keeps still, the hand moves by itself and shows them what to do, and it is theirs again as soon as they move.
 - If the player leads Filbert away from his birthday, the story waits. After 30 seconds without orders he remembers his party and goes home, and it carries on where it left off.
 - If there is nobody left on the screen, somebody soon comes to see where you have got to.
 - Clyde throws things over the wall only when nobody is looking. Because that hardly ever happens by chance, he is sometimes tempted to slip off and do it when he is tired of carrying something. If he is watched, he hums and waits.

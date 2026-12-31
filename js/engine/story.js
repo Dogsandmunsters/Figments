@@ -20,7 +20,7 @@
     cur: {},
     queue: {},
     want: null,
-    ghost: null,
+    hint: null,
     calm: 0,
     wait: 4,
     t: 0,
@@ -1182,7 +1182,7 @@
       n: -1,
       cur: {},
       want: null,
-      ghost: null,
+      hint: null,
       song: 0,
       bird: false,
       t: 0
@@ -1192,7 +1192,7 @@
   };
 
   S.stop = function () {
-    Object.assign(S, { on: false, over: true, suspended: false, want: null, ghost: null, cur: {} });
+    Object.assign(S, { on: false, over: true, suspended: false, want: null, hint: null, cur: {} });
     F.door.users.delete('story');
     F.cast.forEach(a => {
       a.peepWant = 0;
@@ -1243,6 +1243,11 @@
   S.update = function (dt) {
     F.cast.forEach(a => peeping(a, dt));
     if (!S.on) return;
+    if (S.hint) {
+      S.hint.k = Math.min(1, S.hint.k + (S.hint.on ? dt * 2 : -dt * 4));
+      S.hint.on = false;
+      if (S.hint.k <= 0) S.hint = null;
+    }
     if (S.view !== F.view.scene) {
       S.view = F.view.scene;
       if (S.view === 'inside') bringThingsHome();
@@ -1305,10 +1310,6 @@
       }
     }
     if (S.hand) busy = true;
-    if (S.ghost && !S.hand) {
-      S.ghost.k -= dt * 2.5;
-      if (S.ghost.k <= 0) S.ghost = null;
-    }
     if (!busy) next();
   };
 
@@ -1360,7 +1361,6 @@
     if (S.suspended) return;
     S.suspended = true;
     S.want = null;
-    S.ghost = null;
     S.handGen = null;
     F.note('The story', 'waits');
     F.cast.forEach(a => {
@@ -1416,7 +1416,8 @@
     }
   }
 
-  // The ghostly hand: hovers where the player might like to click and, if nothing happens, does it itself.
+  // The player's help is wanted. Whoever or whatever needs tapping glows. If the player leaves the hand alone, it goes by itself and
+  // shows them (there is only one hand: see player.js); if nothing happens for long enough (storyPatience in settings.js), it does it.
   function* handStep(h) {
     const a = F.who(h.who);
     let t = need(h.id);
@@ -1428,27 +1429,27 @@
     const w = (S.want = { a, id: h.id, t: 0, tapped: false, done: false }),
       V = F.view,
       P = F.player;
-    const g = (S.ghost = { x: V.cw * 0.8, y: V.ch + 60, k: 0, form: 'tap', press: 0 }),
-      where = tapped => {
-        if (!tapped) {
-          if (a.peep) return F.toScreen((a.peep[0] + a.peep[2]) / 2, a.peep[1] + 40);
-          return F.toScreen(a.x + 8, a.y + a.hopY - a.tall * 0.55);
-        }
-        const b = t.box;
-        return b ? F.toScreen((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) : F.toScreen(t.x, t.y - (t.z || 0) - 12);
+    const middle = b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2],
+      where = it => {
+        if (it) return F.toScreen(...(t.box ? middle(t.box) : [t.x, t.y - (t.z || 0) - 12]));
+        if (a.peep) return F.toScreen((a.peep[0] + a.peep[2]) / 2, (Math.max(a.peep[1], V.top) + a.peep[3]) / 2); // as much as can be seen
+        return F.toScreen(a.x + 8, a.y + a.hopY - a.tall * 0.55);
+      },
+      glow = it => {
+        const [x, y] = it || a.peep ? where(it) : F.toScreen(a.x, a.y + a.hopY - a.tall * 0.5),
+          r = it
+            ? Math.max(34, t.box ? Math.max(t.box[2] - t.box[0], t.box[3] - t.box[1]) * 0.8 : 0)
+            : a.peep
+              ? 62
+              : a.tall * 0.56;
+        S.hint = { x, y, r: r * V.scale, k: S.hint ? S.hint.k : 0, on: true };
       };
-    const ghostTap = () => {
-      g.press = 1;
-      F.audio.sfx('pat', { vol: 0.5 });
-      P.ping(...F.toWorld(g.x, g.y));
-    };
-    let byGhost = false;
+    let shown = false; // the character has looked up without being tapped by the player
     while (!w.done) {
       const dt = yield;
       w.t += dt;
-      g.press = Math.max(0, g.press - dt * 4);
       const led = F.game.lead === a && P.mode === 'beckon';
-      if (w.tapped && !byGhost && !led) {
+      if (w.tapped && !shown && !led) {
         w.tapped = false;
         w.t = 0;
       }
@@ -1456,20 +1457,35 @@
       if (!t || (t.by && t.by !== a)) break;
       const lazy = F.game.time - P.movedAt > 16 || S.fast,
         show = S.fast ? 0 : lazy ? 0.6 : 2.6,
-        act = S.fast ? 0.3 : lazy ? 2.0 : F.settings.storyPatience;
-      g.k = F.clamp(g.k + (w.t > show ? dt * 2.5 : -dt * 4), 0, 1);
-      g.form = w.tapped ? 'point' : 'tap';
-      const [x, y] = where(w.tapped),
-        q = 1 - Math.exp(-dt * (S.fast ? 40 : 3.4));
-      g.x += (x - g.x) * q;
-      g.y += (y - g.y) * q;
-      const there = F.dist(g.x, g.y, x, y) < 14;
-      if (byGhost && a.act && a.act.name === 'Watch The Hand') a.look = () => F.toWorld(g.x, g.y);
+        act = S.fast ? 0.3 : lazy ? 2.0 : F.settings.storyPatience,
+        rests = P.resting(show),
+        here = w.tapped ? t.scene === V.scene : a.scene === V.scene || !!a.peep;
+      if (led && !rests) w.t = Math.min(w.t, act - 0.5); // he is being led about: the story can wait
+      if (here && w.t > 0.8) glow(w.tapped); // again every tick, or it goes out
+      let there = true;
+      if (here && rests && (P.guide || w.t > show)) {
+        const g = P.borrow(),
+          thing = w.tapped && (!shown || w.t > 0.9 || S.fast), // a tap on the shoulder, a moment for him to look up, and then the thing
+          [tx, ty] = where(thing),
+          x = F.clamp(tx, 8, V.cw - 8),
+          y = F.clamp(ty, 8, V.ch - 8),
+          q = 1 - Math.exp(-dt * (S.fast ? 40 : 3.4));
+        g.x += (x - g.x) * q;
+        g.y += (y - g.y) * q;
+        const d = F.dist(g.x, g.y, x, y);
+        g.form = d > 70 ? 'open' : thing ? 'point' : 'tap';
+        there = d < 14 && thing === w.tapped;
+      }
+      if (shown && a.act && a.act.name === 'Watch The Hand') a.look = P.at;
       if (w.t > act && there) {
-        ghostTap();
         w.t = 0;
+        if (P.guide) {
+          P.guide.press = 1;
+          F.audio.sfx('pat', { vol: 0.5 });
+          P.ping(...P.at());
+        }
         if (!w.tapped) {
-          w.tapped = byGhost = true;
+          w.tapped = shown = true;
           a.start(
             'Watch The Hand',
             (function* () {
@@ -1477,8 +1493,8 @@
               a.say('hello');
               for (;;) {
                 if (!a.seat && a.scene === V.scene) {
-                  const [gx] = F.toWorld(g.x, g.y);
-                  if (Math.abs(gx - a.x) > a.fh * 0.3) a.face = gx > a.x ? 1 : -1;
+                  const [x] = P.at();
+                  if (Math.abs(x - a.x) > a.fh * 0.3) a.face = x > a.x ? 1 : -1;
                 }
                 yield;
               }
@@ -1494,29 +1510,36 @@
       if (b && F.view.scene === T(h.id).scene) E.burst(F.view.scene, (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 14, 0.5);
       F.audio.sfx('sparkle', { vol: 0.6 });
     }
+    if (F.game.lead === a && P.mode === 'beckon') P.release();
     if (a.act && /Watch The Hand|Follow The Hand/.test(a.act.name)) a.stop();
     S.cur[a.who] = null;
   }
 
+  /** The glow round whatever is wanted. */
   S.draw = function (ctx) {
-    const g = S.ghost;
-    if (!g || g.k <= 0) return;
-    const V = F.view,
-      s = F.clamp(Math.min(V.cw, V.ch) / 11, 52, 96),
-      t = F.game.time,
-      bob = Math.sin(t * 4) * 4;
+    const h = S.hint;
+    if (!h || h.k <= 0) return;
+    const t = F.game.time,
+      r = h.r * (1 + 0.05 * Math.sin(t * 3.2)),
+      ring = (t % 1.6) / 1.6;
     ctx.save();
-    ctx.globalAlpha = 0.55 * g.k;
     ctx.globalCompositeOperation = 'lighter';
-    const r = ctx.createRadialGradient(g.x, g.y + bob, 4, g.x, g.y + bob, s * 1.1);
-    r.addColorStop(0, 'rgba(255,236,150,.8)');
-    r.addColorStop(1, 'rgba(255,210,90,0)');
-    ctx.fillStyle = r;
+    const g = ctx.createRadialGradient(h.x, h.y, r * 0.1, h.x, h.y, r); // a halo: it should not bleach his face
+    g.addColorStop(0, `rgba(255,226,130,${0.1 * h.k})`);
+    g.addColorStop(0.66, `rgba(255,220,115,${0.3 * h.k})`);
+    g.addColorStop(1, 'rgba(255,210,90,0)');
+    ctx.fillStyle = g;
     ctx.beginPath();
-    ctx.arc(g.x, g.y + bob, s * 1.1, 0, 7);
+    ctx.arc(h.x, h.y, r, 0, 7);
     ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 0.85 * h.k * (1 - ring);
+    ctx.strokeStyle = '#fff2b0';
+    ctx.lineWidth = 1 + 3 * (1 - ring);
+    ctx.beginPath();
+    ctx.arc(h.x, h.y, r * (0.5 + 0.55 * ring), 0, 7);
+    ctx.stroke();
     ctx.restore();
-    F.hand.draw(ctx, g.form, g.x, g.y + bob, s, t, { press: g.press, alpha: 0.82 * g.k, shadow: true });
   };
 
   // ---- faces at the window --------------------------------------------------------------------------------------------------------------------
@@ -1582,6 +1605,7 @@
       S.fast = false;
       Object.assign(A, keep);
     }
+    S.hint = F.player.guide = null;
     F.ui.clear();
   };
 })();

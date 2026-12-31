@@ -382,7 +382,7 @@
   }
 
   F.hand = {
-    /** form: open | tap | beckon | point.  press 0..1 pushes the hand forward as it clicks. */
+    /** form: open | tap | beckon | point.  press 0..1 pushes the hand forward as it clicks.  up: tap from below, not from above. */
     draw(ctx, form, x, y, size, time, opt) {
       opt = opt || {};
       let h,
@@ -411,7 +411,7 @@
       ctx.save();
       ctx.globalAlpha *= opt.alpha === undefined ? 1 : opt.alpha;
       ctx.translate(x, y);
-      ctx.scale(s, s);
+      ctx.scale(s, opt.up ? -s : s);
       ctx.translate(dx, dy);
       ctx.rotate(rot);
       if (opt.shadow !== false) {
