@@ -82,7 +82,7 @@
     P.seen = true;
     P.still = 0;
     P.movedAt = F.game.time;
-    if (P.guide) P.putAway(true);
+    if (P.guide || (F.game.paused && !P.touch)) P.putAway(true); // at once: nothing fades in while the game is paused
   }
 
   /** Where the hand is in the picture, whoever is moving it. */
@@ -404,13 +404,17 @@
       P.y = e.clientY - r.top;
       P.world = F.toWorld(P.x, P.y);
     };
+    const hold = on => {
+      P.down = on;
+      document.body.classList.toggle('holding', on); // the computer's own pointer stays hidden, even over a button
+    };
     let sx = 0,
       sy = 0;
     el.addEventListener('pointermove', e => {
       const ox = P.x,
         oy = P.y;
       P.touch = e.pointerType === 'touch';
-      if (e.pointerType === 'mouse' && !e.buttons) P.down = false; // let go where we could not see it
+      if (P.down && e.pointerType === 'mouse' && !e.buttons) hold(false); // let go where we could not see it
       at(e);
       if (Math.abs(P.x - ox) + Math.abs(P.y - oy) > 0.5) moved();
     });
@@ -418,7 +422,7 @@
       P.touch = e.pointerType === 'touch';
       at(e);
       moved();
-      P.down = true;
+      hold(true);
       sx = P.x;
       sy = P.y;
       F.audio.unlock();
@@ -429,7 +433,7 @@
     el.addEventListener('pointerup', e => {
       at(e);
       const was = P.down;
-      P.down = false;
+      hold(false);
       P.still = 0;
       P.movedAt = F.game.time;
       if (!was) return;
@@ -449,9 +453,7 @@
       if (P.touch && F.dist(sx, sy, P.x, P.y) > 26) return;
       P.click();
     });
-    el.addEventListener('pointercancel', () => {
-      P.down = false;
-    });
+    el.addEventListener('pointercancel', () => hold(false));
     el.addEventListener('contextmenu', e => e.preventDefault());
     el.addEventListener('pointerleave', e => {
       if (e.pointerType === 'mouse' && !P.down) P.seen = false;

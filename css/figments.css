@@ -4,7 +4,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #120b08; col
 [hidden] { display: none !important; }
 button, select { font: inherit; color: inherit; cursor: default; } /* a plain arrow: the only hand is the one in the game */
 :focus-visible { outline: 3px solid #ffd45e; outline-offset: 2px; }
-#stage { display: block; cursor: none; touch-action: none; }
+#stage { display: block; cursor: none; touch-action: none; } .holding * { cursor: none !important; }
 
 #loading { position: fixed; inset: 0; display: grid; place-content: center; gap: 14px; text-align: center; }
 #loading p { margin: 0; font: 700 40px/1 Georgia, "Times New Roman", serif; letter-spacing: .06em; color: #f0a54a; }
