@@ -2,7 +2,10 @@
      OPEN       moves freely; the screen scrolls with it, or with the lead character when it is left alone
      TAPPING    over a character; click to make him the lead
      BECKONING  the lead follows the hand
-     POINTING   beckoning, and over an object, place or other character; click and the lead does something about it */
+     POINTING   beckoning, and over an object, place or other character; click and the lead does something about it
+
+   There is only ever one hand on the screen. While the player is not using it, the story and the curtain call may borrow it
+   to show what to do, and then it moves by itself, a little ghostly. The moment the player moves, they have it back. */
 'use strict';
 (function () {
   const F = FIG,
@@ -16,6 +19,7 @@
     mode: 'open',
     form: 'open',
     movedAt: -99,
+    still: 99, // seconds since the player last moved it
     ledAt: -99,
     seen: false,
     touch: false,
@@ -25,10 +29,64 @@
     world: [0, 0],
     pings: [],
     hintAt: -99,
-    alpha: 0
+    alpha: 0,
+    guide: null // the hand while it is borrowed: x, y, form, press, alpha; for the curtain call also size, time, wave
   });
 
   const V = F.view;
+
+  // ---- whose hand is it? ------------------------------------------------------------------------------------
+  const GHOSTLY = 0.8;
+  const showing = () => P.seen && (!P.touch || P.down || P.still < 1.4 || P.mode === 'beckon');
+
+  /** Has the player left the hand alone for this many seconds? */
+  P.resting = secs => !P.down && (!P.seen || P.still > secs);
+
+  /** Borrow the hand. Ask again every tick for as long as it is needed; after that it goes back by itself. */
+  P.borrow = function () {
+    if (!P.guide) {
+      const [x, y] = home();
+      P.guide = { x, y, form: 'open', press: 0, alpha: showing() ? 1 : GHOSTLY };
+      P.alpha = 0;
+    }
+    P.guide.held = true;
+    return P.guide;
+  };
+
+  /** Where the player left it, or just off the screen if it was not showing. */
+  const home = () => (showing() ? [P.x, P.y] : [V.cw * 0.8, V.ch + 60]);
+
+  function lent(dt) {
+    const g = P.guide;
+    g.press = Math.max(0, g.press - dt * 4);
+    if (g.held) g.alpha = Math.max(GHOSTLY, g.alpha - dt * 0.5);
+    else {
+      const [x, y] = home(),
+        q = 1 - Math.exp(-dt * 5);
+      g.x += (x - g.x) * q;
+      g.y += (y - g.y) * q;
+      g.form = 'open';
+      if (F.dist(g.x, g.y, x, y) < 5) P.putAway(showing());
+    }
+    g.held = false;
+  }
+
+  /** The borrowed hand is gone; the player's own is there again, or not. */
+  P.putAway = function (back) {
+    P.guide = null;
+    P.alpha = back ? 1 : 0;
+  };
+
+  /** The player has moved it: they have it back, wherever it was and whatever it was doing. */
+  function moved() {
+    P.seen = true;
+    P.still = 0;
+    P.movedAt = F.game.time;
+    if (P.guide || (F.game.paused && !P.touch)) P.putAway(true); // at once: nothing fades in while the game is paused
+  }
+
+  /** Where the hand is in the picture, whoever is moving it. */
+  P.at = () => (P.guide ? F.toWorld(P.guide.x, P.guide.y) : P.world);
 
   // ---- what is under the hand? -----------------------------------------------------------------------------
   const inBox = (b, x, y, m) => b && x > b[0] - m && x < b[2] + m && y > b[1] - m && y < b[3] + m;
@@ -77,11 +135,11 @@
 
   // ---- the lead follows the hand ----------------------------------------------------------------------------------
   X['Follow The Hand'] = function* (a) {
-    a.face = P.world[0] > a.x ? 1 : -1;
+    a.face = P.at()[0] > a.x ? 1 : -1;
     yield* D.lookOut(a, 0.65);
     a.say('hello');
     while (F.game.lead === a && P.mode === 'beckon') {
-      a.look = () => P.world;
+      a.look = P.at;
       if (a.scene !== V.scene) {
         yield;
         continue;
@@ -103,7 +161,8 @@
           }
         });
       } else {
-        if (!a.seat && Math.abs(P.world[0] - a.x) > a.fh * 0.25) a.face = P.world[0] > a.x ? 1 : -1;
+        const [hx] = P.at();
+        if (!a.seat && Math.abs(hx - a.x) > a.fh * 0.25) a.face = hx > a.x ? 1 : -1;
         yield;
       }
     }
@@ -132,7 +191,7 @@
 
   P.ping = (x, y, big) => P.pings.push({ x, y, t: 0, big });
 
-  /** A click, wherever it came from: the mouse, a finger, or the ghostly hand that demonstrates in the story. */
+  /** A click, from the mouse or a finger. */
   P.click = function () {
     P.press = 1;
     const o = under(...P.world),
@@ -183,6 +242,8 @@
       lead = F.game.lead,
       G = F.game;
     P.world = F.toWorld(P.x, P.y);
+    P.still += dt;
+    if (P.guide) lent(dt);
     P.press = Math.max(0, P.press - dt * 5);
     if (P.down) P.press = Math.max(P.press, 0.8);
     P.pings = P.pings.filter(p => (p.t += dt) < 0.7);
@@ -197,10 +258,9 @@
       P.release();
       lead.start('Shrug', D.shrug(lead), { rank: 3, why: 'the hand has stopped moving' });
     }
-    const o = (P.over = P.seen && (!P.touch || P.down) ? under(...P.world) : null); // a finger only points while it is down
+    const o = (P.over = P.seen && !P.guide && (!P.touch || P.down) ? under(...P.world) : null); // a finger only points while it is down
     P.form = P.mode === 'open' ? (o ? (o.cue.type === 'place' ? 'point' : 'tap') : 'open') : o && !o.self ? 'point' : 'beckon';
-    P.alpha +=
-      ((P.seen && (!P.touch || P.down || now - P.movedAt < 1.4 || P.mode === 'beckon') ? 1 : 0) - P.alpha) * Math.min(1, dt * 10);
+    P.alpha += ((showing() && !P.guide ? 1 : 0) - P.alpha) * Math.min(1, dt * 10);
     if (V.scene !== 'outside' || G.fading) return;
     const idle = now - P.movedAt;
     if (G.watch) {
@@ -218,8 +278,10 @@
     else F.scrollBy(dt, 0, 0);
   };
 
-  /** On the start-up screen the hand just moves about. */
+  /** On the start-up screen and in the curtain call the hand just moves about. */
   P.idle = dt => {
+    P.still += dt;
+    P.guide = null;
     P.press = Math.max(0, P.press - dt * 5);
     P.form = 'open';
     P.over = null;
@@ -227,9 +289,25 @@
     P.alpha += ((P.seen && !P.touch && !F.title.going ? 1 : 0) - P.alpha) * Math.min(1, dt * 10);
   };
 
+  const size = () => F.clamp(Math.min(V.cw, V.ch) / 11, 52, 96);
+
+  /** The hand itself, the player's or borrowed. This is the only place that draws it, so there can never be two. */
+  P.drawHand = function (ctx, form, alpha, time) {
+    const g = P.guide || { form, x: P.x, y: P.y, press: P.press, alpha: P.seen ? alpha : 0 },
+      s = g.size || size();
+    if (g.alpha < 0.02) return;
+    F.hand.draw(ctx, g.form, g.x, g.y, s, g.time === undefined ? time : g.time, {
+      press: g.press,
+      alpha: g.alpha,
+      wave: g.wave,
+      up: g.y < s * 0.6 && g.form === 'tap', // at the top of the screen there is no room for it above
+      shadow: true
+    });
+  };
+
   P.draw = function (ctx) {
     // in screen pixels, on top of everything
-    const s = F.clamp(Math.min(V.cw, V.ch) / 11, 52, 96),
+    const s = size(),
       t = F.game.time;
     for (const p of P.pings) {
       const [x, y] = F.toScreen(p.x, p.y),
@@ -243,8 +321,8 @@
       ctx.stroke();
       ctx.restore();
     }
-    if (P.alpha > 0.02 && P.seen) {
-      F.hand.draw(ctx, P.form, P.x, P.y, s, t, { press: P.press, alpha: P.alpha, shadow: true });
+    P.drawHand(ctx, P.form, P.alpha, t);
+    if (P.alpha > 0.02 && P.seen && !P.guide) {
       const c = P.over && P.over.cue;
       if (P.form === 'point' && c && F.ui)
         F.ui.tag(
@@ -326,24 +404,25 @@
       P.y = e.clientY - r.top;
       P.world = F.toWorld(P.x, P.y);
     };
+    const hold = on => {
+      P.down = on;
+      document.body.classList.toggle('holding', on); // the computer's own pointer stays hidden, even over a button
+    };
     let sx = 0,
       sy = 0;
     el.addEventListener('pointermove', e => {
       const ox = P.x,
         oy = P.y;
       P.touch = e.pointerType === 'touch';
+      if (P.down && e.pointerType === 'mouse' && !e.buttons) hold(false); // let go where we could not see it
       at(e);
-      if (Math.abs(P.x - ox) + Math.abs(P.y - oy) > 0.5) {
-        P.movedAt = F.game.time;
-        P.seen = true;
-      }
+      if (Math.abs(P.x - ox) + Math.abs(P.y - oy) > 0.5) moved();
     });
     el.addEventListener('pointerdown', e => {
       P.touch = e.pointerType === 'touch';
       at(e);
-      P.seen = true;
-      P.down = true;
-      P.movedAt = F.game.time;
+      moved();
+      hold(true);
       sx = P.x;
       sy = P.y;
       F.audio.unlock();
@@ -354,7 +433,8 @@
     el.addEventListener('pointerup', e => {
       at(e);
       const was = P.down;
-      P.down = false;
+      hold(false);
+      P.still = 0;
       P.movedAt = F.game.time;
       if (!was) return;
       if (F.game.state === 'title') {
@@ -373,9 +453,7 @@
       if (P.touch && F.dist(sx, sy, P.x, P.y) > 26) return;
       P.click();
     });
-    el.addEventListener('pointercancel', () => {
-      P.down = false;
-    });
+    el.addEventListener('pointercancel', () => hold(false));
     el.addEventListener('contextmenu', e => e.preventDefault());
     el.addEventListener('pointerleave', e => {
       if (e.pointerType === 'mouse' && !P.down) P.seen = false;
@@ -383,6 +461,6 @@
   };
 
   P.reset = () => {
-    Object.assign(P, { mode: 'open', form: 'open', over: null, pings: [], hintAt: -99 });
+    Object.assign(P, { mode: 'open', form: 'open', over: null, pings: [], hintAt: -99, guide: null });
   };
 })();

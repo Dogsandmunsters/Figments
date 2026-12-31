@@ -7,7 +7,7 @@
 (function () {
   const F = FIG,
     TAU = Math.PI * 2,
-    B = (F.bows = { on: false, closing: false, list: [], n: 0, t: 0, clock: 0, glow: 0, movedAt: -99, s: {} });
+    B = (F.bows = { on: false, closing: false, list: [], n: 0, t: 0, clock: 0, glow: 0, s: {} });
 
   /* turns  the pictures seen as he turns round: L and R are side views (the jointed puppet), the others are whole pictures
             from the original artwork. There is no picture of anybody's back, so he turns to and fro.
@@ -35,6 +35,8 @@
     rug: { name: 'Rug', is: 'A cat', secs: 36 }
   };
 
+  const AWAY = 6; // the player's hand slips away if it is left alone for this many seconds
+
   const me = () => CAST[B.list[B.n]];
   const isRug = () => B.list[B.n] === 'rug';
 
@@ -47,7 +49,7 @@
     F.player.release();
     G.watch = null;
     G.holdCurtain = true;
-    Object.assign(B, { on: true, closing: true, list, n: 0, t: 0, clock: 0, glow: 0, movedAt: -99, over: false });
+    Object.assign(B, { on: true, closing: true, list, n: 0, t: 0, clock: 0, glow: 0, over: false });
     if (list[0] !== 'rug') F.audio.music(list[0], { fade: 1.2, fadeIn: 1.4, vol: 0.6 });
     F.note('The curtain call', '');
     F.panels.chip();
@@ -218,13 +220,18 @@
       t = B.t,
       P = F.player,
       c = close(),
-      theirs = P.seen && B.clock - B.movedAt < 5; // the player's own hand
+      theirs = P.seen && P.still < AWAY; // the player is using the hand
     let want = 'sleep';
     if (s.tap < 0) {
-      // nobody has woken him: after a while a hand comes in and does it
+      // nobody has woken him: after a while the hand comes in by itself and does it, unless the player has it
       s.wait = theirs ? 0 : (s.wait || 0) + dt;
-      if (s.coming === undefined && t > 2.6 && (s.wait > 2 || t > 9)) s.coming = 0;
-      if (s.coming !== undefined) {
+      if (theirs) {
+        s.coming = undefined;
+        s.ghost = 0;
+      } else if (s.coming === undefined && t > 2.6 && s.wait > 2) s.coming = 0;
+      if (s.coming === undefined && t > 11)
+        tapRug(); // he can wake up without any help
+      else if (s.coming !== undefined) {
         s.coming += dt;
         const k = F.easeOut(s.coming / 1.5);
         s.hand = [F.lerp(470, 8, k), F.lerp(240, -10, k)];
@@ -241,7 +248,7 @@
       const q = t - s.tap;
       if (s.coming !== undefined) {
         s.hand = wander(q);
-        s.ghost = F.clamp(s.ghost + (theirs || q > 15.4 ? -dt * 4 : dt * 4), 0, 1);
+        s.ghost = theirs ? 0 : F.clamp(s.ghost + (q > 15.4 ? -dt * 4 : dt * 4), 0, 1);
       }
       // his head is a little way behind whatever it is following
       const to = theirs ? [(P.x - c.hx) / c.z, (P.y - c.hy) / c.z] : s.ghost > 0 ? s.hand : null,
@@ -261,6 +268,20 @@
       if (q > 1.2 && q < 2) want = 'cross';
     }
     s.press = Math.max(0, (s.press || 0) - dt * 4);
+    const q = t - s.tap;
+    P.guide =
+      s.ghost > 0.01 && s.hand
+        ? {
+            x: c.hx + s.hand[0] * c.z,
+            y: c.hy + s.hand[1] * c.z,
+            size: F.clamp(Math.min(c.W, c.H) / 8, 56, 120),
+            form: s.tap < 0 && s.coming > 1.3 ? 'tap' : 'open',
+            press: s.press,
+            alpha: s.ghost * B.glow,
+            time: s.tap < 0 ? 0.23 : B.clock,
+            wave: s.tap >= 0 && q > 11.6 && q < 14
+          }
+        : null;
     s.k = Math.min(1, s.k + dt / 0.15);
     if (s.k >= 1 && want !== s.face) {
       s.was = s.face;
@@ -284,9 +305,6 @@
       }
       return;
     }
-    if (P.x !== B.px || P.y !== B.py || P.down) B.movedAt = B.clock;
-    B.px = P.x;
-    B.py = P.y;
     P.idle(dt);
     const c = me(),
       was = B.t,
@@ -536,17 +554,6 @@
       y = Math.min(c.H - p.u * 0.17, p.foot + p.u * 0.2);
     if (left > 5) caption(ctx, p, me().name, me().is, y, Math.min((B.t - 1) / 0.6, (left - 5.2) / 0.5));
     else if (s.tap >= 0) caption(ctx, p, 'The end', '', y + p.u * 0.02, (4.4 - left) / 0.8);
-    if (s.ghost > 0.01 && s.hand) {
-      const size = F.clamp(Math.min(c.W, c.H) / 8, 56, 120),
-        q = B.t - s.tap,
-        form = s.tap < 0 && s.coming > 1.3 ? 'tap' : 'open';
-      F.hand.draw(ctx, form, c.hx + s.hand[0] * c.z, c.hy + s.hand[1] * c.z, size, s.tap < 0 ? 0.23 : B.clock, {
-        press: s.press,
-        alpha: s.ghost,
-        shadow: true,
-        wave: s.tap >= 0 && q > 11.6 && q < 14
-      });
-    }
   }
 
   B.draw = function (ctx) {
@@ -560,12 +567,6 @@
       ctx.fillStyle = `rgba(10,6,4,${1 - B.glow})`;
       ctx.fillRect(0, 0, V.cw, V.ch);
     }
-    const idle = B.clock - B.movedAt; // the player's hand slips away if it is left alone
-    if (P.alpha > 0.02 && P.seen && idle < 6)
-      F.hand.draw(ctx, overHim(P.x, P.y) ? 'tap' : 'open', P.x, P.y, F.clamp(Math.min(V.cw, V.ch) / 11, 52, 96), B.clock, {
-        press: P.press,
-        alpha: P.alpha * F.clamp(6 - idle, 0, 1),
-        shadow: true
-      });
+    P.drawHand(ctx, overHim(P.x, P.y) ? 'tap' : 'open', P.alpha * F.clamp(AWAY - P.still, 0, 1), B.clock);
   };
 })();
