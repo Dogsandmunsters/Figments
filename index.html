@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Figments</title>
+<meta name="claude:search" content="A playable browser prototype of Figments, a storytelling game for young children. Filbert the squirrel, Clyde the fox and Drizzle go about their day in a garden and a house inside an oak tree. The player guides them with a hand: tap a character, beckon him over, point something out. Includes the birthday storyline and free play.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/figments.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Figments: a garden and a house where three animal friends live"></canvas>
+<div id="loading"><p>Figments</p><div class="track"><div id="bar"></div></div></div>
+
+<!-- the start-up screen (the willows, the river and the boat are drawn by js/engine/title.js) -->
+<section id="title" aria-label="Start" hidden>
+  <h1><img src="assets/world/logo.webp" alt="Figments" width="994" height="145"></h1>
+  <div class="choices">
+    <button data-play="story"><img src="assets/props/gift2.webp" alt=""><b>Filbert’s birthday</b><span>A story that needs your help</span></button>
+    <button data-play="free"><img src="assets/props/football.webp" alt=""><b>Just play</b><span>See what they get up to</span></button>
+    <p class="sideways">Turn your phone sideways for a bigger picture</p>
+  </div>
+</section>
+
+<nav id="corner" aria-label="Controls">
+  <button data-do="home" class="ingame" title="Back to the start" aria-label="Back to the start"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M6 10v9h4.5v-5h3v5H18v-9"/></svg></button>
+  <button data-do="sound" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="cross" d="m15.5 9.5 5 5m0-5-5 5"/></svg></button>
+  <button data-do="help" title="How to play (H)" aria-label="How to play"><svg viewBox="0 0 24 24"><path d="M8.6 9.2a3.4 3.4 0 1 1 5 3c-1.1.6-1.6 1.2-1.6 2.3"/><circle cx="12" cy="17.8" r=".6"/></svg></button>
+  <button data-do="designer" class="ingame" title="Designer’s view (D)" aria-label="Designer’s view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
+</nav>
+
+<div id="chip" hidden><span></span> <button data-do="chip">Stop watching</button></div>
+
+<section id="help" role="dialog" aria-labelledby="help-title" hidden>
+  <div class="card">
+    <h2 id="help-title">How to play</h2>
+    <ul class="hands">
+      <li><canvas data-hand="open"></canvas><p class="mouse"><b>Move the hand</b> to look about. The garden scrolls with it.</p><p class="finger"><b>Drag to an edge</b> to look about the garden.</p></li>
+      <li><canvas data-hand="tap"></canvas><p><b><span class="mouse">Click on</span><span class="finger">Tap</span> a friend.</b> He looks up to see what you want.</p></li>
+      <li><canvas data-hand="beckon"></canvas><p><b>Lead him about.</b> He comes wherever <span class="mouse">the hand goes</span><span class="finger">you tap</span>, and the others tag along.</p></li>
+      <li><canvas data-hand="point"></canvas><p><b><span class="mouse">Point at something and click.</span><span class="finger">Then tap something.</span></b> He goes and does something with it.</p></li>
+    </ul>
+    <p>Leave them alone and they find things to do for themselves. In the birthday story, a ghostly hand shows where your help is wanted, but you can lead them off to play at any time; the story waits.</p>
+    <p class="keys"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> watch Filbert, Clyde or Drizzle, like a film &nbsp; <kbd>Esc</kbd> let go &nbsp; <kbd>Space</kbd> pause &nbsp; <kbd>M</kbd> sound &nbsp; <kbd>D</kbd> designer’s view</p>
+    <button class="done" data-do="close">Let’s play</button>
+  </div>
+</section>
+
+<aside id="designer" aria-label="Designer’s view" hidden>
+  <header><h2>Designer’s view</h2><button data-do="designer" aria-label="Close designer’s view">Close</button></header>
+  <div id="minds"></div>
+  <h3>Try something</h3>
+  <div class="tries">
+    <button data-event="present">Mystery present</button><button data-event="gate">Returned objects</button><button data-event="mess">Make a mess</button><button data-event="fire">Fire on or off</button><button data-event="bloom">Flowers bloom</button><button data-event="wilt">Flowers wilt</button>
+    <select id="jump" aria-label="Jump to a scene of the story"></select>
+    <label>Speed <select id="speed"><option value="0.5">half</option><option value="1" selected>normal</option><option value="2">double</option><option value="4">four times</option></select></label>
+    <label><input type="checkbox" id="showground" data-do="ground" checked> Where they can walk</label>
+    <label><input type="checkbox" id="showcues" data-do="cues" checked> Cues and routes</label>
+  </div>
+  <h3>What has happened</h3>
+  <ol id="log"></ol>
+</aside>
+
+<script src="js/engine/core.js"></script>
+<!-- things a designer might change -->
+<script src="js/data/settings.js"></script>
+<script src="js/data/places.js"></script>
+<script src="js/data/cues.js"></script>
+<script src="js/data/birthday.js"></script>
+<script src="js/data/art.js"></script>
+<!-- the engine -->
+<script src="js/engine/assets.js"></script>
+<script src="js/engine/audio.js"></script>
+<script src="js/engine/hands.js"></script>
+<script src="js/engine/world.js"></script>
+<script src="js/engine/puppet.js"></script>
+<script src="js/engine/actor.js"></script>
+<script src="js/engine/things.js"></script>
+<script src="js/engine/effects.js"></script>
+<script src="js/engine/acts.js"></script>
+<script src="js/engine/events.js"></script>
+<script src="js/engine/story.js"></script>
+<script src="js/engine/director.js"></script>
+<script src="js/engine/player.js"></script>
+<script src="js/engine/ui.js"></script>
+<script src="js/engine/title.js"></script>
+<script src="js/engine/bows.js"></script>
+<script src="js/engine/panels.js"></script>
+<script src="js/main.js"></script>
+<script>FIG.boot();</script>
+</body>
+</html>
